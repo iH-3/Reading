@@ -1,6 +1,6 @@
 # 张量几何上手练习
 
-每批的题目和详解分开存放。题号在批次内使用，跨批引用时请带上批次号。
+此处保留第 01 批原始记录。后续直接续编教学目录中的[题目源稿](../../teaching/exercises.tex)与[详解源稿](../../teaching/exercises-solutions.tex)，不再另开批次。最新内容请读[题目](../../teaching/exercises.pdf)和[逐题详解](../../teaching/exercises-solutions.pdf)。
 
 | 批次 | 内容 | 题目 | 解答 |
 | --- | --- | --- | --- |

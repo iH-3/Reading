@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+% 用 XeLaTeX 编译两次。续编时在两份源稿中使用相同的新题号，保留旧题号。
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{left=23mm,right=23mm,top=22mm,bottom=22mm,headheight=16pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\newfontfamily\hei{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\definecolor{accent}{HTML}{965123}
+\hypersetup{unicode,colorlinks=true,urlcolor=ink,pdftitle={张量几何习题集 · 题目}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.26}
+\pagestyle{myheadings}
+\raggedbottom
+\newcommand{\unit}[2]{\pdfbookmark[0]{#2}{unit#1}%
+{\hei\small\color{ink}张量几何习题集\quad / \quad 题目\hfill #1}\par
+{\hei\LARGE\bfseries #2}\par{\color{ink}\hrule height 1pt}\medskip}
+\newcommand{\itemtitle}[3]{\par\medskip\pdfbookmark[1]{#1 #2}{#1}%
+{\hei\large\bfseries\color{ink}#1\quad #2\hfill{\small\color{accent}#3}}\par\nobreak}
+\newcommand{\hint}[1]{\par{\small\color{accent}#1}\par}
+\newcommand{\partno}[1]{\textbf{(#1)}\enspace}
+\begin{document}
+\markright{\normalfont\small 张量几何 \quad / \quad 题目}
+\unit{E01–E04}{欧氏几何与张量限制}
+除特别说明外，底域取 $\mathbb R$，$\log=\log_2$，$[d]=\{1,\ldots,d\}$。维数和标签数取正整数，分母与整除条件中的指数 $b,h,q$ 取非负整数。
+
+$D_I(d)$ 表示在站点集 $I$ 上共享一个 $d$ 值指标的对角张量；写作乘积的共享指标彼此独立。两个站点上的 $D_{\{u,v\}}(d)$ 称为一条线。未涉及的站点补一维因子。局部限制指在各站点分别施加线性映射。
+
+题目中允许引用 E 的价格规则：固定站点集 $S$ 上，$H(T)=W(S)\log F_S(T)$，谱点 $F_S$ 在限制下单调、对张量积相乘、对逐站点直和相加。对共享指标 $H(D_I(d))=W(I)\log d$，平面上 $W(I)$ 是凸包的半周长，线段按自身长度计算，单点宽度为零。全册约定 $H(0)=-\infty$。
+
+\itemtitle{E01}{从标签表读出价格和切割秩}{基础}
+取 $A=(0,0),B=(3,0),C=(3,4),D=(0,4)$，令
+\[
+T=D_{\{A,B,C\}}(2)\otimes D_{\{B,D\}}(4)\otimes D_{\{C,D\}}(2).
+\]
+用 $i,j,k$ 分别表示三项的标签，先写出四个站点各自记录的标签，再求 $H(T)$。求 $AB\mid CD$、$AC\mid BD$、$AD\mid BC$ 三个展开矩阵的秩。对 $AB|CD$，写出删去全零行、列后矩阵的块形状。
+
+\itemtitle{E02}{沿树传递一个指标}{基础}
+有限树的每条边 $e$ 配一条线 $D_e(d_e)$，其中 $d_e$ 为正整数。取不同顶点 $s,t$。每个顶点允许任意局部线性映射；最终只有 $s,t$ 保留非平凡因子。问能在这两个端点共享的标签数 $r$ 最大是多少？写出实现的局部映射和反向的秩界。再求一例：$s$ 至 $t$ 的路径依次有维数 $4,6,3$，旁支的维数均为 $10$。
+
+\itemtitle{E03}{同样两项，为什么和的价格不同？}{基础}
+把两个站点放在距离 $2$ 处，用 $2\times2$ 实矩阵表示张量。令 $U=e_1e_1^{\mathsf T}$，比较 $V=e_2e_2^{\mathsf T}$、$V=U$、$V=-U$ 三种情形。分别求 $H(U\oplus V)$ 和 $H(U+V)$。写出从逐站点直和到普通和所用的局部映射，并指出什么情形下求和上界取等。
+
+\itemtitle{E04}{将一棵三边星形线网做得尽可能短}{进阶}
+$A,B,C$ 为单位正三角形的三个顶点。只允许一种线网：任选一个中继点 $O$，令 $O$ 与三个顶点各以一条能传送 $n$ 比特的线相连，最后丢弃中继因子。$n$ 是正整数；若 $O$ 与一个顶点重合，允许合并该站点的操作。
+
+\partno{1}写出中继点的局部映射，使三个顶点共享 $n$ 比特。
+
+\partno{2}在所有 $O\in\mathbb R^2$ 中求最小线价，并与目标张量的谱价格比较。这个差距能否用来排除非星形线网达到谱下界？
+
+\hint{提示（2）　将任意 $O$ 绕三角形中心分别旋转 $0^\circ,120^\circ,240^\circ$，比较三个点的平均位置与距离和。}
+
+\vfill
+{\footnotesize\color{ink}\hrule\smallskip
+E\quad\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex}{Euclidean geometry in the asymptotic spectrum of tensors}，引言。\par
+A\quad\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}，第 2 节与第 16 节。}
+\clearpage
+\unit{A01–A04}{算术逼近与多项式证书}
+\itemtitle{A01}{整除对秩究竟能保证什么？}{基础}
+固定 $r\ge1,q\ge1$，设 $I_r=Z+G+E$，其中 $Z,G$ 为整数矩阵，$G$ 的各项被 $2^q$ 整除。先处理 $E=0$：$Z$ 的秩是多少？改取 $q=0$ 会发生什么？再回到 $q\ge1$，允许 $E$ 取零或非零矩阵，要求 $\|E\|_F\le\epsilon\sqrt r$（$0\le\epsilon<1$），求所有分解中 $\operatorname{rank} Z$ 的精确最小值。令 $r=8,\epsilon=1/2$，给一个取到最小值的分解。
+
+\itemtitle{A02}{当近似允许二进制分母}{进阶}
+取 $r\ge1$，令 $I_r=Z+G+E$，现在允许 $Z$ 的分母整除 $2^b$（$b\ge0$），仍有 $G\in 2^q\mathbb Z^{r\times r}$（$q\ge1$）。设 $R=\operatorname{rank}Z$，$\|E\|_F\le\epsilon\sqrt r$ 且 $0\le\epsilon<1$。
+
+\partno{1}只用矩阵秩、误差支撑数和模 $2$ 论证，证明 $R\ge r-\lfloor4^b\epsilon^2r\rfloor$。若下界为负，应怎样解释？
+
+\partno{2}当 $r=16,b=1,\epsilon=1/4$，且分别取 $q=3$ 和 $q=7$ 时，比较这个下界与 A 第 2 节的双误差秩估计（将实际秩为整数这一点算进去）。这两种估计对 $q,b$ 的依赖有何不同？
+
+第 2 问可直接引用 A 第 2 节的结论。在本题条件下，
+\[
+R\ge (1-\epsilon^2)r
+\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.
+\]
+
+\hint{提示（1）　先判断 $E$ 的每个非零条目至少有多大，再比较 $\operatorname{rank}(Z+E)$ 和 $\operatorname{rank}Z$。}
+
+\itemtitle{A03}{把矩阵分解变成可舍入的多项式证书}{基础}
+本题在复数域上讨论。两个站点距离 $\ell>0$。令 $\Phi(X,Y)=XY$，其中 $X$ 是 $m\times d$ 参数矩阵，$Y$ 是 $d\times n$ 参数矩阵，所有条目都是独立参数。写出对应的 $d$ 维线及两端局部映射，给出对\textbf{所有}参数赋值的统一价格上界。求每个输出条目的总次数、系数 $\ell^1$ 范数，以及所有参数取分母整除 $2^h$ 的二进有理数时，输出分母的上界。另用 $\Psi(t)=\operatorname{diag}(1,t)$ 说明只在某个参数赋值下检查价格为何不够。
+
+\itemtitle{A04}{从便宜的求值中抽取系数}{进阶}
+在平面三个不同站点上令
+\[
+V(t)=(e_0+t e_1)^{\otimes3}=\sum_{j=0}^{3} t^j T_j .
+\]
+
+\partno{1}写出 $T_1$，并求每个 $V(t)$ 的价格。$T_1$ 能否仍为简单张量？
+
+\partno{2}用 $t=0,1,-1,2$ 四个求值表示 $T_1$，并给出仅用 E 的普通和上界可推出的价格界。
+
+\partno{3}若要求一种对任意次数不超过 $3$ 的多项式都有效的线性提取公式，能否同时让全部求值点和权重都是二进有理数？解释为什么从参数求值转到线性组合时，分母需要另作追踪。
+
+\hint{提示（3）　在分母为 $2$ 的幂的环里模 $3$，比较单项式 $t$ 和 $t^3$。}
+
+% 在此续写新题，必要时用 \clearpage 和 \unit 开始下一节。
+\end{document}

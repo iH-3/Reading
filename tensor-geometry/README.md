@@ -16,9 +16,13 @@
 
 第四题可在阅读原综述第 3 页的阿贝尔码公式之后完成。题册和逐题详解仍独立存放。导论的插图使用 TikZ。
 
-## 上手练习
+## 张量几何习题集
 
-[原始习题索引](raw/exercises/)按批次收录练习。第 01 批共 8 题，可直接打开[题目](raw/exercises/batch-01/problems.md)或[逐题详解](raw/exercises/batch-01/solutions.md)。教学题册另用中文数字编号。
+[题目 PDF](teaching/exercises.pdf) · [逐题详解 PDF](teaching/exercises-solutions.pdf) · [题目源稿](teaching/exercises.tex) · [详解源稿](teaching/exercises-solutions.tex)
+
+E 系列练习欧氏几何与张量限制，A 系列练习算术逼近与多项式证书。两册按题号对应，独立于按课编排的研究性题册。[原始记录](raw/exercises/)保留初稿。
+
+续编时直接在上述两份源稿中追加题目与详解，沿用已有题号，按系列顺延。只给有挑战性的小问加提示。分别用 XeLaTeX 编译两次，同步更新同名 PDF，无需另建分册。
 
 ## 研读版本
 
