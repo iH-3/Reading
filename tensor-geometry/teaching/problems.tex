@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=23mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.23}
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{\noindent{\color{ink}\small #1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/tree/main/preprints/#1}{#2}}
+\begin{document}
+\markright{\normalfont 张量几何 \quad / \quad 研究性问题}
+\topic{第一课 \quad 先算价格，再检验它能说明什么}{从投影到复制}
+约定 $\log=\log_2$，线 $D_{AB}(d)$ 在两个站点共享一个有 $d$ 种取值的指标。$H$ 为讲义中的相容谱价格。可引用 E 的共享指标公式和 A 的双误差定理。每课两题，先独立推导，再用末页核对。
+
+\sub{问题一 \quad 第三个点放在哪里？}
+固定 $A=(-1,0)$、$B=(1,0)$。给定每比特追加预算 $s\ge0$，求允许复制到的位置 $C$ 的全体。这里预算只按谱价格衡量。
+
+(1) 令 $g$ 为平面标准高斯向量。证明 $W(I)=\sqrt{2\pi}\E\max_{x\in I}\langle g,x\rangle$ 平移不变。从 $\E|g_1|$ 算出 $W(AB)$。
+
+(2) 设三点在某方向投影为 $a,b,c$。将 $|a-b|+|b-c|+|c-a|$ 写成投影极差的倍数。取高斯期望，推出 $W(ABC)$，包括三点共线时。
+
+(3) 把追加预算化为关于 $AC+BC$ 的不等式。$s>0$ 时求边界方程和面积，$s=0$ 时单独描述。若一次复制一个 $d$ 值指标，总预算为 $s$，如何改写？讨论 $d=1$。
+
+(4) 取 $C=(0,0)$。能否只用局部线性映射从 $D_{AB}(2)$ 得到 $D_{ABC}(2)$？用矩阵展开证明判断，并解释为何与第 (3) 问相容。
+
+\sub{问题二 \quad 在任意三角形上估计所需资源}
+三边长度按 $a\le b\le c$ 排列。只在三个顶点操作，线可以重复，维数任选。目标是共享 $n$ 个独立比特。
+
+(1) 写出目标张量并将其化成单个对角张量。沿每个顶点切割，证明与该点相接的线的对数维数总和至少为 $n$。
+
+(2) 设三条边的总对数维数是 $x,y,z$，按 $a,b,c$ 顺序排列。求前问三条不等式下 $ax+by+cz$ 的实数松弛最小值。用三角不等式构造对偶权重。
+
+(3) 只使用最短的两条边，以公共端点为中心设计局部映射实现目标。比较上下界，正三角形时各是多少？
+
+(4) 若第 (2) 问的最优解存在，能否据此断言存在达到下界的张量限制？说明还缺什么。把“能否改进构造”作为后续选题，本题不要求给出最优实现。
+\newpage
+\topic{第二课 \quad 先找反例，再寻找成立的条件}{切割数据决定价格吗？}
+\sub{问题三 \quad 让每个切割都给出相同的秩}
+取单位正三角形，$d\ge2$，记 $e_{ijk}=e_i\otimes e_j\otimes e_k$。比较
+\[
+ Y=\sum_{i=1}^d e_{iii},\qquad U=\sum_{j=2}^d(e_{1jj}+e_{j1j}+e_{jj1}).
+\]
+(1) 写出 $U$ 在第一点展开的各行支撑，并求秩。利用对称性比较两张量的全部非平凡切割。
+
+(2) 把 $U$ 分成三条线各附一个固定向量。证明普通和是逐点直和的限制，推出 $H(U)\le\log(d-1)+\tfrac32\log 3$。
+
+(3) 求出仅凭该上界就能严格推出 $H(U)<H(Y)$ 的最小整数 $d$。将差距的下界写成 $\tfrac12\log d$ 加有界项。
+
+(4) 证明此时不存在 $U\succeq Y$。若两张量同时取 $n$ 次张量幂，切割秩的比较、价格差距和限制结论各怎样变化？
+
+\sub{问题四 \quad 为什么阿贝尔码是例外？}
+令 $C\le A\times B$，其中 $A,B$ 为有限阿贝尔群。考察矩阵 $M_{ab}=\mathbf1_{(a,b)\in C}$。当站点很多时，$A,B$ 分别代表切割两侧的群乘积。
+
+(1) 写 $K_B=\{b:(0,b)\in C\}$，类似定义 $K_A$。证明任意非零行的支撑是 $K_B$ 的陪集。两非零行相等的充要条件是什么？
+
+(2) 数出不同非零行的数目，并证明它等于 $|\pi_A C||\pi_B C|/|C|$。说明为什么结论与底域特征无关。
+
+(3) 对 $C=\{(i,j,k)\in(\Z/d\Z)^3:i+j+k=0\}$，算出所有非平凡切割秩。引用讲义第 3 页的高斯切割公式，求此码张量在任意三角形上的价格。
+
+(4) 将 $C$ 换成任一陪集会怎样？用局部置换给出第二种证明。再结合问题三，说明为什么第 (3) 问不能只保留切割秩假设而删去结构假设。
+\newpage
+\topic{第三课 \quad 追踪每一项损失}{从有限精度到数域}
+\sub{问题五 \quad 最多能节省多少线长？}
+固定平面站点 $S$ 和共享指标之积 $Y$，写 $w=w(Y)$、$\Delta=W(S)>0$、$D$ 为 $Y$ 的全部坐标数。对 $Y^{\otimes n}=Z_n+G_n+L_n$，设 $Z_n$ 的分母整除 $2^{b_n}$，$G_n$ 逐项被 $2^{q_n}$ 整除。取
+\[
+ t_n=\log(1+3\|L_n\|_F/\|Y\|_F^n)+b_n/(b_n+q_n)<1 .
+\]
+(1) 设 $Z_n$ 是 $m_n$ 个线积限制之和，最大线价 $C_n$。从讲义第 4 页的有限估计推出
+\[
+ C_n\ge nw-\Delta\log m_n-
+ \frac{nt_n\operatorname{diam}(S)\log D+\Delta\log3}{1-t_n}.
+\]
+(2) 取 $b_n=\lfloor\sqrt n\rfloor,q_n=n$，相对误差至多 $1/n$，$m_n\le n^4$。分别估计两项损失的阶。若 $m_n\le 2^{\lambda n}$，还能保证什么？
+
+(3) 令 $Y=D_{ABC}(2)$，三点为单位正三角形。构造恰有 $2^n$ 个简单张量的精确和，使每项线价为零。解释前一问中哪一项恰好抵消目标价格。
+
+(4) 仅假设 $b_n=0$ 且 $L_n=0$。分别用讲义第 4 页的粗估计与 A §8 的加强结论讨论单份、单项的差异。
+\sub{问题六 \quad 域迹中的三个误差来源}
+设 $K=\mathbb Q(\sqrt2)$，$T=M+\sqrt2N$，$M,N$ 为同型整数张量，$\xi=u+v\sqrt2$，$u,v\in\Z$。记负号嵌入为撇号。
+
+(1) 求 $G=\operatorname{Tr}(\xi T)$，给出保证 $G\in2^q\Z$ 的充分条件。这个条件能否自动保证 $\xi$ 接近一？
+
+(2) 写 $T=Y+E$，$T'=V+E'$。令 $A=\xi'V$，推导 $R=G-Y-A$ 及其范数上界。若 $Z$ 逼近 $-A$，求 $L$ 并核对符号。
+
+(3) 以 $V=a\otimes b$ 为例，比较“分别舍入因子”和“逐项舍入矩阵”。各因子分母整除 $2^h$ 时乘积分母如何？构造逐项就近取整使秩增加的例子。
+
+(4) 列出把本题改造成 A §16 转移论证还需控制的量。解释为什么只在一个参数值验证价格上界不足以完成论证。
+\newpage
+\topic{教师用页 \quad 核对关键步骤}{六题解答提要}
+\sub{一 \quad 椭圆与退化线段}
+平移项期望为零，$\E|g_1|=\sqrt{2/\pi}$。三差绝对值之和是极差两倍，故 $W(ABC)=(AB+BC+CA)/2$。条件为 $AC+BC\le 2(1+s)$。令 $p=1+s$，$s>0$ 时边界 $x^2/p^2+y^2/(p^2-1)=1$，面积 $\pi p\sqrt{p^2-1}$。零预算给线段。$d>1$ 时换 $s$ 为 $s/\log d$，$d=1$ 时全平面可选。中点切割秩从一到二，限制不可能。
+
+\sub{二 \quad 松弛与构造}
+合并二进制串得 $D_{ABC}(2^n)$。切割秩相乘，故 $x+y,y+z,z+x$ 均至少为 $n$。按此顺序乘 $(a+b-c)/2,(b+c-a)/2,(c+a-b)/2$ 后相加得 $n(a+b+c)/2$，三变量都取 $n/2$ 达到。两短边各送 $n$ 比特，中心取 $e_i\otimes e_j\mapsto\delta_{ij}e_i$，代价 $n(a+b)$。单位正三角形给 $3n/2$ 与 $2n$。松弛解未提供局部映射。
+
+\sub{三 \quad 严格分离}
+第一行支撑 $(j,j)$，第 $j$ 行支撑 $(1,j),(j,1)$，$j>1$。非空互斥，秩均为 $d$。逐点把直和块映回公共空间得所述上界。严格条件为 $d^3>27(d-1)^2$，$d^3/(d-1)^2$ 在 $d>3$ 递增，查 $2,3,24,25$ 得最小值 $25$。差至少 $\tfrac12\log d-\log(1-1/d)-\tfrac32\log3$。幂后秩同为 $d^n$，价差乘 $n$，仍排除限制。
+
+\sub{四 \quad 陪集分块}
+非空纤维形如 $b+K_B$。行标差在 $K_A$ 中恰使行相同，不同的行向量支撑不交。秩为 $|\pi_A C|/|K_A|$，再用 $|C|=|K_A||\pi_B C|$。三元校验码的非平凡秩为 $d$，阈值积分给 $W(ABC)\log d$。平移陪集只置换各点基。问题三排除无结构推广。
+
+\sub{五 \quad 项数开销}
+用 $\PP(Z_n)\le C_n+\Delta\log m_n$ 移项。两项损失分别为 $O(\log n),O(\sqrt n)$。指数项数时每份下极限至少 $w-\lambda\Delta$。按二进制串逐项展开对角张量，$\Delta\log m_n=3n/2$。单份单项粗界为 $w-\Delta\log3$，加强界为 $w$。
+
+\sub{六 \quad 舍入与放大}
+$G=2uM+4vN$，取 $u,v$ 都为 $2^{q-1}$ 的倍数即可，不保证接近一。$R=(\xi-1)Y+\xi E+\xi'E'$，范数至多为三项范数之和，$L=-A-Z-R$。因子舍入后分母整除 $2^{2h}$。矩阵 $(0.6,1.2)^t(1,2)$ 取整成行 $(1,1),(1,2)$。须同时控制共轭乘子、分母、精度、证书复杂度及幂次放大后的价差。参数变化要求统一上界。
+\end{document}

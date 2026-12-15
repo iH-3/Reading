@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=23mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.23}
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{\noindent{\color{ink}\small #1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/tree/main/preprints/#1}{#2}}
+\begin{document}
+\markright{\normalfont 张量几何 \quad / \quad 理论综述与导读}
+\topic{01 \quad 问题与语言}{同一比特在三个位置值多少？}
+在边长为一的正三角形上，把三个顶点分别交给三位参与者。第一种任务让三人持有同一个比特，第二种让每对人各持有一个独立的共享比特。两种任务都涉及三个点，却分别只有两个和八个允许的全局标记。如何为这些相关性定价？
+
+\sub{先把共享关系写进张量}
+固定域 $k$。在有限站点集 $S$ 上，每点有一个有限维空间。对非空 $I\subseteq S$，记
+\[
+ D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j^{(x)}.
+\]
+其余点补一维单位因子。两点情形称为线。独立标记取张量积，同点的因子合并。于是第一种任务是 $D_{ABC}(2)$，第二种是
+\[
+ D_{AB}(2)\otimes D_{BC}(2)\otimes D_{CA}(2)
+ \simeq\sum_{i,j,k=1}^2 e_{ik}\otimes e_{ij}\otimes e_{jk}.
+\]
+右端重排基后就是矩阵乘法张量。这里的几何放在指标所在的位置上，底域无需带内积。
+
+\sub{允许什么变换？}
+写 $T\succeq U$ 表示 $U=(\bigotimes_x A_x)T$。各 $A_x$ 能混合同一点的所有指标。可逆换基给出双向限制。对非零张量，总能挑出一个非零坐标并缩放得到单位张量。
+
+谱点 $F_S$ 在零和单位上取 $0,1$，沿限制不增，对同点合并的张量积乘法，对每一点同时分块的直和加法。故 $F_S(D_S(d))=d$。取 $H=c_S\log_2 F_S$ 后，独立资源的价格相加，而直和满足
+\[
+ H(T\oplus U)=c_S\log_2(2^{H(T)/c_S}+2^{H(U)/c_S}).
+\]
+本文取 $\log=\log_2$，$H(0)=-\infty$。上式只用于 $c_S>0$。
+
+\sub{阅读顺序}
+先读 E 引言与第 5 节，再读 A 第 1、2 节。第 2 页计算价格，第 3 页讨论存在性，第 4 页推导近似下界，第 5 页解释数域应用。E、A 是末页所列 OpenAI 预印本。下文转述其深层定理，给出若干独立推导，不对两篇长证明作完整认证。
+\newpage
+\topic{02 \quad E 定理 1.1、5.3}{从二点距离到凸包平均宽度}
+对实 Hilbert 空间中的非空有限集 $I$，在其有限维线性张成空间取标准高斯向量 $g$。记 $h_I(g)=\max_{x\in I}\langle g,x\rangle$，令
+\[
+ W(I)=\sqrt{2\pi}\,\E h_I(g)
+ =\sqrt{\pi/2}\,\E\big[h_I(g)+h_I(-g)\big].
+\]
+第二式来自对称性。平移只给第一式的被积函数增加均值为零的线性项。支撑函数只看凸包。两点时方括号为 $|\langle g,x-y\rangle|$，故 $W=\|x-y\|$。
+
+\sub{原文的两个层次}
+E 给出任意域上的相容系统。对正直径的 $S$ 有 $H=W(S)\log F_S$，二元线按距离收费，并可选取使非零张量价格只依赖带标号的距离、随位置同比缩放的系统。更强的刚性结论涉及整个欧氏空间上实现这些线长的谱系统。对其中任何一个，
+\[
+ H(D_I(d))=W(I)\log d,\qquad
+ H\Big(\bigotimes_\nu D_{I_\nu}(d_\nu)\Big)=
+ \sum_\nu W(I_\nu)\log d_\nu=:w(Y).
+\]
+这没有给出一般张量的唯一价格。相容的是 $H$。给 $I$ 补空点到 $S$ 时，若 $W(I)>0$，谱点值变成 $F_I(T)^{W(I)/W(S)}$。单点非零张量价格为零。
+
+\sub{平面公式的推导}
+写 $g=ru_\theta$，半径与均匀方向独立，$\E r=\sqrt{\pi/2}$。记单位方向投影长为 $b(\theta)$，于是 $W=\tfrac12\int_0^\pi b(\theta)\,d\theta$。沿凸多边形边界走一周，投影从最小到最大再返回，故边向量 $v_i$ 满足
+\[
+ 2b(\theta)=\sum_i|\langle v_i,u_\theta\rangle|,\qquad
+ \int_0^\pi|\langle v_i,u_\theta\rangle|\,d\theta=2\|v_i\|.
+\]
+所以 $W$ 为半周长。线段按往返计算，单点为零。首页两种任务的价格分别是 $3/2$ 和 $3$。
+
+\sub{复制的边际成本}
+从 $A,B$ 扩到 $A,B,C$，每比特增加 $(AC+BC-AB)/2$，线段内为零。零增价只表示这个不变量看不到障碍。例如原来在 $C$ 处只有一维因子，任何限制都无法把 $C$ 对其余点的矩阵秩从一变为二。
+\newpage
+\topic{03 \quad E 的证明路线与 A 附录 A}{为什么不能直接平均切割秩？}
+切割 $J\mid J^c$ 把张量排成矩阵，记秩为 $r_T(J)$。非平凡切割给出谱点。对共享指标，分开支撑时秩为 $d$，否则为一。沿某方向移动阈值，分开支撑的阈值集合长度恰是投影长。于是平均对数秩自然给出第 2 页的数值。
+
+\sub{障碍在直和}
+在正方形上选水平线和竖直线各一条，均带一个比特。竖切与横切的秩向量分别给两张量 $(2,1),(1,2)$。两秩的几何平均各为 $\sqrt2$，直和后却是 $3$。这说明把若干对数秩平均再指数化可能破坏加法。教学稿进一步构造所有切割秩相同而价格分离的一对张量。
+
+\sub{E 如何绕过这一障碍？}
+\textbf{几何约束。} 用二元线价格定义距离，识别零距离点。线的串接给三角不等式。E 通过交叉估计得到更强的曲率控制。在完备测地谱空间中，中点 $m$ 满足
+\[
+ d(z,m)^2\le [d(z,x)^2+d(z,y)^2]/2-d(x,y)^2/4.
+\]
+欧氏平坦子空间指等距实现整个欧氏空间的部分。仅有上式仍不能保证高维平坦子空间存在。
+
+\textbf{存在与求值分开读。} E 的反证路线把有限上界归约到有限域上的最大维数。若再高一维的立方体角点能任意逼近，填充、缩放和取极限将增加维数。排除这种逼近后，一方面可压缩网络，另一方面可借助局部距离测试安排带标记的置换。两者合并产生过小的重复模拟，最后在原网格上由迹论证导出矛盾。可从 E 的 intro 返回 ports、protocol、descent、diagonal 四个源文件逐段核对。
+
+在已有平坦空间上，插值处理凸包内加点，复制不等式与限制确定三角形值，再以三角形支撑函数的线性组合逼近推广。高维标架的集中性用于选出具有等距不变性的系统。
+
+\sub{可以平均的一类}
+A 附录 A 取有限阿贝尔群乘积的子群 $C$，令 $T_C=\sum_{c\in C}\bigotimes_j e_{c_j}$。此时 $r(J)=|\pi_J C||\pi_{J^c}C|/|C|$，且对整个欧氏空间上的普通谱系统有
+\[
+ H(T_C;x)=\tfrac{\sqrt{2\pi}}2\,\E_g\int_{\R}\log r(\{j:\langle g,x_j\rangle>t\})\,dt .
+\]
+平凡切割取秩一。该等式限制了张量的类别，因而与直和反例相容。
+\newpage
+\topic{04 \quad A §§1、5–15}{两种误差能否绕开线长下界？}
+固定平面有限集 $S$，写 $\Delta=W(S)>0$，$D_Y$ 是目标 $Y$ 的全部坐标数，包含零项。取整个平面上所有满足线长条件的普通复谱系统，逐张量取上确界 $\PP$。共享指标之积有 $\PP(Y)=w(Y)$。一般不能把不同张量各自的上确界当作同一谱点的值。
+
+\sub{A 引言中的有限估计}
+设 $Y$ 为共享指标之积，$Y=Z+G+L$，其中逐项 $Z\in2^{-b}\Z$、$G\in2^q\Z$，整数 $b\ge0,q\ge1$。令
+\[
+ \epsilon=\|L\|_F/\|Y\|_F,\quad
+ \alpha=\log(1+3\epsilon),\quad\beta=b/(b+q),\quad \theta=1-\alpha-\beta .
+\]
+若 $\theta>0$，原文给出
+\[
+ \theta(w(Y)-\PP(Z))\le
+ (\alpha+\beta)\operatorname{diam}(S)\log D_Y+\Delta\log 3 .
+\]
+$G$ 的实范数可以很大。$L$ 只需在范数意义下小，无须被 $2^q$ 整除。若 $b=0,L=0$，A §8 的精细版给出 $\PP(Z)\ge w(Y)$，仅靠上式仍有常数损失。
+
+\sub{从估计到网络下界}
+以 $Y^{\otimes n}$ 代入。若 $b_n/q_n\to0$ 且 $\|L_n\|_F/\|Y\|_F^n\to0$，则 $\theta_n\to1$。因坐标数为 $D_Y^n$，除以 $n$ 后右边趋零，所以 $\liminf\PP(Z_n)/n\ge w(Y)$。
+
+设 $Z_n$ 是 $m_n$ 个线积的局部限制之和，最大线价为 $C_n$。先在各站点取直和，再把各块映到公共输出空间，就得到通常的和。对任一系统，
+\[
+ H(Z_n)\le\Delta\log\Big(\sum_{j=1}^{m_n}2^{C_n/\Delta}\Big)
+ =C_n+\Delta\log m_n .
+\]
+右端与系统无关。取上确界，若 $\log m_n=o(n)$，便有 $C_n\ge nw(Y)-o(n)$。这是至少一项的下界。它既不要求每项都贵，也没有给出实现该价格的网络。
+
+\sub{证明中最容易漏掉的步骤}
+A §§6–8 在已有模比较平坦空间内，把目标铺入格盒并收缩内部，用边界上足以确定其余指标的输入数据恢复下界。体积阶的精度增长超过表面积阶的边界规模。混合项 $G\otimes L$ 未必小，故先合并 $Z+G=Y-L$ 处理范数尾项，再展开余项检查整除性。§§9–15 用当前维数的下界排除下一维缺失，避免循环使用高维结论。
+\newpage
+\topic{05 \quad A §16 及后续}{域迹怎样产生两种误差？}
+设 $T$ 的坐标在数域 $K$ 中。一个嵌入 $\iota$ 下它接近目标 $Y$，其他嵌入下可能数值很大，却能用低价网络描述。逐坐标取迹
+\[
+ G=\operatorname{Tr}_{K/\mathbb Q}(\xi T)
+ =\sum_{\sigma:K\hookrightarrow\mathbb C}\sigma(\xi)\sigma(T).
+\]
+取迹只保证有理性。要让 $G$ 落入 $2^q\Z$，还要控制分母和乘子。若特殊处为复处，共轭嵌入同时出现，目标为实张量时让两个权重各接近 $1/2$。
+
+\sub{把各项放回有限估计}
+设特殊处贡献为 $Y$ 加小误差，选定处用近似之和 $A$ 代替，其他贡献并入余项 $R$，则 $G=Y+A+R$。再选二进有理近似 $Z$ 代替 $-A$，得到
+\[
+ Y=Z+G+\underbrace{(-A-Z-R)}_{L}.
+\]
+要同时控制 $L$ 与 $b/q$。乘子可能放大误差，逐项舍入又可能破坏低价分解。A 通过控制参数解决后一个问题。
+
+\sub{为何需要多项式证书？}
+写 $V=\Phi(z)$，其中 $\Phi$ 为整系数多项式张量。要求对所有复参数 $z'$ 都有 $\PP(\Phi(z'))\le u$。例如固定线网而让局部矩阵条目自由变化，线价统一控制所有输出。这样改动参数后，价格上界仍在。原文另有次数、系数范数和指定参数大小条件，统一价格只是其中一项。
+
+A §16 的阿基米德转移定理在规定的增长范围内，结合所有共轭的 $w+1$ 证书、特殊嵌入的高精度逼近和选定处的 $w-g$ 证书，排除总权重 $\rho$、精度 $Q$ 达到 $\rho Q\ge H_{\rm size}/g^4$ 的相应序列。这里 $H_{\rm size}$ 指原文的大小参数。此阈值不能脱离假设单用。有限素处版本另需固定局部参数及提升校正。§17 讨论矩阵积，附录 A、B 可按兴趣选读。
+
+\sub{原文索引}
+E \quad \src{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}，2026-11-24。
+
+A \quad \src{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}，2026-12-11。
+
+两篇均为 OpenAI Math Release 预印本。点击题名可查 PDF 与源码。原仓库说明各稿核验进度不同。本文按所列版本研读。
+\end{document}
