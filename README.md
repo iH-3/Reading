@@ -4,12 +4,12 @@
 
 | 专题 | 原始数据 | 讲义稿 | 教学稿件 |
 | --- | --- | --- | --- |
-| [张量几何](tensor-geometry/) | [讨论记录](tensor-geometry/raw/discussion.md) | [理论综述与导读](tensor-geometry/lecture/guide.pdf) | [研究性问题与解答提要](tensor-geometry/teaching/problems.pdf) |
+| [张量几何](tensor-geometry/) | [讨论记录](tensor-geometry/raw/discussion.md) | [理论综述与导读](tensor-geometry/lecture/guide.pdf) | [题册](tensor-geometry/teaching/problems.pdf) · [解答提要](tensor-geometry/teaching/solutions.pdf) |
 
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。
 - `raw/` 保存原始讨论、算例、反例、待核对事项和来源定位。增补讨论时保留原有问题的来龙去脉，发现错误时明确更正。
 - `lecture/` 提炼定义、核心定理、证明路线与适用范围。区分原文结论、自行推导和未证推测。
-- `teaching/` 以研究目标组织问题，每题由若干相互衔接的小问组成。教师参考答案与学生题面分开排版。
+- `teaching/` 以研究目标组织问题，每题由若干相互衔接的小问组成。仅对有挑战性的小问给出提示。题册与解答分别成文，各自保存独立的 TeX 源稿和 PDF。
 - 讲义和教学稿同时保留可编辑源稿和编译后的 PDF。

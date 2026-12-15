@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=23mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.23}
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{\noindent{\color{ink}\small #1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/tree/main/preprints/#1}{#2}}
+\begin{document}
+\markright{\normalfont 张量几何 \quad / \quad 解答提要}
+\topic{研究性问题 \quad 教师参考}{六题解答提要}
+\sub{一 \quad 椭圆与退化线段}
+平移项期望为零，$\E|g_1|=\sqrt{2/\pi}$。三差绝对值之和是极差两倍，故 $W(ABC)=(AB+BC+CA)/2$。条件为 $AC+BC\le 2(1+s)$。令 $p=1+s$，$s>0$ 时边界 $x^2/p^2+y^2/(p^2-1)=1$，面积 $\pi p\sqrt{p^2-1}$。零预算给线段。$d>1$ 时换 $s$ 为 $s/\log d$，$d=1$ 时全平面可选。中点切割秩从一到二，限制不可能。
+
+\sub{二 \quad 松弛与构造}
+合并二进制串得 $D_{ABC}(2^n)$。切割秩相乘，故 $x+y,y+z,z+x$ 均至少为 $n$。按此顺序乘 $(a+b-c)/2,(b+c-a)/2,(c+a-b)/2$ 后相加得 $n(a+b+c)/2$，三变量都取 $n/2$ 达到。两短边各送 $n$ 比特，中心取 $e_i\otimes e_j\mapsto\delta_{ij}e_i$，代价 $n(a+b)$。单位正三角形给 $3n/2$ 与 $2n$。松弛解未提供局部映射。
+
+\sub{三 \quad 严格分离}
+第一行支撑 $(j,j)$，第 $j$ 行支撑 $(1,j),(j,1)$，$j>1$。非空互斥，秩均为 $d$。按指标 $1$ 的位置分为三组，每组是一条维数 $d-1$ 的线附一个固定向量。逐点把直和块映回公共空间，得 $H(U)\le\tfrac32\log(3(d-1)^{2/3})$。严格条件为 $d^3>27(d-1)^2$，$d^3/(d-1)^2$ 在 $d>3$ 递增，查 $2,3,24,25$ 得最小值 $25$。差至少 $\tfrac12\log d-\log(1-1/d)-\tfrac32\log3$。幂后秩同为 $d^n$，价差乘 $n$，仍排除限制。
+
+\sub{四 \quad 陪集分块}
+非空纤维形如 $b+K_B$。行标差在 $K_A$ 中恰使行相同，不同的行向量支撑不交。秩为 $|\pi_A C|/|K_A|$，再用 $|C|=|K_A||\pi_B C|$。三元校验码的非平凡秩为 $d$，阈值积分给 $W(ABC)\log d$。平移陪集只置换各点基。问题三排除无结构推广。
+
+\sub{五 \quad 项数开销}
+用 $\PP(Z_n)\le C_n+\Delta\log m_n$ 移项。两项损失分别为 $O(\log n),O(\sqrt n)$。指数项数时每份下极限至少 $w-\lambda\Delta$。按二进制串逐项展开对角张量，$\Delta\log m_n=3n/2$。单份单项粗界为 $w-\Delta\log3$，加强界为 $w$。
+
+\sub{六 \quad 舍入与放大}
+$G=2uM+4vN$，取 $u,v$ 都为 $2^{q-1}$ 的倍数即可，不保证接近一。$R=(\xi-1)Y+\xi E+\xi'E'$，范数至多为三项范数之和，$L=-A-Z-R$。分别舍入因子保持秩至多为一，分母整除 $2^{2h}$。矩阵 $(0.6,1.2)^t(1,2)$ 取整成行 $(1,1),(1,2)$。须同时控制共轭乘子、分母、精度、证书复杂度及幂次放大后的价差。参数变化要求统一上界。
+\end{document}
