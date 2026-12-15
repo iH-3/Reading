@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+% 用 XeLaTeX 编译两次。续编时在两份源稿中使用相同的新题号，保留旧题号。
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{left=23mm,right=23mm,top=22mm,bottom=22mm,headheight=16pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\newfontfamily\hei{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\definecolor{accent}{HTML}{965123}
+\hypersetup{unicode,colorlinks=true,urlcolor=ink,pdftitle={张量几何习题集 · 逐题详解}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.26}
+\pagestyle{myheadings}
+\raggedbottom
+\newcommand{\unit}[2]{\pdfbookmark[0]{#2}{unit#1}%
+{\hei\small\color{ink}张量几何习题集\quad / \quad 逐题详解\hfill #1}\par
+{\hei\LARGE\bfseries #2}\par{\color{ink}\hrule height 1pt}\medskip}
+\newcommand{\itemtitle}[3]{\par\medskip\pdfbookmark[1]{#1 #2}{#1}%
+{\hei\large\bfseries\color{ink}#1\quad #2\hfill{\small\color{accent}#3}}\par\nobreak}
+\newcommand{\hint}[1]{\par{\small\color{accent}#1}\par}
+\newcommand{\partno}[1]{\textbf{(#1)}\enspace}
+\begin{document}
+\markright{\normalfont\small 张量几何 \quad / \quad 逐题详解}
+\unit{E01–E02}{切割秩与局部限制}
+沿用题册的记号与底域约定，$\log=\log_2$。E、A 分别指题册所列的欧氏几何与算术张量几何原文。
+\itemtitle{E01}{从标签表读出价格和切割秩}{}
+用 $i\in[2],j\in[4],k\in[2]$，按 $A,B,C,D$ 排列，
+\[
+T=\sum_{i,j,k}e_i\otimes e_{(i,j)}\otimes e_{(i,k)}\otimes e_{(j,k)}.
+\]
+三角形 $ABC$ 的三边是 $3,4,5$，故 $W(ABC)=6$；$BD=5,CD=3$。独立共享指标的价格相加，得到 $H(T)=6+5\cdot2+3=19$。
+
+沿 $AB|CD$，左侧有效行用 $(i,j)$ 编号，左右重复的标签须一致；右侧有效列由 $(k,i',j')$ 编号，且两份 $k$ 必须相同。固定 $k$ 后，条目就是 $\mathbf{1}_{i=i',\,j=j'}$。所以非零部分为 $[I_8\ I_8]$，秩为 $8$，不是列数 $16$。
+
+沿 $AC|BD$，跨割的是 $i,k$，$j$ 完全在右侧；对每个 $j$ 都复制出同一 $I_4$ 块，秩为 $4$。沿 $AD|BC$，三个标签都跨割；两侧分别有 $16$ 个有效编号，非零部分在重排后为 $I_{16}$。可见同一个标签即使在切割某侧出现两次，也只贡献一个维数因子。这是 A 第 2 节中“共享指标乘积的展开”的一个小算例。
+
+\vspace{10pt}
+\itemtitle{E02}{沿树传递一个指标}{}
+设唯一路径为 $s=v_0,v_1,\ldots,v_h=t$，令 $r_0=\min_{1\le i\le h}d_{v_{i-1}v_i}$。实现 $r_0$：对每条路径边，仅保留标签 $1,\ldots,r_0$；把各条非路径边的两个端点都施以只读第一个坐标的线性泛函，这些边各贡献标量 $1$。在路径的中间顶点，将左右两条边的标签 $a,b$ 映成 $\mathbf{1}_{a=b\le r_0}$，在端点把有效标签送到同标号的输出基向量。施加中间等式后，和式只剩 $\sum_{a=1}^{r_0}e_a\otimes e_a$。
+
+为证不能更大，删掉任一路径边 $e$，树分成含 $s$ 和含 $t$ 的两侧。只有 $e$ 的标签跨割，所以输入的展开秩是 $d_e$。逐站点线性映射合并起来是左右两侧矩阵乘法，不能提高秩；输出 $D_{\{s,t\}}(r)$ 的秩为 $r$，故 $r\le d_e$。取路径边的最小值得 $r\le r_0$。给定算例的最大值是 $3$，旁支虽大却不跨过相应瓶颈割。
+
+\clearpage
+\unit{E03–E04}{直和与线网价格}
+\itemtitle{E03}{同样两项，为什么和的价格不同？}{}
+两站点非零张量可视为矩阵。秩为 $d$ 的矩阵经两端换基后只有左上角的 $I_d$ 非零。投影到前 $d$ 个坐标可得 $D_{\{u,v\}}(d)$，反向补零再逆换基即可恢复原矩阵。两向限制给出相同的谱值，故价格为 $2\log d$。三种 $V$ 都是秩一矩阵，逐站点直和为块对角矩阵，秩总是 $2$，故 $H(U\oplus V)=2$。
+
+\[
+\begin{array}{c|cc}
+V & \operatorname{rank}(U+V) & H(U+V)\\ \hline
+e_2e_2^{\mathsf T} & 2 & 2\\
+U & 1 & 0\\
+-U & 0 & -\infty
+\end{array}
+\]
+
+两个站点分别施行 $V_i\oplus V_i\to V_i,\ (x,y)\mapsto x+y$。原张量只有两个对角块，所以没有混合项；结果恰为普通和。普通和通用上界为 $0+W(\{u,v\})\log 2=2$，这里仅第一种取等。用特征 $2$ 的域时第二种会变成零；实系数的假设不可在表中忽略。
+
+\vspace{10pt}
+\itemtitle{E04}{将一棵三边星形线网做得尽可能短}{}
+
+\partno{1}令 $d=2^n$。三条线的共同输入展开为对 $i,j,k\in[d]$ 求和。中继点将 $e_i\otimes e_j\otimes e_k$ 映到 $\mathbf{1}_{i=j=k}$，于是只留下三端相同的标签。若中继与一个顶点重合，将该局部操作与该顶点的输出合并；可以直接比较两条入线标签并保留其共同值，零长度边不另外收费。
+
+
+\partno{2}定义 $f(O)=OA+OB+OC$，它是凸函数，因为每一项都是平移后的范数。令 $R$ 为绕三角形中心 $O_0$ 的 $120^\circ$ 旋转。$f$ 在此旋转下不变，且 $(O+RO+R^2O)/3=O_0$。因此
+\[
+f(O_0)\le [f(O)+f(RO)+f(R^2O)]/3=f(O).
+\]
+中心距每个顶点为 $1/\sqrt3$，最小线价为 $\sqrt3\,n$。目标张量的谱价格为 $(3/2)n$，差为 $(\sqrt3-3/2)n>0$。前者是题设特定星形模型中的最小实现成本；后者是任何可行线网的必要下界。本题并没有排除其它拓扑达到该下界。
+
+\clearpage
+\unit{A01–A02}{整除与范数误差}
+\itemtitle{A01}{整除对秩究竟能保证什么？}{}
+若 $E=0$，则 $Z=I_r-G\equiv I_r\pmod2$，故 $\det Z$ 是奇整数，实秩为 $r$。若令 $q=0$，取 $G=I_r,\ Z=E=0$，秩可以为零。
+
+现在恢复 $q\ge1$。由 $E=I_r-Z-G$ 可知误差也是整数矩阵，故每个非零条目至少贡献 $1$ 到 $\|E\|_F^2$。令 $m=\lfloor\epsilon^2 r\rfloor$，则 $E$ 的非零条目数至多 $m$，并且 $\operatorname{rank}E\le m$（将其写成逐非零坐标的秩一矩阵之和）。由于 $Z+E=I_r-G$ 满秩，
+\[
+r\le\operatorname{rank} Z+\operatorname{rank} E\le\operatorname{rank} Z+m .
+\]
+取 $G=0$，取 $E=\operatorname{diag}(I_m,0_{r-m})$，$Z=I_r-E$ 实现等号并满足误差条件。这给出精确最小秩 $r-m$。特别地，若 $\epsilon<1/\sqrt r$，则 $m=0$，只能取 $E=0$。若强制 $E\ne0$，此时根本没有可行分解。
+
+$r=8,\epsilon=1/2$ 时 $m=2$，让 $E$ 的头两个对角元为 $1$ 即可，且 $\|E\|_F=\sqrt2$。
+
+\vspace{10pt}
+\itemtitle{A02}{当近似允许二进制分母}{}
+
+\partno{1}这时 $E$ 的条目也在 $2^{-b}\mathbb Z$，每个非零条目对平方范数的贡献至少 $4^{-b}$。于是 $\operatorname{rank}E\le\#\{E_{ij}\ne0\}\le\lfloor4^b\epsilon^2r\rfloor$。与 A01 相同，$Z+E=I_r-G$ 是模 $2$ 可逆的整数矩阵，故 $R\ge\max(0,r-\lfloor4^b\epsilon^2r\rfloor)$。模 $2$ 的对象是 $Z+E$，不能直接把带分母的 $Z$ 模 $2$。
+
+
+\partno{2}支撑法给出 $R\ge16-\lfloor4\cdot(1/4)^2\cdot16\rfloor=12$。取 A 第 2 节中的共享指标为 $Y=D_{\{u,v\}}(16)$。其展开为 $I_{16}$，秩为 $16$，且 $\|Y\|_F=4$，所以本题的绝对误差上限 $1$ 正好对应相对误差 $1/4$。代入得
+\[
+R\ge (1-\epsilon^2)r\frac{q-\log(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}
+=\frac{15(q-\delta)}{q+1},\quad \delta=\log(1+1/\sqrt{15}).
+\]
+这里 $1/4<\delta<1/3$：前者由 $(5/4)^4>2$ 且 $1+1/\sqrt{15}>5/4$；后者由 $(1+1/\sqrt{15})^3=6/5+46/(15\sqrt{15})<2$，末个不等式等价于 $46<12\sqrt{15}$。因此 $q=3$ 时原文的实数下界在 $10$ 与 $11$ 之间，整数下界是 $11$；$q=7$ 时在 $12$ 与 $13$ 之间，整数下界是 $13$。两种下界同时成立，故分别得到 $R\ge12$ 和 $R\ge13$。这里没有证明这两个值都能达到。
+
+支撑法不利用 $q>1$，随 $b$ 增大有指数损失；原文用子式同时利用 $q,b$，有分母 $q+b$，还扣除了范数误差的对数项。
+
+\clearpage
+\unit{A03–A04}{多项式证书与系数提取}
+\itemtitle{A03}{把矩阵分解变成可舍入的多项式证书}{}
+在线 $D_{\{u,v\}}(d)=\sum_{j=1}^d e_j\otimes e_j$ 的两端，分别令 $e_j\mapsto X$ 的第 $j$ 列、$e_j\mapsto Y$ 的第 $j$ 行（视为输出向量）。所得张量坐标是 $(XY)_{ik}=\sum_j X_{ij}Y_{jk}$。因此任意复参数赋值（包括使矩阵退化或为零的赋值）都给 $H(XY)\le\ell\log d$。这个论证只用了每个相容谱系统在该给定放置上对线的定价，所以在同一放置上对这些系统取上确界，$\mathcal P(XY)\le\ell\log d$ 仍成立。固定目标 $V=X_0Y_0$ 时，证书还要记录实现它的赋值 $(X_0,Y_0)$。A 第 16 节的价格界要对全部复赋值成立，参数大小限制只针对这组指定赋值。应用于渐近问题时，还须统一核对次数、系数和指定参数的增长条件。
+
+每一条目是 $d$ 个不同的二次单项式之和，系数皆为 $1$，所以总次数 $2$、系数 $\ell^1$ 范数 $d$。实二进有理赋值时，条目分母整除 $2^{2h}$，由于是在同一个分母下求和，不会因为有 $d$ 项再乘一次分母。若 $h\ge1$，只留一个非零乘项，两个输入都取 $2^{-h}$，即可达到这个分母。
+
+$\Psi(0)$ 秩一，价格为零；$\Psi(t)$ 在 $t\ne0$ 时秩二，价格为 $\ell>0$。这说明 $\Psi$ 这个\textbf{给定参数族}不能凭一个低价求值就拿到统一的零价证书；不排除同一张量另有低价证书。
+
+\vspace{10pt}
+\itemtitle{A04}{从便宜的求值中抽取系数}{}
+
+\partno{1}$T_1=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1$。各 $V(t)$ 都是非零简单张量，价格为零，因为它和单位张量互为局部限制（用非零向量和对它取值 $1$ 的泛函）。从第一站点切割，$T_1$ 的两行分别支撑于 $\{10,01\}$ 和 $\{00\}$，故秩 $2$，不能是简单张量。
+
+
+\partno{2}先分离奇次项，令 $B=(V(1)-V(-1))/2=T_1+T_3$。偶次项给出 $T_0=V(0)$ 和 $T_2=(V(1)+V(-1))/2-V(0)$。再用第四个点得到
+\[
+V(2)-T_0-4T_2=2T_1+8T_3=8B-6T_1.
+\]
+解出 $T_1$ 并按 $0,1,-1,2$ 的顺序合并，得到权重 $-1/2,1,-1/3,-1/6$，即
+\[
+T_1=-\tfrac12V(0)+V(1)-\tfrac13V(-1)-\tfrac16V(2).
+\]
+验证方法是分别代入 $1,t,t^2,t^3$，右侧的标量输出依次为 $0,1,0,0$，所以它选中的恰是一次项。每个非零权重可吸收进一端的线性映射，各项仍为零价；四项的普通和是逐站点直和的限制，故 $H(T_1)\le W(S)\log4=2W(S)$。这个界只反映四项公式的成本。若直接对第（1）问的三个简单张量使用同一上界，还能得到 $H(T_1)\le W(S)\log 3$。两者都未确定精确价格。
+
+
+\partno{3}若 $\lambda_i,t_i\in\mathbb Z[1/2]$ 给出普适公式，则应有 $\sum_i\lambda_i t_i=1$、$\sum_i\lambda_i t_i^3=0$。模 $3$ 合法，因为 $2$ 可逆；在 $\mathbb F_3$ 中 $t_i^3=t_i$，两式左端同余，右端却不同余，矛盾。故任取有限多个二进有理求值点，都不能用纯二进权重普适地提取一次项。例如第（2）问的求值全是整数坐标的张量，权重却引入了因子 $3$。合并后 $T_1$ 的坐标仍是整数，故分母障碍针对提取公式的权重。这并不否定 A 第 16 节 先追踪分母、再选择和利用插值方案的做法。
+
+% 在此续写新题，必要时用 \clearpage 和 \unit 开始下一节。
+\end{document}
