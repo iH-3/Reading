@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=23mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.16}
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{\noindent{\color{ink}\small #1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pair}[2]{\operatorname{Re}\langle #1,#2\rangle}
+\newcommand{\paper}{\href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces}{Claude (Anthropic) 原文与 Lean 源码}}
+\begin{document}
+\markright{\normalfont Hilbert 空间不变子空间问题 \quad / \quad 证明导读}
+\topic{01 \quad 定理 1.1 与证明目标}{怎样让每个非零向量都成为循环向量？}
+\paper\quad \emph{A counterexample to the invariant subspace problem on $\ell^2$}
+
+\textbf{原文结论。} 在 $H=\ell^2(\mathbb N,\C)$ 上存在收缩算子 $T$，使闭线性子空间 $M$ 一旦满足 $TM\subseteq M$，就有 $M=0$ 或 $M=H$。任一可分无限维复 Hilbert 空间都有可数正交规范基，故可用酉共轭搬运此例。以下内积对第一变量线性。
+
+\sub{把子空间换成两个向量}
+非零 $\xi$ 生成的最小闭不变子空间是 $\overline{\C[T]\xi}$，因为多项式轨道是线性空间，且 $T$ 连续。若它真包含于 $H$，就有非零向量与它正交。反过来，任取非零真闭不变子空间，在其中及其正交补各取一个单位向量，所有多项式的矩阵元都为零。因此只须做到
+\[
+ \forall\,\|\xi\|=\|\zeta\|=1,\quad \exists q\in z^2\C[z],
+ \qquad \pair{q(T)\xi}{\zeta}>0 .
+\]
+这里额外要求了二阶消失。第 3 页将说明这个要求如何帮助我们分离两个端点。
+
+\sub{有限维的障碍怎样变成工具}
+设 $K$ 为 $d$ 维，$t^d=0$，且 $e,te,\ldots,t^{d-1}e$ 是基。称 $(K,t)$ 为块。用 $z^j\mapsto t^je$ 将它看成 $\C[z]/(z^d)$。对非零 $v$，记首个非零坐标位置为 $k$，则
+\[
+ v=t^kp(t)e,\quad p(0)\ne0,\qquad
+ \C[t]v=\ran t^k,\qquad I(t)v=\ran t^{k+2},\quad I(t)=t^2\C[t].
+\]
+事实上 $p(t)$ 是非零常数乘以单位算子加幂零项，有限几何级数给出其逆。又 $\ran t^k=\ker t^{d-k}$，因为二者由同一段尾基张成。基可以不正交。
+
+每个块都有一条不变子空间链。新块把旧块的多个副本接成一条更长的链。我们让输入在链的前部留下坐标，让输出能在链的尾部被检测到。最终只需对足够多的副本同时做到这一点。
+
+\newpage
+\topic{02 \quad 引理 3.1 与引理 3.2(a)}{怎样把许多条链接成一条？}
+给定 $\tau>0$，$\|t\|+\tau\le1$。在正交和 $K^D$ 上，$[b]_j$ 表示只在第 $j$ 槽放入 $b$，槽号从 $0$ 起。先令
+\[
+ (xv)_j=tv_j,\qquad (yv)_j=u_jtv_j+\tau v_{j-1},\qquad v_{-1}=0.
+\]
+于是 $xy=yx$，$x^d=0$。要同时做到 $y^D=0$ 和两端符号相反，选择
+\[
+ u_0=-1,\quad u_{D-1}=1,\quad |u_j|\le\tau\ (0<j<D-1),
+ \qquad \prod_j(1-u_jz)\equiv1\pmod {z^d}.
+\]
+\sub{用许多小因子抵消两个大因子}
+取整数 $\nu\ge d\tau^{-d}$，令 $g$ 为 $(1-z^2)^{-1/\nu}$ 截至次数 $d-1$ 的部分。其非常数项系数绝对值至多 $1/\nu$，因为第一个正次系数为 $1/\nu$，此后相邻非零系数之比为 $(k+1/\nu)/(k+1)\le1$。分解 $g=\prod_{i=1}^{d-1}(1-\lambda_i z)$，不足处补零。若 $|\lambda_i|>\tau$，代入其倒数得
+\[
+ 1\le \nu^{-1}\sum_{m=1}^{d-1}|\lambda_i|^{-m}<d\tau^{-d}/\nu\le1 .
+\]
+将每个 $\lambda_i$ 重复 $\nu$ 次，另放 $2d-1$ 个零作中间槽。于是 $D\ge2d+1$，总乘积为 $(1-z^2)g^\nu$，满足同余式。
+
+若前 $i$ 槽为零，则 $y-u_ix$ 使前 $i+1$ 槽为零。故 $\prod_i(y-u_ix)=0$。展开后低次 $x$ 项由同余式消去，高次项由 $x^d=0$ 消去，只余 $y^D=0$。
+
+\sub{最后才选接头的大小}
+令 $g_{ij}=x^iy^j[e]_0$，$0\le i<d,\ 0\le j<D$。其张成空间对 $x,y$ 不变，含第零槽，且 $(y-u_jx)[b]_j=\tau[b]_{j+1}$ 对 $j<D-1$ 成立，故这 $Q=dD$ 个向量成基。令 $R$ 仅把 $g_{d-1,j}$ 送到 $g_{0,j+1}$，其余送零，越界记零。取 $\varepsilon>0$ 使 $\varepsilon\|R\|\le\tau$。沿基逐步作用可得
+\[
+ S=x+\varepsilon R,\quad S^{i+dj}[e]_0=\varepsilon^jg_{ij},\quad
+ S^d=\varepsilon y,\quad S^Q=0 .
+\]
+故 $S$ 循环且 $\|S-x\|\le\tau$。即使基的条件数很大，$R$ 也已在选 $\varepsilon$ 前固定。
+
+\newpage
+\topic{03 \quad 引理 3.2(b)(c)}{同一个块怎样兼顾可达性与分离性？}
+记 $I_1(t)$ 为 $I(t)$ 的算子范数闭单位球。令 $V^-v=\sqrt2 v_0$，$V^+v=\sqrt2 v_{D-1}$，相应的槽投影为 $E_-,E_+$。
+
+\sub{Reach \quad 从首槽输入检测末槽输出}
+设 $\|v\|,\|w\|\le2$，且 $\|V^-v\|,\|V^+w\|\ge1/2$。由 $S^{d^2}=\varepsilon^dy^d$，其像在首槽为零，因为首槽上迭代的是 $-t$。末槽上迭代的是 $t$，故末槽包含于 $\ker S^{d^2}=\ran S^{Q-d^2}$。于是 $v$ 在新链的首非零位置 $k<d^2$，而
+\[
+ I(S)v=\ran S^{k+2}\supseteq\ran S^{Q-d^2},
+ \qquad k+2\le d^2+1\le Q-d^2 .
+\]
+可取 $A_0v=[w_{D-1}]_{D-1}$，$A_0\in I(S)$。矩阵元为正，归一化仍为正。对 $A\in I_1(S)$ 取实部最大值，此函数在上述向量对上连续（改变量至多 $2\|\Delta v\|+2\|\Delta w\|$）。定义域紧且非空，故最小值 $\mu>0$。它只在本层统一。
+
+\sub{Split \quad 让两端执行不同的旧多项式}
+置 $Z=x(E_+-E_-)$。因 $Z^2\pm xZ=2x^2E_\pm$，考虑
+\[
+ W_\pm=(y^2\pm Sy)/2=(\varepsilon^{-2}S^{2d}\pm\varepsilon^{-1}S^{d+1})/2\in I(S).
+\]
+中间对角项及移位各至多 $\tau$，故 $\|y-Z\|\le2\tau$。由 $\|y\|\le2$、$\|S\|,\|Z\|\le1$，两项乘积误差分别至多 $6\tau,3\tau$，故 $\|W_\pm-x^2E_\pm\|\le9\tau/2$。
+
+对 $A\in I_1(t)$ 唯一写成 $A=p_A(t)t^2$，其中 $p_A=\sum_{0\le i<d-2}c_iz^i$。取 $L\ge1$ 统一控制 $\sum(i+1)|c_i|$，有限维紧性保证存在。对收缩 $X,Y$，逐幂作差给出
+\[
+ \|p_A(X)\|\le L,\quad \|p_A(X)-p_A(Y)\|\le L\|X-Y\|,\quad
+ \|X^2p_A(X)-Y^2p_A(Y)\|\le2L\|X-Y\|.
+\]
+给定 $A_\pm\in I_1(t)$，令 $G_0=\sum_\pm p_{A_\pm}(S)W_\pm$。它距 $C=A_-\oplus0\oplus\cdots\oplus A_+$ 至多 $2L(9/2+1)\tau\le\beta=12L\tau$。因 $\|C\|\le1$，取 $G=G_0/(1+\beta)\in I_1(S)$，则 $\|G-C\|\le2\beta$。
+
+\newpage
+\topic{04 \quad 原文第 4 节与第 5 节 Fibers}{如何保住一个固定的正下界？}
+从 $K_0=\C,T_0=0,\mu_0=\tau_0=1$ 开始。第 $n$ 层确定后，先算 $L_n=L(T_n)$，再选 $0<\tau_{n+1}\le\tau_n/2$ 使
+\[
+ \gamma_{n+1}=24L_n\tau_{n+1}\le2^{-n-3}\min_{0\le j\le n}\mu_j .
+\]
+用上两页得到 $K_{n+1}=K_n^{D_{n+1}},T_{n+1}=S,\mu_{n+1}>0$。每步可行，因为 $\|T_n\|+\tau_{n+1}\le\sum_{j=1}^{n+1}2^{-j}<1$。固定 $n$ 后有 $\sum_{m>n}\gamma_m\le\mu_n/4$，无需全体 $\mu_n$ 有正下界。
+
+\sub{同一个旧向量出现在两个端点}
+用 $Jb=([b]_0+[b]_{D-1})/\sqrt2$ 等距嵌入。递增并的完备化可分且维数无限，认作 $H$。正交投影 $P_m$ 强收敛到恒等。每层将 $A$ 复制到所有槽，因 $(A\otimes1)J=JA$ 且范数不变，在稠密并上定义了相容作用，连续延拓得 $\widehat A$。这保持乘法和单位。于是
+\[
+ \|\widehat T_{m+1}-\widehat T_m\|\le\tau_{m+1},\qquad
+ T=\lim_m\widehat T_m,\quad \|T\|\le1,\quad \|T-\widehat T_m\|\le2\tau_{m+1}.
+\]
+\sub{固定起点，再把终点推远}
+给定单位向量 $\xi,\zeta$，固定 $n\ge1$，使 $a=P_{n-1}\xi,b=P_{n-1}\zeta$ 各自误差至多 $1/8$。任取 $N\ge n$，置 $v=P_N\xi,w=P_N\zeta$。于是 $\|v-a\|,\|w-b\|\le1/8$。对等概率符号串 $s$，记 $V^s=V_{n+1}^{s_{n+1}}\cdots V_N^{s_N}$，空串取恒等。由
+\[
+ V^\pm J=1,\qquad \tfrac12\sum_\pm\|V^\pm u\|^2\le\|u\|^2
+ \quad\Longrightarrow\quad \E_s\|V^sv-a\|^2\le1/64 .
+\]
+对 $w,b$ 同理。各自误差至少 $1/4$ 的比例至多 $1/4$，故至少一半路径两项都好。其上 $\|V^sv\|\le5/4$，且 $\|V_n^-V^sv\|\ge7/8-\sqrt2/4>1/2$，对 $w$ 用正号也成立。由 Reach 选 $A_s\in I_1(T_n)$，坏路径取零，就有
+\[
+ C=\E_s(V^s)^*A_sV^s,\qquad \pair{Cv}{w}\ge\mu_n/2 .
+\]
+
+\newpage
+\topic{05 \quad Splitting 与 Limit}{如何把许多选择合成一个多项式？}
+每条路径的 $A_s$ 都可依赖向量对。现在需把平均算子 $C$ 换成 $T_N$ 的一个多项式，且误差不能随路径条数成倍增长。
+
+\sub{按最外层的符号分组}
+断言存在 $A\in I_1(T_N)$ 满足 $\|A-C\|\le\rho_N=\sum_{n<m\le N}\gamma_m$。$N=n$ 时只有空串，直接取 $A=C$。其余情形按 $s_N$ 分组，利用
+\[
+ \tfrac12(V_N^-)^*BV_N^-u=[Bu_0]_0,\qquad
+ \tfrac12(V_N^+)^*BV_N^+u=[Bu_{D-1}]_{D-1}
+\]
+得 $C=C_-\oplus0\oplus\cdots\oplus C_+$，两端各自是前一层的平均。归纳所得替换误差是两端误差的最大值，至多 $\rho_{N-1}$。再用一次 Split 只增加 $\gamma_N$，即得断言。这里正交直和的范数公式阻止了误差翻倍。
+
+\sub{在最后一层才选择多项式}
+令 $q(z)=z^2p_A(z)$，则 $\widehat A=q(\widehat T_N)$。由第 3 页的估计，
+\[
+ \|q(T)-\widehat A\|\le2L_N\|T-\widehat T_N\|
+ \le4L_N\tau_{N+1}\le\gamma_{N+1}.
+\]
+又 $\|\widehat A\|\le1$，将 $\xi,\zeta$ 换成 $v,w$ 的总误差至多 $\delta_N=\|\xi-v\|+\|\zeta-w\|$。综上
+\[
+ \pair{q(T)\xi}{\zeta}\ge\mu_n/2-\rho_N-\gamma_{N+1}-\delta_N
+ \ge\mu_n/4-\delta_N>0
+\]
+对充分大的 $N$ 成立。固定的是 $n$，故 $\delta_N\to0$ 足够。允许 $q$ 随 $N$ 改变，无须多项式序列收敛。第 1 页的判据完成证明。
+
+\sub{对读 Lean 时应核对什么？}
+\texttt{Statement.OnL2} 量化所有闭复子模，要求正向不变，结论为底或顶。收缩界是构造给出的附加信息。按原仓库 \texttt{DEVIATIONS.md} 的 F1、R6，Lean 用零延拓的强极限，在 $K_N$ 上比较作用，再以 $\|q(T)\|\le2$ 控制向量误差，故末项为 $2\delta_N$。两条路线均得到矛盾。本讲义重推纸面论证，未在本地重编 Lean。
+\end{document}

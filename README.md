@@ -5,6 +5,7 @@
 | 专题 | 原始数据 | 讲义稿 | 教学稿件 |
 | --- | --- | --- | --- |
 | [张量几何](tensor-geometry/) | [讨论记录](tensor-geometry/raw/discussion.md) | [理论综述与导读](tensor-geometry/lecture/guide.pdf) | [题册](tensor-geometry/teaching/problems.pdf) · [逐题详解](tensor-geometry/teaching/solutions.pdf) |
+| [Hilbert 空间不变子空间问题](invariant-subspace/) | [讨论记录](invariant-subspace/raw/discussion.md) | [反例构造与证明](invariant-subspace/lecture/guide.pdf) | [题册](invariant-subspace/teaching/problems.pdf) · [逐题详解](invariant-subspace/teaching/solutions.pdf) |
 
 ## 维护约定
 

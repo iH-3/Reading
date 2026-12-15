@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=23mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.16}
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{\noindent{\color{ink}\small #1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pair}[2]{\operatorname{Re}\langle #1,#2\rangle}
+\newcommand{\paper}{\href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces}{Claude (Anthropic) 原文与 Lean 源码}}
+\begin{document}
+\markright{\normalfont Hilbert 空间不变子空间问题 \quad / \quad 逐题详解}
+\topic{详解 \quad 第 1 题与第 2 题}{轨道、尾链与乘子}
+\sub{1(a) \quad 闭包不可略去}
+$\C[T]\xi$ 是包含 $\xi$ 的最小不变线性空间。若 $x_j\to x$，则 $Tx_j\to Tx$，故其闭包仍不变。无非零真闭不变子空间时，这个闭包对 $\xi\ne0$ 必为全空间。反向取任意非零闭不变子空间中的 $\xi\ne0$，它必须连同轨道闭包一起包含在其中。
+
+代数轨道是 $\bigcup_{r\ge0}\operatorname{span}\{\xi,\ldots,T^r\xi\}$。在无限维完备空间中，每一项均为闭真子空间，内部为空（含球则平移、伸缩后包含全空间）。由 Baire 定理，其并不可能为全空间。因而反例仍有稠密的真不变线性子空间。
+\sub{1(b) \quad 取最早出现的位置}
+写 $v=t^kp(t)e$，$p(0)=c\ne0$。令 $Y=1-c^{-1}p(t)$，则 $Y^d=0$，故 $p(t)^{-1}=c^{-1}\sum_{j=0}^{d-1}Y^j$。从 $v$ 可恢复 $t^ke$，再逐次作用得到整个尾段。任一非零不变子空间中取 $k$ 最小的向量，其尾段包含所有其他向量，故该空间恰为 $\ran t^k$。补上 $k=d$ 得零空间。乘以 $t^2$ 得 $I(t)v=\ran t^{k+2}$，指数至少为 $d$ 时取零，尤其 $d\le2$ 时恒为零。
+\sub{1(c) \quad 多项式的核与像}
+$T$ 没有特征向量，否则其张成的直线给出矛盾。故每个 $T-\lambda$ 单射，在复数域上分解 $p$ 即得 $p(T)$ 单射，非零常数也成立。像的闭包因交换性而不变，且非零，故稠密。特别地 $T^2\xi\ne0$，它的多项式轨道就是 $z^2\C[z]$ 作用于 $\xi$ 所得的集合。反向因该集合包含于完整轨道，稠密性足够。
+\sub{2(a) \quad 一个达到下界的复数例子}
+一次和二次系数消失给出 $\sum u_j=0$ 与 $\sum_{i<j}u_iu_j=0$。平方第一式得 $\sum u_j^2=0$。两端共贡献 $2$，故中间 $r$ 项满足
+\[
+ 2=\Big|\sum_{\rm mid}u_j^2\Big|\le r\tau^2 .
+\]
+全实时平方和无法为零。取四对 $\pm i/2$，中间八项之和为零，平方和为 $-2$。直接验算 $(1-z^2)(1+z^2/4)^4\equiv1\bmod z^3$。
+
+\newpage
+\topic{详解 \quad 第 2 题续与第 3 题}{为什么接头再小也能到达末槽？}
+\sub{2(b) \quad 从形式级数到有限乘积}
+取整数 $\nu\ge d\tau^{-d}$，展开 $(1-w)^{-1/\nu}=\sum h_kw^k$。有 $h_0=1$，$h_1=1/\nu$，$h_{k+1}/h_k=(k+1/\nu)/(k+1)\le1$。令 $g=\sum_{2k<d}h_kz^{2k}$，在商环中取幂可得 $(1-z^2)g^\nu=1\bmod z^d$。
+
+因 $g(0)=1$，其根均非零。按重数取根的倒数 $\lambda_i$，补零至 $d-1$ 个，则 $g=\prod_i(1-\lambda_i z)$。若 $|\lambda_i|>\tau$，代入 $1/\lambda_i$，移走常数项得 $1\le(d-1)\tau^{-d}/\nu<1$。将每个倒数重复 $\nu$ 次，中间再补 $2d-1$ 个零，加上两端共 $\nu(d-1)+2d+1$ 项。$d\le2$ 时 $g=1$，无需寻找根。
+\sub{2(c) \quad 逐槽消去}
+$x$ 与移位、逐槽标量以及自身交换，故与 $y$ 交换。按 $i=0,\ldots,D-1$ 依次施加 $y-u_ix$。第 $i$ 步输入的前 $i$ 槽为零，第 $i$ 槽输出为 $(u_i-u_i)tv_i+\tau v_{i-1}=0$。所以乘积是零。若 $\prod(1-u_jz)=\sum f_kz^k$，展开得到 $\sum f_kx^ky^{D-k}=0$。$f_0=1$，$0<k<d$ 时 $f_k=0$，其余项含 $x^d$，故 $y^D=0$。幂零的 $x$ 在非零空间上无逆，此处用齐次展开避开了除法。
+\sub{3(a) \quad 先成基，再调范数}
+由 $x^d=y^D=0$ 和交换性，所列向量的张成空间对二者不变。$g_{i0}$ 张成首槽。若含第 $j$ 槽，作用 $y-u_jx$ 就得到下一槽的 $\tau$ 倍。因 $\tau>0$，由维数计数成基。定义 $Rg_{d-1,j}=g_{0,j+1}$，其余基向量送零，令 $g_{0,D}=0$。取 $\varepsilon=\tau/(1+\|R\|)$，置 $S=x+\varepsilon R$，即有近似界和收缩界。
+
+从 $g_{ij}$ 出发，每步增加 $i$，越过行末时回到 $i=0$ 且 $j$ 加一，并乘 $\varepsilon$。走 $d$ 步恰越界一次，故 $S^dg_{ij}=\varepsilon g_{i,j+1}$（末列均为零）。这给出 $S^d=\varepsilon y$，进而 $S^{dD}=0$。又 $S^{i+dj}[e]_0=\varepsilon^jg_{ij}$，各倍数非零，故循环。
+
+\newpage
+\topic{详解 \quad 第 3 题续与第 4 题}{从定性可达到定量分离}
+\sub{3(b) \quad 先逐对选择，再统一下界}
+令 $Q=dD$。$y^d$ 的首槽输出为 $(-t)^dv_0=0$，而只占末槽的向量经 $y^d$ 变为零。用 $S^{d^2}=\varepsilon^dy^d$ 即知 $v\notin\ran S^{d^2}$，末槽包含于 $\ker S^{d^2}=\ran S^{Q-d^2}$。第 1 题给出的 $k$ 满足 $k<d^2$，故
+\[
+ k+2\le d^2+1\le d^2+d\le Q-d^2 .
+\]
+于是可在 $I(S)$ 中找到 $A_0$ 将 $v$ 送到 $[w_{D-1}]_{D-1}$。这向量非零，取 $A=A_0/\|A_0\|$ 后实部为 $\|w_{D-1}\|^2/\|A_0\|>0$。
+
+固定该 $A$，连续性保证在此对的某邻域仍至少达到此值的一半。允许的向量对构成有限维闭有界集，由有限子覆盖取这些半值的最小值即得 $\mu$。集合非空，可取单位首槽和单位末槽向量。这里不曾要求同一个 $A$ 适用所有向量对。
+\sub{4(a) \quad 只在旧块上控制系数}
+$t^2,\ldots,t^{d-1}$ 作用于 $e$ 得到一段基，故表示唯一。有限维坐标函数连续，单位球紧，取加权系数和的最大值与 $1$ 中较大者为 $L$。空和时取 $L=1$。对收缩 $X,Y$，
+\[
+ X^j-Y^j=\sum_{r=0}^{j-1}X^r(X-Y)Y^{j-1-r}.
+\]
+展开相邻抵消，不要求交换。范数至多 $j\|X-Y\|$。分别用 $i\le i+1$、$i+2\le2(i+1)$ 求和即得两界，另有 $\|p_A(X)\|\le\sum|c_i|\le L$。
+\sub{4(b) \quad 由两个符号分离两个投影}
+令 $\sigma=E_+-E_-$。因 $\sigma^2=E_++E_-$ 且与 $x$ 交换，$Z^2\pm xZ=2x^2E_\pm$。将 $Z,x$ 换成 $y,S$ 得 $W_\pm=(y^2\pm Sy)/2$。代入 $y=S^d/\varepsilon$，幂次为 $2d,d+1$，均至少为二。中间对角块和单向移位各至多 $\tau$，故 $\|y-Z\|\le2\tau$。于是
+\[
+ \|y^2-Z^2\|\le(\|y\|+\|Z\|)2\tau\le6\tau,\quad
+ \|Sy-xZ\|\le\|S\|2\tau+\tau\|Z\|\le3\tau .
+\]
+相加再除二得所求。即使 $d=1$，两项同次，仍在理想内。
+
+\newpage
+\topic{详解 \quad 第 4 题续与第 5 题}{为什么误差只按层数累积？}
+\sub{4(c) \quad 归一化的代价}
+写 $p_\pm=p_{A_\pm}$。目标 $B=\sum_\pm p_\pm(x)x^2E_\pm$ 在两端分别作用为 $A_\pm$，中间为零。\par 取 $G_0=\sum_\pm p_\pm(S)W_\pm$，在每项插入 $p_\pm(S)x^2E_\pm$ 得
+\[
+ \|G_0-B\|\le\sum_\pm\big(L\cdot9\tau/2+L\tau\cdot1\big)
+ =11L\tau\le\beta=12L\tau .
+\]
+因此只知 $\|G_0\|\le1+\beta$。为使下一次仍能应用单位球的系数界，令 $G=G_0/(1+\beta)$。由理想对多项式乘法封闭，$G\in I_1(S)$，且 $\|G-G_0\|=\beta\|G\|\le\beta$。合计至多 $24L\tau$。
+\sub{5(a) \quad 逐层取平均}
+单层均方为 $\|u_0\|^2+\|u_{D-1}\|^2\le\|u\|^2$。先固定外层符号，对最靠近 $n$ 的符号平均，去掉一个因子，重复到空串即可。若只有一步，单位首槽向量沿负号的像范数为 $\sqrt2$，故逐条估计失败。
+\sub{5(b) \quad 两种向量必须同时合格}
+$V^\pm J=1$ 给出 $V^sa=a$，故 $\E_s\|V^sv-a\|^2\le1/64$。误差至少 $1/4$ 的路径每条贡献至少 $1/16$，比例至多 $1/4$。对 $w,b$ 重复并用并集界，至少一半路径两项都小于 $1/4$，不需要独立性。
+
+在这些路径上，$\|V^sv\|\le1+1/4$。由 $a\in K_{n-1}$ 有 $V_n^-a=a$，所以 $\|V_n^-V^sv\|\ge7/8-\sqrt2/4>1/2$。对 $w$ 换正号。应用 3(b) 得到每条好路径的 $A_s$，坏路径取零。由伴随定义，矩阵元的实部等于这些实部的平均，至少为 $\mu_n/2$。
+\sub{5(c) \quad 分组后取最大值}
+空串时 $C=A_\varnothing$。固定末符号后对其余符号平均，得到 $C_\pm$。由于 $(V_N^-)^*b=\sqrt2[b]_0$，$(V_N^+)^*b=\sqrt2[b]_{D-1}$，末符号概率 $1/2$ 正好抵消两个 $\sqrt2$，故 $C$ 是两端放 $C_\pm$ 的直和。归纳地换成 $A_\pm$，误差至多 $\rho_{N-1}$，因为各槽误差平方和至多 $\rho_{N-1}^2\|u\|^2$。再用 4(c) 付出 $\gamma_N$，得到 $\rho_N$。
+
+\newpage
+\topic{详解 \quad 第 6 题}{把有限层的正矩阵元带到极限}
+\sub{6(a) \quad 先得到本层常数，再缩小下一步}
+设 $\mu_0=\tau_0=1$，$L_n=L(T_n)$。可直接取
+\[
+ \tau_{n+1}=\min\left\{\tau_n/2,\ \frac{2^{-n-3}}{24L_n}\min_{0\le j\le n}\mu_j\right\}.
+\]
+每项正，且 $\|T_n\|+\tau_{n+1}\le\sum_{m=1}^{n+1}2^{-m}<1$。对 $m>n$ 有 $\gamma_m\le2^{-m-2}\mu_n$，故尾和至多 $2^{-n-2}\mu_n$。单有可和性不控制相对大小，例如抽象数列 $\gamma_m=2^{-m},\mu_n=4^{-n}$ 的尾和与 $\mu_n$ 之比为 $2^n$。
+\sub{6(b) \quad 两种延拓只在旧空间上相同}
+对 $A\in B(K_n)$，逐层取正交直和，因 $(A\otimes1)J=JA$，所得算子在稠密并上相容，范数等于 $\|A\|$。连续延拓记为 $\widehat A$。在每个后继空间上检验即知此映射保持和、积与单位。因此 $\|\widehat T_{n+1}-\widehat T_n\|\le\tau_{n+1}$，极限 $T$ 存在且 $\|T-\widehat T_n\|\le2\tau_{n+1}$。
+
+令 $P_n$ 为正交投影。递增并稠密意味着任一向量到 $K_n$ 的距离趋零，故
+\[
+ \|(T-T_nP_n)u\|\le2\tau_{n+1}\|u\|+\|(1-P_n)u\|\longrightarrow0 .
+\]
+这不能升级为范数收敛。下一层有中间槽与 $JK_n$ 正交，在该槽上 $\widehat T_n$ 是 $T_n$ 的副本，零延拓则为零。故 $\|T-T_nP_n\|\ge\|T_n\|-2\tau_{n+1}\to\|T\|$。下问独立证明无非平凡闭不变子空间，因而 $T\ne0$，此下界足够。
+\sub{6(c) \quad 一个固定的正数对一个趋零的误差}
+若 $M$ 非零、真、闭且不变，取单位 $\xi\in M,\zeta\perp M$。选定 $n$，使两向量投影到 $K_{n-1}$ 的误差均至多 $1/8$。对 $N\ge n$，投影的收缩性保证 $v=P_N\xi,w=P_N\zeta$ 满足 5(b)。由 5(c) 得 $A\in I_1(T_N)$，实部至少 $\mu_n/2-\rho_N$。取 $q=z^2p_A$，则 $q(\widehat T_N)=\widehat A$。由 4(a) 得 $\|q(T)-\widehat A\|\le4L_N\tau_{N+1}\le\gamma_{N+1}$。由 $\|\widehat A\|\le1$ 逐个替换输入和测试向量得
+\[
+ 0=\pair{q(T)\xi}{\zeta}\ge\mu_n/4-\|\xi-v\|-\|\zeta-w\|.
+\]
+令 $N$ 趋于无穷就矛盾。若 $n=N$，则 $\mu_N$ 可能比投影误差消失得更快。
+\end{document}
