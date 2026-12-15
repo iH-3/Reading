@@ -16,6 +16,10 @@
 
 第四题可在阅读原综述第 3 页的阿贝尔码公式之后完成。题册和逐题详解仍独立存放。导论的插图使用 TikZ。
 
+## 上手练习
+
+[原始习题索引](raw/exercises/)按批次收录练习。第 01 批共 8 题，可直接打开[题目](raw/exercises/batch-01/problems.md)或[逐题详解](raw/exercises/batch-01/solutions.md)。教学题册另用中文数字编号。
+
 ## 研读版本
 
 | 记号 | OpenAI Math Release 预印本 | 版本 | 源码入口 |
