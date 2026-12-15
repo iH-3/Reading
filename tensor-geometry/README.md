@@ -2,6 +2,20 @@
 
 两篇文章共用一个问题。若同一个指标要在几个位置同时出现，局部线性操作需要多少线长？第二篇允许实范数误差和整除误差同时出现。
 
+## 本科生从这里开始
+
+[张量欧氏几何与算术张量几何导论](lecture/intro.pdf) · [XeLaTeX 源稿](lecture/intro.tex)
+
+读过矩阵乘法和秩即可开始。导论共 11 页，按三讲编排。第 5 页需要基础积分，高斯表示与矩阵乘法指数可选读。
+
+| 页码 | 阅读目标 | 配套题册 |
+| --- | --- | --- |
+| 2–4 | 用矩阵展开判断局部变换是否可行，区分直和与普通和 | 第一题（4）、第三题（1）–（2） |
+| 5–7 | 从投影算出半周长，比较构造成本与谱下界，理解矩阵乘法实例 | 第一、二题及第三题（3）–（4） |
+| 8–11 | 通过同余与范数理解双误差，从有限估计推到渐近下界 | 第五、六题 |
+
+第四题可在阅读原综述第 3 页的阿贝尔码公式之后完成。题册和逐题详解仍独立存放。导论的插图使用 TikZ。
+
 ## 研读版本
 
 | 记号 | OpenAI Math Release 预印本 | 版本 | 源码入口 |
@@ -9,9 +23,11 @@
 | E | [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) | 2026-11-24 | [引言](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex) |
 | A | [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) | 2026-12-11 | [全文](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) |
 
+矩阵乘法选读另参见 [The matrix multiplication exponent is nine fourths](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026)。
+
 [发布方说明](https://github.com/openai/math#readme)指出各稿验证进度不同。这里按上述版本整理，不宣称已复核全部证明或完成形式化验证。
 
-## 按问题阅读
+## 进阶阅读与教学材料
 
 | 先读 [讲义](lecture/guide.pdf) | 再查 [讨论](raw/discussion.md) | 最后做 [教学题](teaching/problems.pdf) |
 | --- | --- | --- |

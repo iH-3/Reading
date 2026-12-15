@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=23mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{135C65}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.23}
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{\noindent{\color{ink}\small #1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/tree/main/preprints/#1}{#2}}
+\begin{document}
+\markright{\normalfont 张量几何 \quad / \quad 本科导论}
+\hypersetup{pdftitle={张量欧氏几何与算术张量几何导论}}
+\newcommand{\page}[3]{\newpage\pdfbookmark[1]{#2}{pg#1}\topic{#1 \quad #3}{#2}}
+\newcommand{\note}[1]{\par\medskip{\color{ink}\hrule}\smallskip{\color{ink}#1}\par}
+\newcommand{\tri}{\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (2,3.464);}
+\newcommand{\dotsites}{\foreach \p/\pos in {A/below,B/below,C/above}{\fill[ink] (\p) circle(2.5pt) node[\pos] {$\p$};}}
+\pdfbookmark[1]{从一个比特出发}{start}
+\topic{本科导论 \quad / \quad 线性代数之后}{张量欧氏几何与算术张量几何导论}
+三个地点 $A,B,C$ 各有一张纸。第一种填法要求三张纸写同一个数字，取值为 $0$ 或 $1$。第二种填法让每对地点各选一个数字，两个端点都记下它。哪一种需要更多资源？如果纸上偶尔允许出错，答案会改变吗？
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\tri
+\draw[ink!55,dashed] (A)--(B)--(C)--cycle;
+\foreach \p in {A,B,C}{\draw[ink!65] (\p)--(2,1.155);}
+\node[fill=white,draw=ink,circle] at (2,1.155) {$i$};
+\dotsites
+\node at (2,-1) {一个公共标记};
+\begin{scope}[xshift=7cm]
+\tri
+\draw[thick,ink] (A)--node[below]{$j$}(B)--node[right]{$k$}(C)--node[left]{$i$}cycle;
+\dotsites
+\node at (2,-1) {三个独立标记};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+左图允许 $000,111$ 两种记录。右图有 $2^3=8$ 种，每种形如 $((i,j),(j,k),(k,i))$。图中的线表示哪些位置使用同一指标。左图中央只标出公共指标，没有增加第四个地点。
+
+若三点构成边长为一的正三角形，欧氏谱价格分别是 $3/2$ 和 $3$。这里的 $3/2$ 很值得追问。它能给所需资源一个下界，但能否花恰好这么多资源完成任务，还要另行证明。
+\sub{如何读这份讲义}
+只需熟悉矩阵乘法、秩、基与线性映射。第 5 页会用到定积分；正态分布只在一个选读段落出现。文中 $\log$ 均以 $2$ 为底。页末给出与独立题册的对应关系。
+
+\textbf{第一讲（第 2–4 页）}\quad 从矩阵的行列操作出发，把“谁与谁共享”写成张量，说明为什么要寻找谱点。
+
+\textbf{第二讲（第 5–7 页）}\quad 计算平均宽度，比较价格与构造成本，再看矩阵乘法指数为什么与三角形有关。
+
+\textbf{第三讲（第 8–11 页）}\quad 从同余和矩阵逼近出发，辨认两种误差，推导多份目标的成本下界，最后用二次数域说明误差从哪里来。
+\note{标为“引用”的结果取自末页列出的预印本。课堂推导从这些结果出发，不要求读者先掌握渐近谱理论或代数数论。}
+\page{02}{从矩阵到三个指标}{第一讲 \quad 允许哪些操作}
+\sub{一张表就是一个二阶张量}
+选定两组基 $e_i,f_j$。把 $e_i\otimes f_j$ 读成只有第 $(i,j)$ 项为一的矩阵单位。于是
+\[
+ M=\sum_{i,j}m_{ij}e_i\otimes f_j,\qquad
+ u\otimes v=\sum_{i,j}u_iv_j e_i\otimes f_j=uv^{\mathsf T}.
+\]
+后一式把张量积对每个变量的线性写了出来。非零的 $u\otimes v$ 是秩一矩阵。若在两端分别作线性映射 $P,Q$，则
+\[
+ (P\otimes Q)(u\otimes v)=(Pu)\otimes(Qv)
+ \quad\Longrightarrow\quad M\longmapsto PMQ^{\mathsf T}.
+\]
+最后一步对矩阵单位验证，再线性延拓即可。矩阵秩不会增加。
+\sub{第三个指标带来什么变化}
+给表添一个页码 $k$，得到数组 $t_{ijk}$。固定三组基后，写成
+\[
+ T=\sum_{i,j,k}t_{ijk}e_i\otimes f_j\otimes g_k .
+\]
+三个站点分别只对自己的一组指标操作。若 $U=(P\otimes Q\otimes R)T$，称 $U$ 为 $T$ 的一个\textbf{限制}，记 $T\succeq U$。例如输出系数为
+$u_{abc}=\sum_{ijk}P_{ai}Q_{bj}R_{ck}t_{ijk}$。这一定义允许降维和升维。
+
+把 $i$ 当作行号，把 $(j,k)$ 当作列号，得到矩阵 $M_{A\mid BC}(T)$，称为沿该切割的展开。它在上述操作下变为
+\[
+ P\,M_{A\mid BC}(T)\,(Q\otimes R)^{\mathsf T},
+\]
+其中右边的张量积矩阵就是 Kronecker 积。故任一切割的矩阵秩都不会增加。
+\sub{第一次手算}
+用 $0,1$ 编号，缩写 $e_i\otimes e_j\otimes e_k=e_{ijk}$。把 $T=e_{000}+e_{111}$ 按第一指标展开，列序为 $00,01,10,11$，得到
+\[
+ \begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix}.
+\]
+秩为二。任意非零简单张量 $u\otimes v\otimes w$ 展开后秩为一，因此 $T$ 至少要用两项简单张量的和表示。上面的写法又说明两项足够。
+\note{所需简单张量项数的最小值叫张量秩。一个切割的矩阵秩给出它的下界。后面还会遇到所有切割秩合起来都看不出的障碍。}
+\page{03}{一条线、一个公共指标与一次复制}{第一讲 \quad 共享关系}
+对一组地点 $I$ 和正整数 $d$，定义
+\[
+ D_I(d)=\sum_{j=1}^{d}\bigotimes_{x\in I}e_j^{(x)} .
+\]
+每个地点都有一份标准基，上标标出所在地点。没有参与的地点补一个一维因子。两点时 $D_{AB}(d)$ 就是单位矩阵，称为一条 $d$ 维线。三点时 $D_{ABC}(d)$ 只在三个指标相同时取一。
+\sub{两个独立指标为何要取张量积}
+若两个任务可以独立取值，第一项取 $i$ 时第二项仍能任选 $j$。这恰好是展开两个和的张量积所得到的全部组合。把同一地点的因子排在一起，例如
+\[
+ D_{AB}(d)\otimes D_{BC}(d)
+ \simeq \sum_{i,j=1}^{d} e_i\otimes(e_i\otimes e_j)\otimes e_j .
+\]
+$B$ 能同时读到两个指标，因而可在整个 $d^2$ 维空间上作一个线性映射。定义
+\[
+ P(e_i\otimes e_j)=
+ \begin{cases}e_i,&i=j,\\0,&i\ne j.\end{cases}
+\]
+两端保持不动，中间施行 $P$ 后只剩 $\sum_i e_i\otimes e_i\otimes e_i$。这就用两条线产生了一个三点共享指标。
+\sub{反过来的障碍}
+若原来只有 $AB$ 线，且 $C$ 是第三个不同地点，则沿 $C\mid AB$ 展开，输入只有一行，秩为一。目标却有 $d$ 个线性无关的行。只要 $d>1$，无论怎样选择局部线性映射，都不能完成复制。
+
+这个例子也说明“共享”是关于张量系数的约束。上面的 $P$ 消去不相等的基项，整个论证没有假设可通过一条实际通信线路无条件复制数据。
+\sub{为什么用对数计量}
+若两个共享指标使用相同的站点，把有序对 $(i,j)$ 按字典序重新编号，就得到
+\[
+ D_I(d)\otimes D_I(e)\simeq D_I(de).
+\]
+于是 $n$ 个独立比特等价于一个 $2^n$ 值指标。为使独立任务的成本相加，自然给 $d$ 值指标分配 $\log d$ 个比特的权重。
+\note{请保留两个不同的问题。一个是给出确实可行的局部映射，另一个是证明所有构造都不能低于某一成本。第 6 页会将两者放在同一个例子里比较。}
+\page{04}{为什么需要谱点？}{第一讲 \quad 把矩阵秩的规则留下来}
+\sub{先从秩中提取三条规则}
+矩阵的分块直和让两个矩阵使用互不重叠的行和列。Kronecker 积则让两组行列指标分别配对。把两个矩阵都化成一个单位块和若干零行零列，便可看出
+\[
+ \operatorname{rank}(M\oplus N)=\operatorname{rank}M+\operatorname{rank}N,
+ \qquad
+ \operatorname{rank}(M\otimes N)=\operatorname{rank}M\operatorname{rank}N .
+\]
+再加上限制不增，得到推广秩的一种方法。固定至少两个站点，若非负实值函数 $F$ 满足 $F(0)=0$、非零简单张量取值一，并且
+\[
+ \begin{aligned}
+ T\succeq U&\ \Longrightarrow\ F(T)\ge F(U),\\
+ F(T\oplus U)&=F(T)+F(U),\\
+ F(T\otimes U)&=F(T)F(U),
+ \end{aligned}
+\]
+就称它为一个\textbf{谱点}。这里每个站点都要分块，张量积仍按站点合并。所有这样的函数组成这里讨论的渐近谱。固定一个非平凡切割后取展开秩，就是具体例子。
+\sub{在什么地方取对数}
+取尺度 $c>0$，定义谱价格 $H(T)=c\log F(T)$，约定 $H(0)=-\infty$。独立任务的价格相加。对普通和 $T+U$，先在每点开两个分块，再施行 $(v,w)\mapsto v+w$，可见 $T\oplus U\succeq T+U$。所以
+\[
+ H(T+U)\le c\log\!\left(2^{H(T)/c}+2^{H(U)/c}\right)
+ \le\max\{H(T),H(U)\}+c .
+\]
+若 $S$ 为全部站点，$D_S(d)$ 是 $d$ 个单位的逐点直和，故 $F(D_S(d))=d$，价格为 $c\log d$。对普通和重复使用分块构造，$m$ 项之和多付至多 $c\log m$。这个估计将在算术部分再次用到。
+\sub{为何不把各切割的对数秩直接平均}
+取正方形上的一条水平二元线和一条竖直二元线，其他点补一维因子。竖切、横切给它们的秩对分别为 $(2,1)$ 和 $(1,2)$。平均对数再指数化得到几何平均，两者各为 $\sqrt2$。直和的秩对却是 $(3,3)$，得到 $3\ne2\sqrt2$。直和加法失败了。
+\note{下一步的难点是找到一个对所有张量都服从三条规则的函数，同时要求平面上每条二元线的价格恰好等于它的长度。}
+\page{05}{用一把转动的尺测量凸包}{第二讲 \quad 平面平均宽度}
+取平面中的有限非空点集 $I$。把点投影到方向 $u_\theta=(\cos\theta,\sin\theta)$ 的直线上，记最右投影与最左投影之差为
+\[
+ b_I(\theta)=\max_{x\in I}\langle x,u_\theta\rangle-
+ \min_{x\in I}\langle x,u_\theta\rangle .
+\]
+线性函数在凸组合处的值介于端点值之间，因此把 $I$ 换成它的凸包不会改变投影长。
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\filldraw[fill=ink!6,draw=ink,thick] (0,1)--(2,2.45)--(6,1.55)--(4,.55)--cycle;
+\foreach \x/\y in {0/1,2/2.45,6/1.55,4/.55,3/1.5}{
+\draw[densely dashed,gray] (\x,\y)--(\x,0);
+\fill[ink] (\x,\y) circle(2.2pt);}
+\draw[->] (-.7,0)--(7.2,0) node[right]{$u_\theta$};
+\draw[<->,thick,ink] (0,-.4)--node[below]{$b_I(\theta)$}(6,-.4);
+\node[align=left] at (10.4,1.6) {内部点的投影\\不会越过两端。};
+\end{tikzpicture}
+\end{center}
+\sub{先用线段校准}
+长为 $L$ 的水平线段有 $b(\theta)=L|\cos\theta|$，在 $[0,\pi]$ 上的积分为 $2L$。我们希望线段的测量值等于本身的长度，因此取归一化平均宽度
+\[
+ W(I)=\tfrac12\int_0^\pi b_I(\theta)\,d\theta .
+\]
+它是通常方向平均值的 $\pi/2$ 倍。旋转不改变积分，平移使最大值与最小值同时增加相同的量。
+\sub{为什么恰好是半周长}
+设凸包为多边形，依次记有向边向量为 $v_1,\ldots,v_m$。沿边界走一周，投影从最小到最大再返回。因为凸多边形的每条垂直于投影方向的截线与多边形相交成一段，两侧边界各贡献一次投影长。因此
+\[
+ 2b_I(\theta)=\sum_i|\langle v_i,u_\theta\rangle|,
+ \qquad W(I)=\tfrac14\sum_i 2\|v_i\|=\tfrac12\operatorname{perim}(\operatorname{conv}I).
+\]
+单点宽度为零。线段按去、回两次计周长，结果与校准一致。
+\sub{选读：原文中的高斯写法}
+令平面标准正态向量 $g=ru_\theta$。角度均匀且与半径独立，由密度 $re^{-r^2/2}$ 得 $\E r=\sqrt{\pi/2}$。将相反方向配对，就有
+$\sqrt{2\pi}\E\max_{x\in I}\langle g,x\rangle=W(I)$。高斯写法可直接用于高维有限点集，半周长公式则只在平面内使用。
+\page{06}{价格给出的下界能否达到？}{第二讲 \quad 欧氏谱价格定理}
+\sub{引用 E 的平面情形}
+在平面上给每个张量因子指定位置，同一点的因子合并。底域可以是任意域。存在一套相容的谱价格，给每条二元线赋予两端的欧氏距离。对正直径的有限站点集 $S$，这套价格可写成 $H=W(S)\log F_S$。相容意味着补入未使用的站点不改变原价格。
+
+更强的是，在整个平面上符合这些线长条件的相容系统，都必须给出
+\[
+ \boxed{H(D_I(d))=W(I)\log d}\qquad(\varnothing\ne I\subseteq S).
+\]
+第 5 页证明了如何计算 $W$。从二点的价格推出任意多点都必须服从此公式，是 E 的深层结论。它没有断言不同系统对任意张量都取相同的值。
+\sub{同一个标记与独立标记}
+回到第 1 页。单位正三角形上一个公共比特的价格为 $3/2$。每条边各有一个独立比特时，价格由张量积相加得 $1+1+1=3$。若先只有 $AB$ 线，把同一比特再复制给 $C$，价格增量为
+\[
+ W(ABC)-W(AB)=\frac{AC+BC-AB}{2}.
+\]
+当 $C$ 在线段内部，增量为零。可是第 3 页的展开秩仍然排除了只用 $AB$ 线的复制。这是价格取等却不能实现的一例。
+\sub{一个可以精确求解的小问题}
+限定只用正三角形三条边上的线，允许任意正整数维数，最后各点各作一次局部映射。要得到一个公共比特，最少要多少总线价？
+
+目标价格给出下界 $3/2$。进一步，若只用一条维数大于一的线，则有一个孤立顶点，切割秩不足。故至少要两条非平凡线，每条至少花 $\log 2=1$。第 3 页的构造恰好用两条二元线。于是这个单份问题的答案是 $2$。
+
+对 $n$ 个独立公共比特，记最低成本为 $C_n$，同样推理只给出
+\[
+ \tfrac32 n\le C_n\le2n .
+\]
+单份的最优值不能直接乘以 $n$ 当作下界，因为各站点可联合处理多份输入。
+\note{配套题册第一课讨论一般三角形和复制区域。第二课再比较两张量，即使所有切割秩相等，它们的谱价格也可能不同。}
+\page{07}{矩阵乘法为什么与三角形有关？}{第二讲 \quad 应用选读}
+对 $n$ 阶方阵 $X,Y,Z$，有
+\[
+ \operatorname{tr}(XYZ)=\sum_{i,j,k}x_{ij}y_{jk}z_{ki}.
+\]
+取 $Z$ 为矩阵单位即可逐个读出 $XY$ 的条目。把三个矩阵分别放在 $A,B,C$，对应的系数张量为
+\[
+ T_n=\sum_{i,j,k=1}^n e_{ij}\otimes e_{jk}\otimes e_{ki}
+ \simeq D_{AB}(n)\otimes D_{BC}(n)\otimes D_{CA}(n).
+\]
+例如 $j$ 同时出现在 $X,Y$，所以对应 $AB$ 线。这正是第 1 页右图的 $n$ 值版本。
+\sub{从算法到价格比}
+若双线性算法只用 $r$ 次乘法，配对后就能写成 $\sum_{p=1}^r\ell_p(X)m_p(Y)h_p(Z)$，三类函数均为线性形式。把公共基向量 $e_p$ 分别映到这三个线性形式的系数向量，就有 $D_{ABC}(r)\succeq T_n$。
+
+对一个谱价格，设三条二元线价格之和为 $P$，公共比特价格为 $D>0$。单调性给
+\[
+ D\log r\ge P\log n,\qquad r\ge n^{P/D}.
+\]
+欧氏平面上 $D=P/2$，所以这个比较只能推出 $r\ge n^2$。
+\sub{相同的端点距离，更丰富的谱空间}
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\coordinate (O) at (0,0);
+\foreach \t/\p in {90/A,210/B,330/C}{
+\draw[thick,ink] (O)--node[midway,fill=white,inner sep=1pt]{$1$}(\t:1.65);
+\fill[ink] (\t:1.65) circle(2.5pt) node[anchor=\t+180]{$\p$};}
+\fill (O) circle(2pt) node[right]{$O$};
+\node[align=left] at (8,.3) {三条臂各长一，路径都经过中心。\\两两距离均为二，故 $P=6$。\\画纸上的直线距离不参与计算。};
+\end{tikzpicture}
+\end{center}
+任意三点距离都可写成 $d_{AB}=a+b$ 等式，例如 $a=(d_{AB}+d_{AC}-d_{BC})/2$，三角不等式保证各臂非负。引用 M。对臂长 $a,b,c>0$ 的三点距离构型，三脚架原理给出
+\[
+ D\ge a+b+c-(1/a+1/b+1/c)^{-1}\ge\tfrac89(a+b+c).
+\]
+后一式用 $(a+b+c)(1/a+1/b+1/c)\ge9$。零臂时倒数项取零。因 $P=2(a+b+c)$，故 $P/D\le9/4$。单位等臂时若取等，则 $D=8/3$。同样端点距离在欧氏平面给 $D=3$。
+
+方阵乘法指数是使运算量为 $O(n^s)$ 的实数 $s$ 的下确界。由渐近谱极大值公式，它等于上述比值在全部相应谱价格中的最大值。要证明最大值真是 $9/4$，还须排除严格小于它的可能。M 通过谱空间刚性、网络压缩和列表互异性下界完成这一步。仅画出三脚架不能推出取等。
+\page{08}{两种“小”怎样同时出现？}{第三讲 \quad 范数与整除}
+从现在起，近似张量使用指定的坐标基。整数倍、分母和范数都按这组坐标理解。先看矩阵 $Y=I_d$，再回到三点共享指标。
+\sub{只允许实数意义下的误差}
+矩阵的 Frobenius 范数为 $\|M\|_F=(\sum_{i,j}|m_{ij}|^2)^{1/2}$。若 $I_d=Z+L$ 且 $\operatorname{rank} Z=r$，在 $\ker Z$ 中取一组标准正交基，补全成整个空间的标准正交基 $u_1,\ldots,u_d$。前 $d-r$ 个向量满足 $Lu_i=u_i$，所以
+\[
+ \|L\|_F^2=\sum_{i=1}^d\|Lu_i\|^2\ge d-r.
+\]
+等号左边不依赖正交基，因为它等于 $\operatorname{tr}(L^*L)$。若 $\|L\|_F\le\epsilon\|I_d\|_F=\epsilon\sqrt d$，则 $r\ge(1-\epsilon^2)d$。例如 $d=100$、相对误差至多 $0.1$ 时，秩至少为 $99$。
+\sub{只允许整除意义下的误差}
+设 $I_d=Z+G$，$G$ 的每一项都是 $2^q$ 的整数倍，$q\ge1$。则 $Z$ 为整数矩阵且模二约化为单位阵。因此 $\det Z$ 是奇数，在有理数域或实数域上都不为零。即使 $G$ 的实范数很大，$Z$ 仍有满秩。
+
+用二进绝对值也能表达这个条件。对非零有理数 $x=2^k u/v$，其中 $u,v$ 为奇数，定义 $|x|_2=2^{-k}$，另定 $|0|_2=0$。整数 $G_{ij}$ 被 $2^q$ 整除，等价于 $|G_{ij}|_2\le2^{-q}$。
+\sub{两种误差一起出现}
+在标量恒等式中取
+\[
+ 1=\underbrace{-15.125}_{Z}
+ +\underbrace{16}_{G}+\underbrace{0.125}_{L}.
+\]
+$G$ 被 $2^4$ 整除，$L$ 的普通绝对值是 $1/8$。此时 $Z$ 离 $1$ 很远，分母又含 $2$，不能直接模二约化。这个算例只用来辨认误差，下一页还要检查定量条件。
+\note{两种误差分别允许有很大的普通绝对值或很大的二进绝对值。把它们合并成一个误差，会丢掉可用于估计的信息。}
+\page{09}{双误差定理究竟保证什么？}{第三讲 \quad 从矩阵到共享指标}
+在有限平面站点集 $S$ 上令 $\Delta=W(S)>0$、$B=\operatorname{diam}(S)$，即最远两点之间的距离。固定目标
+\[
+ Y=\bigotimes_{\nu}D_{I_\nu}(d_\nu),\qquad
+ w(Y)=\sum_\nu W(I_\nu)\log d_\nu .
+\]
+记 $D_Y$ 为数组的全部坐标数，包含零项。例如 $D_{ABC}(2)$ 有 $2^3=8$ 个坐标，其中只有两个一，故其范数为 $\sqrt2$。
+\sub{引用 A 第 1 节的平面估计}
+考虑整个平面上满足欧氏线长条件的所有相容复谱价格。定义 $\PP(T)=\sup_H H(T)$。这些价格对 $Y$ 意见一致，均等于 $w(Y)$，对一般的 $Z$ 却可能不同，所以保留上确界。
+
+设 $Y=Z+G+L$，$Z$ 的每项是 $2^{-b}$ 的整数倍，$G$ 的每项是 $2^q$ 的整数倍，$b\ge0,q\ge1$ 均为整数。令
+\[
+ \epsilon=\frac{\|L\|_F}{\|Y\|_F},\qquad
+ \alpha=\log(1+3\epsilon),\qquad \beta=\frac b{b+q},\qquad t=\alpha+\beta.
+\]
+如果 $t<1$，则
+\[
+ \boxed{\ (1-t)\big(w(Y)-\PP(Z)\big)
+ \le tB\log D_Y+\Delta\log3.\ }
+\]
+读这条不等式时，先看左边的 $w(Y)-\PP(Z)$。它度量近似可能省下的价格。越想把这部分压小，就越需要控制 $t$，也须留意右侧固定的 $\Delta\log3$。
+\sub{把条件换成可以检查的数字}
+第 8 页的标量算例给 $b=3,q=4,\epsilon=1/8$，故 $t=\log(11/8)+3/7\approx0.888$。这组数满足门槛，但 $1-t$ 很小，估计可能很弱。若把 $q$ 固定而不断增加分母位数 $b$，则 $\beta\to1$。可见给 $Z$ 更多小数位并不会自动改善这条界。
+
+即使 $t=0$，上式仍允许常数损失。A 第 8 节的加强结果说明，若 $Z$ 是整数张量且与 $Y$ 模二同余，则 $\PP(Z)\ge w(Y)$。这与第 8 页的行列式例子相呼应。
+\note{这条定理针对共享指标之积。它没有断言任意两个范数很接近的张量都有接近的谱价格，也没有要求同一个谱点同时在所有近似张量上达到上确界。}
+\page{10}{把同一个任务重复许多次}{第三讲 \quad 从有限估计推出线长下界}
+\sub{第一步：让每份承担的常数损失趋于零}
+固定 $S,Y$，令 $Y^{\otimes n}=Z_n+G_n+L_n$，沿用上页的逐项条件。假设
+\[
+ \frac{b_n}{q_n}\longrightarrow0,\qquad
+ \frac{\|L_n\|_F}{\|Y\|_F^n}\longrightarrow0.
+\]
+张量积中坐标两两相乘，平方和因而相乘，故目标范数为 $\|Y\|_F^n$。同理，坐标数变为 $D_Y^n$，价格变为 $nw(Y)$。上页的 $t_n$ 趋于零，对充分大的 $n$ 可除以 $n(1-t_n)$，得到
+\[
+ \frac{\PP(Z_n)}n\ge w(Y)-
+ \frac{t_n B\log D_Y+\Delta(\log3)/n}{1-t_n}.
+\]
+分式趋于零。换言之，给定任意 $\delta>0$，充分大时每份价格至少是 $w(Y)-\delta$。
+\sub{第二步：把价格翻译成线长}
+设 $Z_n$ 是 $m_n$ 个张量的和，每一项都从若干条线的张量积经局部线性映射得到。对一组线，记加权线长为
+\[
+ \sum_e(\text{第 }e\text{ 条线的长度})\log d_e .
+\]
+令 $C_n$ 是各项所用加权线长的最大值。每个系统都给每项至多 $C_n$ 的价格。由第 4 页的直和估计，$\PP(Z_n)\le C_n+\Delta\log m_n$。如果 $\log m_n/n\to0$，便得到
+\[
+ \boxed{C_n\ge nw(Y)-o(n).}
+\]
+这里 $o(n)$ 表示除以 $n$ 后趋于零的量。结论保证至少一项有这么贵，不要求每一项都达到这个价格。
+\sub{第三步：删掉项数条件会怎样}
+在单位正三角形上取 $Y=D_{ABC}(2)$。若至多用 $n^4$ 项，则 $\log m_n\le4\log n$，故至少一项需要 $3n/2-o(n)$ 的加权线长。反过来，若允许 $2^n$ 项，就可以精确展开
+\[
+ Y^{\otimes n}=\sum_{s\in\{0,1\}^n}e_s\otimes e_s\otimes e_s .
+\]
+各项只需三点分别选一个基向量，线价全为零。此时 $\Delta\log m_n=3n/2$，正好抵消了全部目标价格。项数条件确实不能直接去掉。
+\note{配套题册第五题要求保留有限的 $n$，把两项损失分别算出来。计算时要区分坐标数 $8^n$、非零项数 $2^n$ 和所选分解的项数 $m_n$。}
+\page{11}{从二次数域看误差的来历}{第三讲 \quad 走向原文}
+在 $\mathbb Q(\sqrt2)$ 中有两种把元素写到实数轴上的方式，分别把 $\sqrt2$ 送到 $\sqrt2$ 和 $-\sqrt2$。用撇号表示后者。一个元素与其共轭之和称为域迹。对张量逐个坐标计算即可。
+\sub{迹给出整除项}
+令 $T=M+\sqrt2N$，其中 $M,N$ 为整数张量，$\xi=u+v\sqrt2$，$u,v\in\Z$。相加时带根号的项抵消，故
+\[
+ G=\operatorname{Tr}(\xi T)=\xi T+\xi'T'=2uM+4vN.
+\]
+若 $u,v$ 都是 $2^{q-1}$ 的倍数，则 $G$ 逐项被 $2^q$ 整除。但这不保证 $\xi$ 接近一，也不保证 $\xi'$ 很小。算术应用的困难在于要同时满足多个要求。
+\sub{逼近给出范数项}
+设 $T=Y+E$，而 $T'=V+E'$，其中 $V$ 可以由便宜的线网产生。令 $A=\xi'V$，则
+\[
+ G=Y+A+R,\qquad R=(\xi-1)Y+\xi E+\xi'E'.
+\]
+取分母为二的幂的张量 $Z$ 逼近 $-A$，移项得到
+\[
+ Y=Z+G+L,\qquad L=(-A-Z)-R .
+\]
+因此要控制的量包括 $|\xi-1|\|Y\|_F$、$|\xi|\|E\|_F$、$|\xi'|\|E'\|_F$ 和舍入误差 $\|A+Z\|_F$。共轭处很小的误差也可能被乘子放大。
+\sub{为什么不直接把矩阵逐项取整}
+矩阵 $\left(\begin{smallmatrix}0.6&1.2\\1.2&2.4\end{smallmatrix}\right)$ 第二行是第一行的两倍，逐项取整后变成 $\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$，行列式为一。若先写成外积，再分别舍入两个向量，乘积仍有秩至多一。A 第 16 节的多项式证书把这一想法推广到张量族，要求更改参数后价格仍有统一上界。还需控制次数、系数、参数大小及精度，以上算例只说明动机。
+\sub{原文与续读}
+{\small
+E \quad \src{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}，定理 1.1、5.3。
+
+A \quad \src{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}，第 1、2、8、16 节。配套题册第六题详算域迹。
+
+M \quad \src{The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}{The matrix multiplication exponent is nine fourths}，引言及三脚架原理。
+
+点击题名可查看 OpenAI 预印本及源稿。本文引用其主要结论，未独立核验长篇证明。}
+\end{document}
