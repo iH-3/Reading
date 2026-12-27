@@ -1,0 +1,181 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=24mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{125962}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.2}
+\emergencystretch=3em
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{{\small\color{ink}#1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\medskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\src}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{原文第 #1 行}}
+\newfontfamily\latin{DejaVu Sans}
+\begin{document}
+\markright{\normalfont 合成算术上同调 I \quad / \quad 阅读笔记}
+\topic{01 \quad SAC I · Construction and Riemann--Roch \quad / \quad 2026-12-25}{曲面尚未构造，如何定义上同调？}
+设想把补入无穷位的整数谱看成一条曲线，再取它在假想底域 $\mathbb F_1$ 上的平方。我们想在这个曲面上限制截面的极点，要求截面沿对角线消失，并计算这些条件是否相容。若连曲面的开集都写不出来，微分从哪里来？
+
+SAC I 先构造放宽极点限制时截面之间的映射。将某些极点限制完全解除，就得到局部对象。沿两个方向分别取限制映射之差，便得到一个三项复形。全篇要分清两个问题：写下复形需要哪些数据？为什么算术构造的数据满足所需的比较定理？
+
+\sub{热身：只保留射影直线的三个截面空间}
+对 $\mathbb P^1_k$ 的标准两仿射开覆盖，取坐标 $x$，把 $\mathcal O(d)$ 的两组截面写进同一个 Laurent 多项式环。两开集及其交均仿射，故拟凝聚层在其上无高阶上同调。计算可归结为
+\[
+ k[x]\oplus x^d k[x^{-1}]\xrightarrow{(f,g)\mapsto f-g} k[x,x^{-1}].
+\]
+核由两边共有的幂次 $0\le j\le d$ 给出，余核由两边都漏掉的幂次 $d<j<0$ 给出。因此
+\[
+ h^0=(d+1)_+,\qquad h^1=(-d-1)_+,\qquad \chi=d+1,
+ \quad u_+=\max(u,0).
+\]
+例如 $d=-4$ 时，$x^{-3},x^{-2},x^{-1}$ 代表三个独立障碍。只要保留这三个空间及两条映射，即使忘掉曲线的点集，计算仍然成立。
+\sub{为何可以从整体截面出发}
+在光滑射影整曲线 $X$ 上，若 $P$ 是闭点，则
+\[
+ \Gamma(X\setminus\{P\},\mathcal O(D))
+ =\varinjlim_{m\ge0}\Gamma(X,\mathcal O(D+mP)).
+\]
+左侧每个截面在 $P$ 至多有有限阶极点，故属于右侧某一项。反向包含由限制得到。这个等式提供了一个无需事先列出开集的操作：在一个位置不断放宽极点上界。
+
+{\small\color{ink}阅读范围\quad 本文按预印本陈述介绍 SAC，独立推导的例子另标。未独立验证原文的算术实现及所引零点定理。原文定位链接指向固定版本的 TeX。}
+\newpage
+\topic{02 \quad 截面数据与局部化}{从宽除子恢复任意扭曲}
+\sub{输入：对象、映射与长度}
+取有限轴集 $I$。扭曲 $D$ 给每条轴指定极点界 $B_i$，给每对轴指定带符号的平移对角线重数。逐项放宽给出 $D\le D'$。先在满足原文宽度要求的除子上取截面图表 $W(D)\to W(D')$。单轴时宽度非负就足够，多轴时还须为各对轴的条件预留宽度（\src{5653} 附近）。
+
+原文的实现取值于 $\Q$ 线性 Abel 对称幺半范畴 $\C$。实值长度 $\ell$ 对短正合列可加，对张量积可乘，且 $\ell X=0$ 蕴含 $X=0$。单轴截面满足
+\[
+ \ell W(B)=w(B)_+,\qquad W(B)\cap W(B')=W(B\wedge B').
+\]
+第二式在共同放宽的对象中理解。只知道第一式无法确定两个子对象如何相交。参见同时截面定理（\src{944}）。
+
+例如 $B=A[\infty]-s[p]$，$s\ge0$。尺度 $N$ 下要求整数 $m$ 满足 $|m|\le e^{NA}$ 且 $p^{r_N}\mid m$，其中 $r_N=\lceil Ns/\log p\rceil$。归一化计数为
+\[
+ \frac1N\log\bigl(1+2\lfloor e^{NA}/p^{r_N}\rfloor\bigr)\longrightarrow (A-s)_+.
+\]
+这个极限解释长度。整数集合本身通常对加法不封闭，不能直接拿它充当复形中的向量空间。
+\sub{局部图：解除哪些位置的限制}
+固定两个不同的有理位 $L,R$，记 $T=\{L,R\}$。每条轴选择 $c_i=\{L\},\{R\}$ 或 $T$。令 $V$ 遍历所有在选定轴和位上增加的非负统一极点界之和，定义
+\[
+ Y_c(D)=\varinjlim_{V:\ D+V\ {\rm wide}} W(D+V)\quad\text{于 }\operatorname{Ind}(\C).
+\]
+每条轴至少选了一个位，故总能继续增加极点界达到宽度要求。只取宽项是共尾的。已选位置上再次放宽给出同构；$c\subseteq c'$ 给出进一步局部化的限制映射。原文称这样的相容图表为 chart sheaf（\src{5917}）。这里的图表包含映射及其复合律，无需先给假想曲面指定点集。
+\newpage
+\topic{03 \quad 有限 {\latin Čech} 比较}{为什么不同的放宽方式算出同一对象？}
+在一条轴上，局部复形是 $[Y_L\oplus Y_R\to Y_T]$，微分取限制之差。记构造出的全局复形为 $X(D)$。给定同轴上支撑不交的增量 $P,Q$，考虑增广图
+\[
+ X(D)\longrightarrow
+ \big[X(D+P)\oplus X(D+Q)\xrightarrow{\ \rho_P-\rho_Q\ }X(D+P+Q)\big].
+\]
+下标指两条来源，方括号取复形的全复形。原文的中国剩余条件要求这张方块的总余纤维消失，等价于上面的增广为拟同构。
+\sub{原文的证明机制}
+在起点已经够宽时，原文要求相应的增广截面复形有收缩同伦。这比单纯的长度恒等式强，任何加性实现都保持这个同伦。局部化后，方块可以在共尾的宽项上计算；滤过余极限正合，故增广方块在每张图上无上同调。对有限个局部图取全复形仍保持这一性质。再对增量取极限，就得到宽处 $X(D)\simeq W(D)[0]$。参见 \src{5964}。
+
+于是对任意固定的有限图表，选取足够大的增量使每个角都宽，就能用实际截面替换右侧复形（\src{5845}）。在一条轴上得到
+\[
+ X(D)\simeq[W(D+P)\oplus W(D+Q)\longrightarrow W(D+P+Q)].
+\]
+不同合格的选择都与同一局部化模型拟同构。有限模型的各项可以不同。
+\sub{自算例：宽度为负时障碍怎样出现}
+取 $w(D)=-3$，两增量质量各为 $5$。三项长度依次为 $2,2,7$。两像相交于 $W(D)=0$，微分单射，故余核长度为 $7-2-2=3$。一般地，记两增量质量为 $u,v$，三处均宽时
+\[
+ \chi=(w+u)+(w+v)-(w+u+v)=w,\qquad
+ \ell H^1=w_+-w=(-w)_+ .
+\]
+即使 $w=0$，这个计算也给出两阶同时消失。若任意指定映射而只保留三项长度，微分的核可能变化，此时连上述单射性都无法推出。
+\newpage
+\topic{04 \quad 两轴的九张局部图}{从两次限制之差得到三个上同调对象}
+用 $L,R$ 简记单元素集合，$T=\{L,R\}$。省略 $D$，把第一轴写在前面。对两条轴分别取两项复形，再按总次数排列（\src{5950}）：
+\[
+\begin{aligned}
+ C^0&=Y_{LL}\oplus Y_{RL}\oplus Y_{LR}\oplus Y_{RR},\\
+ C^1&=Y_{TL}\oplus Y_{TR}\oplus Y_{LT}\oplus Y_{RT},\\
+ C^2&=Y_{TT}.
+\end{aligned}
+\]
+下式中各分量先限制到共同目标再相减。取一组相容符号，
+\[
+\begin{aligned}
+ d^0 x&=(x_{RL}-x_{LL},x_{RR}-x_{LR},x_{LR}-x_{LL},x_{RR}-x_{RL}),\\
+ d^1(a,b,c,d)&=b-a-d+c .
+\end{aligned}
+\]
+每个角通向 $TT$ 的两条路径相等，代入即得 $d^1d^0=0$。在抽象 Abel 范畴里这些式子表示分块态射。于是
+\[
+ H^0=\ker d^0,\quad H^1=\ker d^1/\im d^0,\quad H^2=\coker d^1.
+\]
+一组相容的重叠差值给出 $1$-闭链。若它来自四个角上的截面之差，其类就为零。对 $n$ 条轴，次数为 $\sum_i(|c_i|-1)$，故只出现 $0$ 至 $n$ 阶。
+\sub{两条轴在哪里发生关联？}
+矩形的零阶截面是两轴截面的张量积。沿平移对角线施加有效条件 $p$ 后，紧支撑情形的整体截面变为相应各阶评价映射的共同核 $Z(p)$。在有限 Galois 层，$p$ 同时依赖相对坐标 $t_1-t_2$ 与相对标签 $g_1g_2^{-1}$。放宽单轴极点时仍保留这些关联条件，九项因而一起改变。
+\sub{从复形返回相交}
+对有效条件 $A$，取 $X(D-A)\to X(D)$ 的映射锥表示限制。再对 $B$ 取一次锥，由 Euler 示性数的可加性得到
+\[
+ \chi(D)-\chi(D-A)-\chi(D-B)+\chi(D-A-B).
+\]
+这是形式上的二阶差分。要把它解释为局部相交的和，还须证明相应的限制与局部公式。
+\newpage
+\topic{05 \quad 证明路线与适用范围}{哪些结论不能只靠 {\latin Čech} 复形得到？}
+\sub{从特殊除子延拓}
+上文从宽截面图表开始。实际证明先处理一类特殊除子（null divisors），其标签 packet 为零。零标签不表示除子为零。两轴宽除子 $D$ 的标签若为 $\alpha$，原文选取两种分离的补偿条件 $P,Q$，各自消去 $\alpha$。在共同的宽零标签上界 $U$ 中，目标截面应为
+\[
+ W(D+P)\cap W(D+Q)=
+ \ker\left(W(U)\to
+ \frac{W(U)}{W(D+P)}\oplus\frac{W(U)}{W(D+Q)}\right).
+\]
+投射直和项的交未必投射，加性函子也未必保核。原文为此另从下方计算。在系数函子取值于 Abel 群时，令
+\[
+ L(D)=\operatorname{hocolim}_{V\le D,\ V\ {\rm null}}R_0(V).
+\]
+指标偏序可能不滤过。Bar 模型中每条 $V_0\le\cdots\le V_k$ 在外次数 $-k$ 贡献一份 $R_0(V_0)$，交错删点给出微分，首面使用增大映射。原文须控制额外负次数，在宽处证明集中于零阶，再由系数上的正合性建立所需分裂。见 \src{6752} 与 \src{7414}。此段概述证明任务，未重证其估计。
+\sub{两轴的数值定理}
+在有限 Galois 群 $G$ 上取概率测度 $dg$，设 $p\ge0$ 光滑且时间支撑紧。记
+\[
+ \mu(p)=\int p(t,g)\,dt\,dg,\qquad \nu(p)=\int e^t p(t,g)\,dt\,dg.
+\]
+对矩形宽度 $a,b$ 减去 $p$，记 $w_1=a-\mu(p),\ w_2=b-\nu(p)$。SAC I 主定理（\src{820}）给出
+\[
+ \chi=w_1w_2-\E(p),\qquad
+ w_1w_2\le0\Longrightarrow H^0=H^2=0.
+\]
+平凡层上 $\E(p)=\frac12\sum_\rho|\int p(t)e^{\rho t}dt|^2$，按重数遍历 $\zeta$ 的非平凡零点。原文使用配套工作关于 Artin 零点位置的结论，故不能据此独立证明黎曼猜想。多轴行列式公式另有正能量边成森林的条件。复形存在与行列式公式成立须分开判断。
+\newpage
+\topic{06 \quad 自行推导 · 有限 Galois 层}{三个第一上同调长度如何筛出素数幂？}
+取 $F=\Q(\zeta_5)$，以 $G=(\Z/5\Z)^\times$ 标记算术 Frobenius。固定 $n\ge2$，选非负光滑函数 $\varphi$ 支撑在 $[-\varepsilon,\varepsilon]$ 内，$\int\varphi^2=1$，且 $2\varepsilon<\log((n+1)/n)$。令
+\[
+ r(t,g)=e^{-t/2}\varphi(t)\ind_{g=1},\quad
+ s(t,g)=e^{-t/2}\varphi(t-\log n)\ind_{g=2}.
+\]
+固定 $B>\nu(r+s)$，对 $q=r,s,r+s$ 取 $D(q)=(0,B[\infty];-q)$。由上一页定理，$h(q)=\ell H^1(D(q))=\E(q)+\mu(q)(B-\nu(q))$。于是
+\[
+ \delta=h(r)+h(s)-h(r+s)
+ =\mu(r)\nu(s)+\mu(s)\nu(r)-\E(r+s)+\E(r)+\E(s).
+\]
+\sub{应用极化显式公式}
+两支撑分离，故可用 \src{8510} 的引理。无穷位仅允许标签位移 $1,4$，不贡献。有限位在 $p$ 上的权重 $[F_v:\Q_p]/[F:\Q]$ 之和为一。正位移 $k\log p$ 的核给出 $e^t\log p$ 乘以第二个函数在惯性陪集上的平均。负位移无重叠。代入并对 $g$ 平均得到
+\[
+ 4\delta=\sum_{p,\ k\ge1}\frac{\log p}{\sqrt{p^k}}\,
+ A_p(k)\,C_\varphi(\log(p^k/n)),\quad
+ C_\varphi(u)=\int\varphi(t)\varphi(t+u)\,dt .
+\]
+这里 $p$ 遍历素数。$A_p(k)$ 是惯性陪集 $I_v\operatorname{Frob}_v^k$ 中标签 $2$ 的比例。若 $p\ne5$，它为 $\ind_{p^k\equiv2\bmod5}$；若 $p=5$，全分歧给出 $I_v=G$，比例为 $1/4$。支撑条件使正整数 $m$ 上的 $C_\varphi(\log(m/n))$ 恰为 $\ind_{m=n}$。因此
+\[
+ \boxed{4\sqrt n\,\delta=
+ \begin{cases}
+ \log p & n=p^k,\ n\equiv2\pmod5,\\
+ (\log5)/4 & n=5^k,\ k\ge1,\\
+ 0 & \text{其余情形}.
+ \end{cases}}
+\]
+例如 $27,12,8,25$ 依次得到 $\log3,0,0,(\log5)/4$。乘以 $\ind_{5\nmid n}$ 后才是指定剩余类的 von Mangoldt 权重。这里演示局部核怎样进入上同调长度，未给出独立的素性算法。
+\end{document}
+

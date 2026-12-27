@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=24mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{125962}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.2}
+\emergencystretch=3em
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{{\small\color{ink}#1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\medskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\src}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{原文第 #1 行}}
+\newfontfamily\latin{DejaVu Sans}
+\begin{document}
+\markright{\normalfont 合成算术上同调 I \quad / \quad 逐题详解}
+\topic{SAC I \quad / \quad 逐题详解}{截面图表与局部相交}
+\sub{1 \quad 位置与长度}
+（1）$U$ 包含幂次 $j\ge0$，$V$ 包含幂次 $j\le d$。因此交的基为 $0\le j\le d$ 的单项式，商的基由 $d<j<0$ 的单项式的剩余类给出。$d=-1$ 时两个指标集都空，差映射是同构。
+
+（2）固定第一像为 $\langle e_1,e_2\rangle$，第二像依次取 $\langle e_3,e_4\rangle$ 和 $\langle e_2,e_3\rangle$。差映射的核同构于两像的交，像为两像之和，其维数分别为 $4,3$。故两对上同调维数为 $(0,3),(1,4)$，交错和同为 $-3$。截面相交律给出的信息超过了三项长度。
+\sub{2 \quad 支撑不交的作用}
+（1）两像之交对应于逐点较小的极点上界。因支撑不交，$(D+P)\wedge(D+Q)=D$，核长度为 $w_+$。有限复形的 Euler 示性数为 $(w+u)+(w+v)-(w+u+v)=w$，故余核长度为 $w_+-w=(-w)_+$。当某一放宽恰好使宽度为零，该项就是零对象，计算仍成立。
+
+（2）现在两像相同，都是长度为 $2$ 的子对象。差映射核为对角副本，长度为 $2$；目标长度为 $7$，余核长度为 $5$。虽然 $2-5=-3$，该复形不再计算原扭曲的上同调。中国剩余比较要求不交增量。
+\sub{3 \quad 两个一阶障碍}
+（1）第一轴两次单独放宽后宽度均为零，同时放宽后为 $2$。故有限复形为 $[0\to A]$，$\ell A=2$。同理第二轴为 $[0\to B]$，$\ell B=3$。
+
+（2）张量全复形中只有 $C^2=A\otimes B$ 非零。由长度乘法性，三阶长度依次为 $0,0,6$，Euler 示性数为 $6=(-2)(-3)$。加入对角线条件后，矩形截面要取联合评价核。此核未必按两轴分解，因此不能继续直接分解整个复形。
+\newpage
+\topic{SAC I \quad / \quad 逐题详解}{4 \quad 从局部核读出分歧项}
+\sub{（1）隔离正整数的对数}
+若 $C_\varphi(\log(m/n))\ne0$，则两个支撑区间相交，故 $|\log(m/n)|\le2\varepsilon$。在 $n\ge2$ 时
+\[
+ \log\frac{n+1}{n}<\log\frac n{n-1},
+\]
+因为 $(n+1)(n-1)<n^2$。因此 $2\varepsilon<\log((n+1)/n)$ 已同时排除左右邻点。$m=n$ 时积分为 $\int\varphi^2=1$。
+
+极化公式使 $p^k=n$ 成为有限位有贡献的必要条件。将核乘以归一化因子 $4\sqrt n$ 后，剩下 $\log p$ 乘以惯性陪集中标签 $2$ 的比例。
+\[
+\begin{array}{c|c|c|c}
+ n & p^k & \text{标签比例} & 4\sqrt n\,\delta\\ \hline
+ 32 & 2^5 & 1 & \log2\\
+ 25 & 5^2 & 1/4 & (\log5)/4\\
+ 15 & \text{无} & \text{不适用} & 0
+\end{array}
+\]
+在 $5$ 处惯性群为整个群，所以算术 Frobenius 的提升如何选都不改变平均。若只要求 $n\equiv2\bmod5$ 的素数幂，须另排除这个贡献。
+\sub{（2）把标签换成复共轭}
+记修改后的第二个函数为 $s_4$。只在 $g=1$ 处有 $r(t,g)\ne0$。因此无穷位核中 $\sigma=+1$ 的项仍为零，而 $\sigma=-1$ 的标签为 $4$，分母变成 $e^{-t}+e^{-y}$。所有无穷位权重之和为一，故应从未归一化的 $\delta$ 扣除
+\[
+ I_\infty=\frac18\int_{\R^2}
+ \frac{e^{-(t+y)/2}\varphi(t)\varphi(y-\log n)}
+ {e^{-t}+e^{-y}}\,dt\,dy.
+\]
+系数为群平均 $1/4$ 乘以无穷位核的 $1/2$。该积分严格为正，因为两个非负函数均在某个开区间上为正。支撑分离只排除了零位移接触，无法消去这个连续核。扣除后，对 $5\nmid n$，$4\sqrt n(\delta-I_\infty)$ 等于 $\Lambda(n)\ind_{n\equiv4\bmod5}$。
+\end{document}
+

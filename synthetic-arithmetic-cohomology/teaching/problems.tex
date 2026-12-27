@@ -1,0 +1,45 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,geometry,hyperref}
+\geometry{margin=24mm,top=24mm,bottom=23mm}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{125962}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.2}
+\emergencystretch=3em
+\pagestyle{myheadings}
+\newcommand{\topic}[2]{{\small\color{ink}#1}\par{\LARGE\bfseries #2}\par{\color{ink}\hrule}\medskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\src}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{原文第 #1 行}}
+\newfontfamily\latin{DejaVu Sans}
+\begin{document}
+\markright{\normalfont 合成算术上同调 I \quad / \quad 题册}
+\topic{SAC I \quad / \quad 研读练习}{从截面图表到算术相交}
+记 $W$ 为截面对象，$\ell$ 为忠实可加长度。以下各题可使用讲义所列的 SAC I 结论。第 1、2 题只需要线性代数与复形的基本知识。
+\sub{1 \quad 长度能确定上同调吗？}
+（1）在 $k[x,x^{-1}]$ 中取 $U=k[x]$ 与 $V=x^d k[x^{-1}]$。分别找出 $U\cap V$ 和 Laurent 环模 $U+V$ 的基，核对 $d=-1$。
+
+（2）构造两组包含映射 $k^2\to k^7\leftarrow k^2$，使两像的交分别为零和一维。求两组差映射的核与余核维数，解释为何 Euler 示性数无法区分它们。
+\sub{2 \quad 从局部化恢复负宽度}
+（1）设单轴宽度为 $w$，选不交的极点增量，质量为 $u,v$。在 $w+u,w+v\ge0$ 时，用有限比较和截面相交律推导两阶长度。
+
+（2）若把两个增量改为同一位上相同的增量，仍取 $w=-3,u=v=5$，直接计算原两项式子的核与余核长度。指出哪一项假设失效。
+\sub{3 \quad 两轴为何出现二阶障碍？}
+（1）取两条独立轴，宽度分别为 $-2,-3$，各自选择两个不交的质量为 $2,3$ 的增量（第一轴各为 $2$，第二轴各为 $3$）。写出两条轴的有限复形。
+
+（2）对矩形假定有限截面及映射按轴分解为张量积。计算总复形各阶长度，验证 Euler 示性数。说明加入对角线条件后哪一步需要重新证明。
+\sub{4 \quad 分歧与无穷位的影响}
+沿用讲义第 6 页的 $r,s,\delta$。（1）推导支撑隔离条件并求 $4\sqrt n\,\delta$ 在 $n=32,25,15$ 时的值。（2）若第二个标签改成 $4$，无穷位会发生什么变化？写出需要从 $\delta$ 中扣除的项。
+
+{\small\color{ink}第 4 题提示\quad 无穷位核中的两个标签为 $1$ 和复共轭。检查分母里与复共轭对应的符号。}
+\end{document}
+
