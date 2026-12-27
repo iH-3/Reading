@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | [张量几何](tensor-geometry/) | [讨论记录](tensor-geometry/raw/discussion.md) | [本科导论](tensor-geometry/lecture/intro.pdf) · [理论综述与导读](tensor-geometry/lecture/guide.pdf) | [题册](tensor-geometry/teaching/problems.pdf) · [逐题详解](tensor-geometry/teaching/solutions.pdf) |
 | [Hilbert 空间不变子空间问题](invariant-subspace/) | [讨论记录](invariant-subspace/raw/discussion.md) | [反例构造与证明](invariant-subspace/lecture/guide.pdf) | [题册](invariant-subspace/teaching/problems.pdf) · [逐题详解](invariant-subspace/teaching/solutions.pdf) |
-| [合成算术上同调](synthetic-arithmetic-cohomology/) | [讨论记录](synthetic-arithmetic-cohomology/raw/discussion.md) | [从截面到上同调](synthetic-arithmetic-cohomology/lecture/guide.pdf) | [题册](synthetic-arithmetic-cohomology/teaching/problems.pdf) · [逐题详解](synthetic-arithmetic-cohomology/teaching/solutions.pdf) |
+| [合成算术上同调](synthetic-arithmetic-cohomology/) | [讨论记录](synthetic-arithmetic-cohomology/raw/discussion.md) | [从截面到上同调与导出零点](synthetic-arithmetic-cohomology/lecture/guide.pdf) | [题册](synthetic-arithmetic-cohomology/teaching/problems.pdf) · [逐题详解](synthetic-arithmetic-cohomology/teaching/solutions.pdf) |
 
 ## 维护约定
 

@@ -38,3 +38,33 @@
 - [一般除子的投射核问题](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L6752-L6798)
 - [Bar 构造](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L7401-L7448)
 - [极化显式公式与局部核](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L8482-L8536)
+
+## 5. 从含圈递推到椭圆曲线模型
+
+[原文的三角形讨论](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L9477-L9486) 指出，对单轴极点作差分不能算出只依赖边的常数。最初的问题是这个常数能否只由三条边的能量决定。
+
+取 $E=\mathbb C/\mathbb Z[i]$，$A=\mathcal O_E([0])$，$\mathcal P(x,y)=A(x)A(y)A(x-y)^{-1}$。每条边允许单位权重。树上可以通过坐标变换消去每条边的权重，三角形却留下一项闭路作用 $u$。第一次计算用坐标变换 $(x,y,z)\mapsto(x+z,y+uz,z)$，对末边取 $\mathcal P(x,uz)$。双线性将三角形拆为标准双轴核与 $\mathcal P(z,uz)^{-1}$。讲义第 13 页取反向末边，对应把 $u$ 换成 $u^{-1}$，不影响本例的表格。三角形的 Euler 示性数为 $2\Re u$。在 $u=i$ 时，扭曲可使两阶同时从零跳到一，行列式仍为零。
+
+**范围。** 此例的零宽度平凡线丛有两阶上同调。它不满足 SAC 的全部消失律，因此只能说明单独使用边的数值有风险，不能据此否定 SAC 中某个含圈公式。
+
+## 6. 为什么先研究 D，再回头处理 B？
+
+先走路径消元。沿中间顶点计算两边乘积，留下反对角线并移位一次。用二阶截面直接证明时，第一次消失后要除去相应局部参数。重复评价无法检验重根。练习 7 核对了这个细节及余核线丛。
+
+对 $K_{2,r}$ 重复这个操作产生一簇条件 $x+u_jz=0$。若权重相同，普通交集一直是同一椭圆曲线，关联线丛的总上同调维数却为 $2^r$。这促使我们把中间结果视为导出相交，并先研究一般矩阵。
+
+### D · 线性方程组
+
+令 $s$ 为矩阵在 $\mathbb Q(i)$ 上的秩，$d=n-s$，$e=r-s$，$N$ 为非零 Smith 因子的范数之积。自由列给正一次生成元，冗余行给负一次生成元，非零同源给有限分支。结构层超上同调生成函数是 $Nt^{-e}(1+t)^{d+e}$。这里区分经典截断、导出结构层和奇异上同调。一般线丛系数约化为各分支上的线丛问题，零次线丛的跳跃条件见讲义第 10 页。
+
+### B · 截面与消元
+
+以可逆模到单位模的两项复形记录每个约束。拉回理想模后保留整条映射，即使方程为零也不能用像替代源。对参数轴各做一次评价，累计移位 $[-r]$，所以关联线丛的生成函数为 $Nt^s(1+t)^{n+r-2s}$。这个等价比较的是复形，不能把导出零点的内部乘法直接转给任意线丛上同调。
+
+**两种图的区别。** 在原图顶点间放核和在每条边另设变量，所得空间的轴数通常不同。练习 8 以同一四边形展示这一区别。
+
+## 7. 后续问题
+
+- A 的局部消元在具体模型中可以计算。B 的具体实现仍用到群律、相容的拉回、图像评价和双线性。只给截面包含图与实值长度，尚无由此重建这些输入的证明。
+- 先前讨论曾用 D 指代算术三角形修正。本次沿用后续讨论的编号，D 专指一般线性方程组。原算术问题另列在讲义第 15 页。
+- 对算术核可先测试闭路修正对可分离增量的可加性，再考虑迹公式与范数界。尚未构造这种核，也未证明可加性。
