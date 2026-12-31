@@ -1,0 +1,598 @@
+% !TeX program = xelatex
+% 需安装 Noto Serif CJK SC、Noto Sans CJK SC、Latin Modern 与 TeX Live。
+% 在此目录中执行两次 xelatex tensor-transfer.tex。
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,graphicx,booktabs,tabularx}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=30pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\definecolor{ink}{HTML}{172E3A}
+\definecolor{sea}{HTML}{075D60}
+\definecolor{accent}{HTML}{9B481D}
+\definecolor{muted}{HTML}{50646F}
+\definecolor{mist}{HTML}{E9F3F1}
+\definecolor{light}{HTML}{F2F5F6}
+\definecolor{linecol}{HTML}{BED0CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={算术张量几何中的分块与条件熵},
+  pdfsubject={从系数矩阵的秩到双误差下界},
+  pdfauthor={张量几何研读笔记},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\folio}{\ifnum\value{page}<10 0\fi\thepage}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\textbf{TG}\quad / \quad 研究笔记}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\hyperlink{pg1}{导读}\quad / \quad\hyperlink{pg15}{索引}}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}张量几何\quad / \quad 分块与条件熵}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\folio}\enspace{\color{linecol}/}\enspace 15}
+\renewcommand{\headrule}{{\color{linecol}\hrule height .45pt width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{4.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.21}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\txt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\sect}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{sea}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\smalltext}{\sffamily\fontsize{9.5}{14.8}\selectfont}
+\newcommand{\goto}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\start}[3]{\ifnum#1>1\clearpage\fi
+  \hypertarget{pg#1}{}\bookmark[dest=pg#1,level=0]{#3}%
+  {\sffamily\bfseries\color{accent}\fontsize{10}{14}\selectfont #2\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{21}{28}\selectfont #3\par}\nobreak\vspace{1pt}}
+\newcommand{\note}[2]{\par\addvspace{8pt}\begingroup
+  \setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.4}{16.5}\selectfont\key{#1}\enspace #2}}\par\endgroup}
+\newcommand{\where}[1]{\par\vfill\begingroup\color{linecol}\hrule height .5pt
+ \vspace{4pt}{\smalltext\color{muted}\textbf{原文定位}\enspace #1\par}\endgroup}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}\newcommand{\PP}{\mathcal P}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rev}{0364b3e06d1c3b91010358658966a9ae79491f15}
+\newcommand{\base}{https://github.com/openai/math/blob/\rev}
+\def\pathA{preprints/Arithmetic-tensor-geometry-December-11-2026}
+\def\pathE{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+\newcommand{\paperpath}[1]{\csname path#1\endcsname}
+\newcommand{\source}[4]{\href{\base/\paperpath{#1}/build/main.tex\#L#2-L#3}{#4}}
+\newcommand{\pdfref}[2]{\href{\base/\paperpath{#1}/paper.pdf}{#2}}
+\newcommand{\sep}{\enspace{\color{linecol}\textbar}\enspace}
+\tikzset{flow/.style={-{Stealth[length=2.0mm,width=1.55mm]},line width=.78pt,draw=sea},
+  aux/.style={draw=muted,line width=.7pt,densely dashed,-{Stealth[length=1.8mm]}},
+  box/.style={rectangle,rounded corners=1.2mm,fill=mist,align=center,
+  font=\sffamily\fontsize{10}{14}\selectfont,minimum height=14mm,inner sep=1.5mm},
+  major/.style={box,fill=sea,text=white},
+  smallbox/.style={box,fill=light,font=\sffamily\fontsize{9.4}{13}\selectfont}}
+\newcommand{\HH}{\mathsf h}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\capD}{\mathcal D}
+\newcommand{\meet}{\mathbin{\wedge}}
+\newcommand{\join}{\mathbin{\vee}}
+\newcommand{\Frob}[1]{\lVert #1\rVert_F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ps}{\mathop{\rm LSE}\nolimits}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\law}[2]{\par\addvspace{7pt}\noindent\key{#1}\enspace #2\par}
+\newcommand{\ra}{\longrightarrow}
+
+\newcommand{\es}[4]{\href{\base/\pathE/build/#1.tex\#L#2-L#3}{#4}}
+\newcommand{\as}[3]{\source{A}{#1}{#2}{#3}}
+\newcommand{\peng}{https://hexagonmath.org/pdf/2611.01470v1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\bd}{\partial}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\op}{\operatorname}
+\newcommand{\tot}{\operatorname{tot}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\hin}{h_{\Gg}}
+\newcommand{\sppt}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oldpdf}{https://github.com/iH-3/Reading/blob/a2213720bf19489ea5cfbf2fd6acf5b2d00ec7a1/tensor-geometry/lecture}
+\newcommand{\ttp}{https://doi.org/10.1137/090752286}
+\newcommand{\varp}{\varphi}
+\begin{document}
+\color{ink}
+
+\start{1}{研究笔记\quad / \quad 2026 年 12 月 31 日}{算术张量几何中的分块与条件熵}
+{\sffamily\fontsize{14}{19}\selectfont 从系数矩阵的秩到双误差下界\par}
+\vspace{4pt}
+把一个张量的 $n$ 个副本展开，往往出现指数多项。原论文分别统计各中心的修正次数，再逐类控制误差。若相邻副本的选择相互制约，哪些信息必须跨越两个中心传递？
+
+\note{主结论\quad 第 3 页}{把展开的系数按任一前缀与余下后缀排成矩阵。只要这些矩阵的秩至多为 $2^{o(n)}$，就能把长展开切成若干段，跨段信息只产生低阶代价。若各项沿有限有向图的路径选取，至少有一种实际出现的频率 $p$ 满足
+\[
+ w(Y)\ \le\ \sum_e p_e\,\PP(A_e)+W\,\HH(\text{所选边}\mid\text{起点})+o(1).
+\]
+$A_e$ 是边上的张量，$W$ 是点集的平均宽度。允许相对范数误差指数衰减，同时允许整除指数线性增长。第 3 页写明坐标条件，第 8 页用同一谱系统对多条边估价。}
+
+\sect{一套证明怎样承担几种任务？}
+\centered{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,text width=3.3cm] (a) at (1.72,1.76) {系数矩阵分解\\分开相邻两段};
+\node[box,text width=3.3cm] (b) at (1.72,0) {随机符号与置换\\传递整个误差};
+\node[major,text width=3.45cm] (c) at (6.35,.88) {路径展开的下界\\第 3--7 页};
+\node[box,text width=3.75cm] (d) at (11.32,1.76) {有限状态与误差截断\\第 8--10 页};
+\node[box,text width=3.75cm] (e) at (11.32,0) {相关性与固定整除精度\\第 11--14 页};
+\draw[flow](a.east)--++(.32,0)|-([yshift=3mm]c.west);
+\draw[flow](b.east)--++(.32,0)|-([yshift=-3mm]c.west);
+\draw[flow]([yshift=3mm]c.east)--++(.38,0)|-(d.west);
+\draw[flow]([yshift=-3mm]c.east)--++(.38,0)|-(e.west);
+\end{tikzpicture}}
+\law{误差怎样进入频率约束？}{把各次误差打上同一个变量，用向量值多项式取系数。若保留项和误差正交，所需的修正比例可取相对误差的平方。}
+\law{固定精度能超出同格式上界取等的情形吗？}{可以。用坐标格和范数控制非零系数个数。对正方形四顶点上的共享指标，固定精度时亏损仍有常数上界，但同格式存在谱值严格更高的张量。}
+\sect{研读范围}
+下文 A 指 OpenAI 的《Arithmetic tensor geometry》，E 指其欧氏张量几何预印本。格盒、方向扫描和通量下界来自 A。本稿提炼其中可复用的论证，并给出推论。第 15 页区分引用、改写和推导。
+\where{\goto{2}{符号}\sep\goto{3}{主定理}\sep\goto{8}{路径例子}\sep\goto{10}{双误差}\sep\goto{13}{正方形}\sep\goto{14}{短证}\sep\goto{15}{索引}}
+
+\start{2}{一\quad / \quad 原文输入}{把张量的价格和展开系数分开}
+固定 $k\ge1$，取 $\mathbb F=\R$ 或 $\C$，对数以二为底。$S\subset\R^k$ 为固定有限点集。取共享指标的乘积
+\[
+ Y=\bigotimes_\nu D_{I_\nu}(d_\nu),\qquad
+ D_I(d)=\sum_{a=1}^d\bigotimes_{x\in I}e_a^{(x)} .
+\]
+为专注主要情形，假定 $d_\nu\ge2$，$|I_\nu|\ge2$，所有 $I_\nu$ 的并为 $S$。位置相同的腿合并。记 $N_Y=\prod_\nu d_\nu$。标准坐标下 $Y$ 恰有 $N_Y$ 个一，其余为零，故 $\Frob Y^2=N_Y$。
+
+\sect{三个量}
+写 $\Delta(I)=\sqrt{2\pi}\,\EE\max_{x\in I}\ip{g}{x}$，其中 $g$ 为标准高斯向量。设
+\[
+ W=\Delta(S)>0,\qquad w=w(Y)=\sum_\nu\Delta(I_\nu)\log d_\nu,\qquad
+ \PP(T)=\sup_H H(T).
+\]
+下文 $\|\cdot\|_F$ 为 Frobenius 范数。$H$ 遍历定义在整个 $\R^k$ 上的普通相容谱系统，线价为欧氏距离。A 定理 5.8 提供下文通量引理所需的模谱平坦空间。由 E 定理 5.3，$H(Y)=w$。在同一谱系统内，非零张量的价格对张量积相加，局部线性映射不增加价格，局部可逆变换与非零数乘保价。
+
+\note{普通和的费用}{一般谱空间中记 $d'=H(D_S(2))$，这里把 $S$ 映过去并合并重合的位置。若 $V_j\ne0$ 同格式且和非零，由全位置直和的可加性，
+\[
+ H\Big(\sum_j V_j\Big)\le d'\log\sum_j2^{H(V_j)/d'}
+ \le\max_j H(V_j)+d'\log\#\{j\}.                         \tag{1}
+\]
+$d'=0$ 时中间式取最大值。在原平坦空间上 $d'=W$。后文用 $\PP$ 时，先对同一个 $H$ 完成乘积估计，再取上确界。}
+
+\sect{何谓带系数的展开？}
+固定有限有向多重图 $\Gg=(V,E_0)$，允许环和平行边。每条边 $e$ 标一个非零张量 $A_e$，格式与 $Y$ 相同。路径 $\omega=e_1\cdots e_n$ 对应 $A_\omega=\bigotimes_{j=1}^n A_{e_j}$，写
+\[
+              T_n=\sum_{\omega\in E_0^n} c_n(\omega) A_\omega .
+\]
+非路径的系数规定为零，路径也可取零。不同边可标相同张量。$c_n$ 允许有符号或相位，后文的秩条件施加在这组给定的系数上。图只有一个顶点时，所有字都允许出现。
+\where{\as{637}{691}{A 谱与求和}\sep\as{1279}{1295}{A 5.8}\sep\es{ew}{161}{167}{E 5.3}\sep\goto{3}{主定理}}
+
+\start{3}{一\quad / \quad 主定理}{路径展开只需支付条件熵}
+对长度 $n$ 的字，记 $p(\omega)_e$ 为边 $e$ 出现的次数除以 $n$。对边上的概率向量 $p$，令 $p_v^+=\sum_{e:\,s(e)=v}p_e$，其中 $s(e)$ 是起点。用 $0\log0=0$ 的约定，定义
+\[
+ \hin(p)=\HH(p)-\HH(p^+)=\sum_{v:p_v^+>0}p_v^+
+       \HH\big((p_e/p_v^+)_{s(e)=v}\big).
+\]
+$\HH(q)=-\sum_j q_j\log q_j$ 为 Shannon 熵。$\hin$ 连续且凹，因为对每个起点，非负质量乘归一化分布的熵是凹函数。沿一条路径，每个顶点的流入与流出频率之差至多 $1/n$。
+
+\sect{两项假设}
+\law{系数矩阵的秩}{对每个 $0\le j\le n$，以长度 $j$ 的字 $u$ 为行、长度 $n-j$ 的字 $v$ 为列。要求
+\[
+ r_n=\max_j\rk\big(c_n(uv)\big)_{u,v},\qquad \log\max(1,r_n)=o(n).
+\]
+这是系数沿副本顺序的展平秩，与物理位置上张量的切割秩是两种量。}
+\law{近似精度}{对某个常数 $\delta>0$，有 $Y^{\otimes n}=T_n+L_n+G_n$，$\Frob{L_n}\le 2^{-\delta n}\Frob Y^n$。可以只用范数误差，此时 $G_n=0$，对系数无格条件。若用两类误差，固定偶数 $D\ge2$，逐坐标要求
+\[
+ G_n\in D^{\lceil\delta n\rceil}\Z,\quad D^{h_n}L_n\in\Z,\quad
+ h_n\in\Z_{\ge0},\qquad \log(2+h_n)=o(n).
+\]
+格条件只在合并后检验。以下允许沿任意趋于无穷的子列。}
+
+\note{路径展开定理\quad 本文推导}{在上述条件下，存在 $c_n(\omega)\ne0$ 的路径，令 $p=p(\omega)$，则
+\[
+                  w\le\sum_e p_e\,\PP(A_e)+W\hin(p)+o(1).     \tag{2}
+\]
+更精确地，设
+\[
+ f(p)=\sup_H\sum_e p_e H(A_e)+W\hin(p),\qquad U=\op{cav} f .
+\]
+$U$ 是边集的整个概率单纯形上 $f$ 的最小凹上界。则
+\[
+              w\le\liminf_{n\to\infty}\max_{c_n(\omega)\ne0}U(p(\omega)). \tag{3}
+\]}
+(2) 的右端去掉余项就是一个凹上界。取最小凹上界只为容许各段测试不同的谱。第 4--7 页证明 (3)，第 8 页说明如何不计算 $U$ 就使用 (2)。
+\where{\goto{4}{分块}\sep\goto{5}{辅助线}\sep\goto{6}{误差}\sep\goto{7}{合并}\sep\goto{8}{应用}}
+
+\start{4}{二\quad / \quad 证明之一}{系数的矩阵秩控制跨段选择}
+把 $n$ 个副本按原顺序切成 $K$ 段，第 $i$ 段长 $t_i$，$t=\max_i t_i$。本页先不选择段长。我们要把 $T_n$ 写成较少的段张量积的和，各段之间只共享有限个求和指标。
+
+\sect{沿切口依次选基}
+每个切口处，取所有前缀 $u$ 产生的后缀函数 $v\mapsto c_n(uv)$ 的线性包 $B_j$。维数至多 $r_n$。固定下一段的字 $z$，取值映射 $f(\cdot)\mapsto f(z\,\cdot)$ 将 $B_j$ 送入 $B_{j+|z|}$。各选一组基，首末取 $c_n$ 和常数一。固定一段时，$M_i$ 就是上面映射在所选基下的矩阵，按行向量右乘。由此
+\[
+ c_n(z_1\cdots z_K)=\sum_{\alpha_1,\ldots,\alpha_{K-1}}
+       \prod_{i=1}^K M_i(\alpha_{i-1},z_i,\alpha_i).             \tag{4}
+\]
+首末指标固定为一，中间每个指标最多 $r_n$ 种。这是张量列车分解的精确形式。$c_n$ 最终非零，因为若 $T_n=0$，目标的每个单位坐标与 $G_n$ 相差至少一。
+
+\sect{先分类再拆开，防止相消被破坏}
+对每段记录每条边的次数以及首末顶点，称为该段的记录。只保留那些对应至少一条非零系数路径的完整记录表。固定表后，每段仅允许符合该段记录的路径。各段的笛卡尔积恰为这张表的全部路径，因为端点已匹配。
+
+代入 (4) 并交换有限求和。固定表及中间指标后，每段只剩一个局部和
+\[
+       B_i'=\sum_{z\ \text{符合第 }i\text{ 段记录}}
+                M_i(\alpha_{i-1},z,\alpha_i)\,A_z .
+\]
+各段可以分别估价。表内有些字的总系数可能为零，把所有中间指标相加仍逐字恢复原系数。尤其每张保留表的平均频率确实由某条系数非零的路径达到。
+
+\note{局部枚举}{给定起点，按时间顺序列出每个顶点的出边清单，就能逐步恢复路径。若第 $i$ 段有边次数 $n_e$、出发次数 $n_v^+$ 和频率 $p_i$，路径数至多为
+\[
+ \prod_v\frac{n_v^+!}{\prod_{s(e)=v} n_e!}\le 2^{\,t_i\hin(p_i)} .
+\]
+最后一步对每个顶点用多项分布的单项概率不超过一。没有假设相邻选择独立。}
+记录表与中间指标合计不超过
+\[
+            J_n=r_n^{K-1}\big[|V|^2(t+1)^{|E_0|}\big]^K .       \tag{5}
+\]
+\law{少检查一些切口}{切口移动一位，行空间或列空间的维数至多扩大 $|E_0|$ 倍。因此在包含首末端点、最大间隔 $o(n)$ 的一组切口上一致验证对数秩为 $o(n)$ 就够了。}
+\where{\href{\ttp}{Oseledets 定理 2.1}\sep\goto{3}{秩条件}\sep\goto{5}{局部价格}\sep\goto{7}{表数开销}}
+
+\start{5}{二\quad / \quad 证明之二}{用一组辅助线测试整个费用函数}
+原文 A 引理 8.2 用辅助线测试张量的谱上界。这里需同时控制段内各项的价格和求和的宽度。把它们组成一个连续函数即可。
+
+\sect{最小凹上界}
+整片平坦空间上的普通相容谱在有限组张量上的取值集紧，见 A 推论 8.4 的证明。因此 $f$ 连续。把 $f$ 的图像取凸包，在每个 $p$ 上取最高点，得到
+\[
+ U(p)=\max_{\sum_j\lambda_jp_j=p}\sum_j\lambda_j f(p_j).
+\]
+这里 $p_j$ 表示第 $j$ 个概率向量，$\lambda$ 也是概率向量。由有限维 Carathéodory 定理，只需至多 $|E_0|+1$ 个点，故最大值取到，$U$ 上半连续且凹。
+
+在任意普通谱空间中取 $S$ 的非扩张像，记 $a_e=H(A_e)$、$d'=H(D_S(2))$，定义
+\[
+ F(a,d')=\sup_p\{\ip{p}{a}+d'\hin(p)-U(p)\}.
+\]
+它关于 $a,d'$ 连续，两组输入引起的差至多为 $\|\Delta a\|_\infty+|\Delta d'|\log |E_0|$。原平坦空间上 $F\le0$，但在一般非扩张像上不能预设 $d'\le W$。
+
+\note{同时测试}{任取 $\rho>0$，可在 $S$ 的一个有限扩张上放置一组二元线 $P$，使该扩张在每个非扩张像上满足
+\[
+                  F(a,d')+H(P)\le w(P)+\rho .                 \tag{6}
+\]
+这里 $w(P)$ 是所有辅助线在原位置上的长度之和。}
+
+\sect{为何一组线足够？}
+沿用 A 引理 8.2 的紧性论证。取含 $S$ 的递增有限集合，令其并在 $\R^k$ 稠密。第 $j$ 步在每对点之间放 $j$ 条线。若 (6) 始终失败，$F$ 由逐腿送往一点和生成树估计一致有界，故每一对固定点的距离损失为 $O(1/j)$。取原文的带基点超极限并完备化，就得到整片 $\R^k$ 的等距嵌入，有限组谱值随之取极限。由 $H(P)\le w(P)$ 和连续性，极限上 $F\ge\rho$，矛盾。
+
+对第 4 页任一非零段，(1)、局部枚举和 (6) 立即给出
+\[
+ H(B_i'\otimes P^{\otimes t_i})
+      \le t_i\big[U(p_i)+w(P)+\rho\big].                       \tag{7}
+\]
+所有字的辅助线完全相同，故先对原位置求和，随后才附上辅助线。
+\where{\as{2074}{2110}{A 8.2}\sep\as{2420}{2447}{A 8.4 的紧性}\sep\as{641}{668}{生成树与移动}\sep\goto{7}{缩放}}
+
+\start{6}{二\quad / \quad 证明之三}{整个误差只需算一次均方范数}
+沿用 A §8 的格盒。把 $Y_*=Y\otimes P$ 所用的 $r$ 个点各配一个格轴 $e_x$，令 $\pi(e_x)=x$。在 $[R]^r$ 的每个中心 $o$ 放 $t$ 份 $Y_*$，把 $x$ 端放在 $\pi(o+e_x)/R$。同一共享指标在同一格点的各端接到一个校验，要求字母在循环群中之和为零。缺失的邻居留下外腿。不同平行副本分别接线。记
+\[
+                 m=tR^r,\qquad N=tR^{r-1}=m/R .
+\]
+每个副本和校验的每条腿独立取均匀带符号置换。固定这些变换及校验，把全部 $m$ 份输入送到边界的线性映射记为 $C$。
+
+\sect{原文的两个几何事实}
+沿任一避开平局的方向，每个指标选投影最大的端口流入副本。校验则从其余端口唯一解出这个端口。若 $x_*$ 是最大端口，同一校验 $y$ 的其余输入来自 $y-e_x$，其中心投影严格高于 $y-e_{x_*}$。按投影递减扫描，内腿由边界输入唯一确定，带符号置换只改变字母名称及最终符号。因此理想边界 $B=C(Y_*^{\otimes m})$ 的非零坐标都是 $\pm1$，支撑投影到每个方向室的输入字均为双射。
+
+外腿共 $O(N)$ 比特，故 $\Frob B^2=2^A$，其中 $A=O(N)$ 为一个方向的输入比特数，与置换无关。对方向积分时，校验与中心平移的线性项消失，每个指标只留下最大投影。因此原文的边界通量恰为 $N(w+w(P))$。
+
+这里的 $N$ 取决于边界层大小。第 7 页将使它远小于副本总数 $m$，从而把关于 $m$ 的指数精度转成通量引理所需的、关于 $N$ 的超指数精度。
+
+\note{均方恒等式\quad 本文推导}{对任意与全部输入同格式的张量 $V$，即使各份无法分离，仍有
+\[
+             \EE\Frob{C(V)}^2
+            =2^A\,\frac{\Frob V^2}{\Frob{Y_*}^{2m}} .           \tag{8}
+\]
+固定其余随机性，只看输入各腿的置换与符号。对两个不同基向量，至少一个位置的独立符号使对应两列内积的期望为零。置换对联合基传递，所有列的期望平方长度相等。故 $\EE C^*C$ 为标量矩阵，代入理想输入确定标量。}
+
+特别地，范数误差可以等所有系数相消之后再估。若相对误差为 $2^{-\Omega(m)}$，由 (8) 可选出同一批置换使边界误差范数至多 $2^{O(N)-\Omega(m)}$。同时 $C$ 的矩阵为整数，任何逐坐标整除条件和清分母条件自动保留。两件事无需分别挑选置换。
+\where{\as{2140}{2179}{格盒与方向扫描}\sep\as{2197}{2225}{通量}\sep\as{2226}{2268}{原均方估计}\sep\goto{7}{应用}}
+
+\start{7}{二\quad / \quad 证明之四}{从长字回到边界}
+固定 $\rho>0$ 并选好 (6) 的辅助线。此时格轴数 $r$ 固定。令 $R=R(n)\to\infty$ 足够慢，使
+\[
+ R^{r+1}\big(\log(2+r_n)+\log(n+2)+\log(2+h_n)\big)=o(n).
+\]
+纯范数情形取 $h_n=0$。括号内为 $o(n)$，故可行。用 $K=R^r$ 个中心，每个中心取 $t=\lceil n/K\rceil$ 个副本。将原序列切成 $K$ 段，长度为 $t$ 或 $t-1$，短段各补一份理想 $Y$。于是 $0\le m-n<K$，$N=m/R$。由 (5)，
+\[
+ \frac{\log J_n}{N}=O\left(\frac{R^{r+1}}{n}
+             [\log(2+r_n)+\log(n+2)]\right)=o(1).
+\]
+
+\sect{先确保能使用通量下界}
+给 $T_n,L_n,G_n$ 做同样的补位、重排，并给每份附 $P$。相对误差不变。对三项施行同一映射 $C$。由 (8)，边界范数误差至多 $2^{-\omega(N)}$，即比任何固定底数的指数衰减都快。双误差情形的整除指数为 $\Omega(n)=\omega(N)$，且 $\log(2+h_n)=o(N)$。这些正是 A 引理 7.1 的精度条件。近似边界非零，否则单位坐标无法复原。
+
+\sect{再合并分段的价格}
+固定一张保留表及各段之间的指标。在边界的任一非扩张像上，先按 A §7 的延拓论证把映射延到内部。把像空间的距离和价格一同放大 $R$ 倍，各中心均得到第 5 页需要的非扩张像。校验为局部操作，置换保价。用 (7) 后除以 $R$，补位每份只需常数费用，故本项的上界为
+\[
+ \begin{aligned}
+  &R^{-1}\sum_i t_i[U(p_i)+w(P)+\rho]+O(K/R)\\
+  &\hspace{10mm}\le N\big[U(\bar p)+w(P)+\rho\big]+o(N),
+       \qquad \bar p=\frac1n\sum_i t_i p_i .
+ \end{aligned}
+\]
+这里 $t_i$ 只计真实副本。凹性给出最后一步。由第 4 页，$\bar p$ 是原展开中某个非零系数对应的频率。
+
+把边界移到固定细网格，因外腿共 $O(N)$ 比特，可令价格与通量各改变至多 $\rho N$。仍用原来的方向室。网格的生成树长度有固定上界，故合并全部表与指标只加 $O(\log J_n)=o(N)$。由 A 引理 7.1，消去两侧的 $Nw(P)$ 得
+\[
+ w\le\max_{c_n(\omega)\ne0}U(p(\omega))+3\rho+o(1).
+\]
+在固定 $\rho$ 后，网格、方向室与超平面均固定，$N$ 可沿子列趋于无穷。先取下极限，再令 $\rho\downarrow0$，即得 (3)。这里不要求预先固定原序列的分段长度。
+\where{\as{1483}{1508}{A 6.1 的精度}\sep\as{1712}{1729}{非扩张延拓}\sep\as{1741}{1767}{A 7.1}\sep\as{2340}{2353}{固定网格}}
+
+\start{8}{三\quad / \quad 有限状态的约束}{为什么要在已知起点后计算熵？}
+给每条边一个实数 $b_e$，给每个顶点一个正数 $r_v$，记终点为 $t(e)$。令
+\[
+ \Lambda=\sup_H\max_{v}
+       \sum_{s(e)=v}2^{(H(A_e)-b_e)/W}\frac{r_{t(e)}}{r_v} .
+\]
+在各个有正出发频率的顶点使用对数和的熵公式，再按 $p_v^+$ 相加。得到 $f(p)$ 的仿射上界
+\[
+ U(p)\le W\log\Lambda+\sum_e p_e\left(b_e+W\log\frac{r_{s(e)}}{r_{t(e)}}\right).
+\]
+同一仿射上界控制最小凹上界。沿实际路径，顶点项首尾相消，只剩 $O(1/n)$。故 (3) 给出
+\[
+ w\le W\log\Lambda+\liminf_n\max_{c_n(\omega)\ne0}
+                          \sum_e p_e(\omega)b_e .
+\]
+这条公式在每一行先用同一个谱系统求和。只有一个顶点时，就成为带权的对数和。
+
+\sect{一个取等的例子}
+令 $Y=D_S(2d)$，把字母表分为两个大小为 $d$ 的不交块。用两个顶点 $0,1$，每一对有序顶点之间有一条边。从 $i$ 到 $j$ 的边标以第 $j$ 块的共享指标张量 $A_j$，在原字母表中补零。固定起点为零，所有合法路径系数为一。
+\[
+           \sum_{x_1,\ldots,x_n\in\{0,1\}}
+                 A_{x_1}\otimes\cdots\otimes A_{x_n}=Y^{\otimes n}.
+\]
+在边字母表中，前缀只须告知后缀当前顶点，所以系数展平秩至多二。每条边价格为 $W\log d$。把四条边独立计数会付两比特，而每个顶点只剩两种选择，条件熵至多一比特。这给出恰好的 $W\log(2d)$。
+
+\sect{禁止连续两次选择一}
+删除 $1\to1$，其余边可标任意同格式张量。令 $\varp=(1+\sqrt5)/2$，取 $r_0=\varp,r_1=1$。若各边价格至多 $c$，取 $b_e=0$。因 $r_0+r_1=\varp r_0$ 且 $r_0=\varp r_1$，有
+\[
+ \Lambda\le 2^{c/W}\varp,\qquad c\ge w-W\log\varp .
+\]
+若仍用上一例的两块，各边价格为 $W\log d$，低于这个必要值。故在第 3 页的系数秩条件下，无法达到该页规定的双误差精度。
+
+\note{一个可以反用的结论}{若所有允许的频率都使 (2) 右端比 $w$ 小一个固定量，则达到第 3 页精度的任何系数序列都满足 $\liminf n^{-1}\log r_n>0$。否则可取子列使展开秩次指数增长，与定理矛盾。这个推论只约束给定边张量的表示。}
+\where{\goto{3}{路径展开定理}\sep\goto{4}{出边清单}\sep\goto{9}{单顶点应用}\sep\goto{15}{适用范围}}
+
+\start{9}{四\quad / \quad 范数截断}{用一个多项式处理所有误差位置}
+现在固定一次分解 $Y=X+L$，相对误差 $\epsilon=\Frob L/\Frob Y<1$。先不拆开 $X$。把所有含 $j$ 个 $L$ 的项一起看作一个系数，
+\[
+            (X+zL)^{\otimes n}=\sum_{j=0}^n z^j C_{n,j}.
+\]
+实张量也可在复化空间里估范数，最终 $C_{n,j}$ 仍在原域。定义
+\[
+ M(r)=\frac{\max_{|z|=r}\Frob{X+zL}}{\Frob Y},\qquad
+ \alpha_*=\inf_{r>1}\frac{\log M(r)}{\log r}.
+\]
+因 $z=1$ 给出 $Y$，最大模原理给出 $M(r)\ge1$。也可直接用下式检查。若 $L=0$ 则 $\alpha_*=0$，否则令 $r\to\infty$ 知 $\alpha_*\le1$。
+
+\note{范数截断}{任取 $\ell>\alpha_*$。存在固定 $r>1$ 使 $M(r)<r^\ell$。由 Cauchy 系数估计和 Frobenius 范数的乘法性，
+\[
+ \frac{\|\sum_{j>\ell n} C_{n,j}\|_F}{\Frob Y^n}
+ \le\sum_{j>\ell n}r^{-j}M(r)^n
+ \le\frac{(M(r)r^{-\ell})^n}{1-r^{-1}} .                    \tag{9}
+\]
+这正是第 3 页的指数精度。若先把系数拆成单项再取范数，就会丢掉同一次数内的相消。}
+
+\sect{一个内积就能改进截断比例}
+直接计算
+\[
+ M(r)^2=\frac{\Frob X^2+2r\,|\ip X L|+r^2\Frob L^2}{\Frob Y^2}.
+\]
+取 $r=2$ 并用三角不等式即得 $\alpha_*\le\log(1+3\epsilon)$，恢复 A 的选择。若 $\ip X L$ 为非负实数，$M(1)=1$。函数 $t\mapsto\log M(2^t)$ 是指数和的对数乘以 $1/2$，故凸。原点右导数就是最小割线斜率，
+\[
+              \alpha_*=\frac{\ip X L+\Frob L^2}{\Frob Y^2}.
+\]
+特别地，$X\perp L$ 时 $\alpha_*=\epsilon^2$。此时不同位置集合的项两两正交，归一化尾范数的平方正好是 $\Pr\{\operatorname{Bin}(n,\epsilon^2)>\ell n\}$。因此对这种直接截断，低于 $\epsilon^2$ 的固定阈值甚至不能让误差趋零。
+
+\law{非正交时的区别}{取 $L=\epsilon Y$，$0<\epsilon<1$。此时 $X=(1-\epsilon)Y$，系数的范数按普通二项概率相加，截断阈值为 $\epsilon$。因此只知道范数比时，不能在这个展开中统一用 $\epsilon^2$。若 $L=-\epsilon Y$，内积为负，也不能直接用原点右导数。}
+\where{\as{2227}{2268}{A 的二项式估计}\sep\goto{3}{所需精度}\sep\goto{10}{整除截断}\sep\goto{11}{相关性}}
+
+\start{10}{四\quad / \quad 两次截断}{从整数计数得到混合误差界}
+设 $Y=L+\sum_{i=1}^a A_i$，$A_0=L$，$X=Y-L$。给每个非零项指定一个合法指数 $q_i\in\Z$，即逐坐标 $A_i\in D^{q_i}\Z$。令 $P_i=\PP(A_i)$。零项省去且频率为零。只用范数误差时可省略全部整除条件。
+
+\sect{把截断看成路径选择}
+取 $\ell>\alpha_*$、$u>0$。由 (9)，先丢掉 $L$ 超过 $\ell n$ 次的和，清分母指数至多 $n\max_i(0,-q_i)$。再拆开余下的 $X$，丢掉总指数大于 $un$ 的字，这部分逐坐标属于 $D^{\lceil un\rceil}\Z$。留下的展开是单顶点图上的零一系数。在固定切口，剩下的条件只依赖前缀的 $L$ 次数和指数之和，故系数的每个展平秩至多 $O(n^2)$。
+
+将 (2) 用于保留项，再由紧性令 $\ell\downarrow\alpha_*$、$u\downarrow0$，得到
+\[
+ w\le\max_{\substack{p\text{ 为概率向量}\\p_0\le\alpha_*,\ \sum_i p_iq_i\le0}}
+                  \Big(\sum_i p_i P_i+W\HH(p)\Big).             \tag{10}
+\]
+也可把括号替换为 (3) 的 $U(p)$。对任意 $s,\tau\ge0$，将两个约束乘上相应乘子，放宽到整个单纯形，再用熵变分式，得到
+\[
+ w\le s\alpha_*+
+ W\log\sum_i 2^{(P_i-s\one_{i=0}-\tau q_i)/W}.                \tag{11}
+\]
+还可直接在第 8 页取 $b_i=s\one_{i=0}+\tau q_i$。这样 (11) 中的对数和可以改进。先用同一 $H$ 计算全部 $H(A_i)$，再对整个对数和取上确界。
+
+\note{三项分解}{设 $Y=Z+G+L$，$q_Z=q_L=-B$、$q_G=Q$，其中 $B\ge0,Q\ge1$ 为整数，$L$ 的分母自动满足。令 $\beta=B/(B+Q)$、$\theta=1-\alpha_*-\beta$，记 $K_A=(\PP(A)-w)_+$，$K_0=0$。若 $\theta>0$，则
+\[
+ \theta(w-\PP(Z))\le
+     \alpha_* K_L+\beta K_G+W\HH(\theta,\alpha_*,\beta).       \tag{12}
+\]}
+确实，令 $l=p_L,g=p_G,z=1-l-g$，则 $l\le\alpha_*,g\le\beta,z\ge\theta$。由 (10) 移项后除以 $z$。比例 $l/z,g/z$ 均随任一修正频率不减。熵除以 $z$ 对 $l$ 的偏导为 $[-(1-g)\log l-g\log g]/z^2\ge0$，对 $g$ 同理。边界由连续性处理。
+
+\law{代入检查}{取单位距离两点上的 $Y=I_4$、$D=2,B=1,Q=1$，$L=E_{44}$、$G=2E_{12}$，$E_{ij}$ 为矩阵单位。此时 $X\perp L$，$\epsilon=1/2$。原比例 $\log(1+3\epsilon)>1$，新比例为 $1/4$。即使按给定的分母上界取 $\beta=1/2$，也有 $\theta=1/4>0$。}
+\where{\as{2030}{2065}{A 8.1}\sep\as{2272}{2287}{整除}\sep\href{\oldpdf/atg-methods.pdf}{前稿第 4--7 页}\sep\goto{9}{阈值}}
+
+\start{11}{四\quad / \quad 相关性}{把误差位置的代价换成抽样代价}
+(12) 仍要估计 $\PP(L)$。现在只给 $X=\sum_i X_i$，逐坐标 $X_i\in D^{q_i}\Z$，略去零项。假设 $\ip X Y\ne0$，变更整体符号使之为正。令
+\[
+ a=\ip X Y/\Frob Y^2,\qquad
+ \gamma=\frac{\ip X Y}{\Frob X\Frob Y},\qquad
+ \kappa=\log_D(a\gamma^{-2}),\qquad P_i=\PP(X_i).
+\]
+\note{带整除条件的相关性界}{对每个 $\tau\ge0$，有
+\[
+ w\le W\log\gamma^{-2}+\tau\kappa+
+              W\log\sum_i2^{(P_i-\tau q_i)/W}.                \tag{13}
+\]
+这是前稿的估计 C。也可先把 $P_i$ 换为 $H(X_i)$ 后对整个对数和取上确界。}
+
+\sect{用格上系数实现投影}
+用 A 定理 8.3 的构造。在每个指标的前 $|I_\nu|-1$ 条腿独立选逐字母的随机符号，末腿取它们的积，再给这组腿同作一次均匀置换。不同指标独立。符号消去不一致的字母，置换均匀化其余系数，故 $\EE UX=aY$。对 $b$ 份独立作用，取所得变换的独立样本 $U_j$，置
+\[
+ c_b=\lceil b\kappa+\sqrt b\rceil,\quad r=D^{c_b}a^{-b},\quad
+ m=\lceil r\rceil,\qquad T_b=D^{-c_b}\sum_{j=1}^m U_j X^{\otimes b}.
+\]
+相对均方误差为 $[m(\gamma^{-2b}-1)+(m-r)^2]/r^2$。这是独立样本的方差加上取整偏差的平方。因 $r\ge D^{\sqrt b}\gamma^{-2b}$，可取实现使相对误差趋零，且 $\log m=b\log\gamma^{-2}+o(b)$。
+
+\sect{先固定 $b$，再应用 (11)}
+以 $Y^{\otimes b}$ 为一个新目标。$L_b=Y^{\otimes b}-T_b$ 的谱价和所需清分母指数均为 $O(b)$，前者可把各腿送到一点，后者用 $c_b$ 和 $\min q_i$。在 (11) 取 $s=C b$，对固定 $\tau$ 选足够大的常数 $C$，使 $L_b$ 对指数和的贡献至多 $2^{-b/W}$。由第 9 页 $s\alpha_*=o(b)$。
+
+将 $T_b$ 展开成样本与字。每项的指数为 $\sum q_{i_j}-c_b$，价格至多 $\sum P_{i_j}$。各字的权重相乘，所以余下指数和至多
+\[
+             m\,2^{\tau c_b/W}
+                \left(\sum_i2^{(P_i-\tau q_i)/W}\right)^b .
+\]
+因 $w>0$，被压低的项不影响主项。两边除以 $b$ 后取极限得 (13)。若用第 10 页的加强式，固定同一个 $H$ 计算乘积，$L_b$ 的估计对 $H$ 一致，因此加强式同样成立。这里先固定字母表，再做第 3 页的极限。
+\where{\as{2381}{2418}{A 8.3}\sep\href{\oldpdf/atg-methods.pdf}{估计 C}\sep\goto{10}{式 (11)}\sep\goto{12}{应用}}
+
+\start{12}{五\quad / \quad 固定精度}{用非零坐标个数代替同格式上界}
+沿用 (12) 的 $Y=Z+G+L$ 及坐标格，令 $0\le\epsilon<1$。置 $X=Z+G=Y-L$。单位坐标说明 $Z\ne0$。由 $a\in[1-\epsilon,1+\epsilon]$、投影到 $\R X$ 和平方展开，
+\[
+ \gamma^2\ge1-\epsilon^2,\qquad D^\kappa=2-(1-\epsilon^2)/a\le1+\epsilon .
+\]
+记 $h_2(g)=\HH(1-g,g)$，$L_\epsilon=\log(1/(1-\epsilon^2))$ 及
+$\eta=(B+\log_D(1+\epsilon))/(B+Q)<1$。
+
+\sect{只在亏损为正时估计整除项}
+若 $G=0$，(13) 取 $\tau=0$ 得亏损至多 $WL_\epsilon$。若 $G\ne0$，在 (13) 代入 $q_Z=-B,q_G=Q$，用 $\log_D(1+\epsilon)$ 上界替代 $\kappa$ 后对 $\tau\ge0$ 取下确界。于是存在 $0\le g\le\eta$ 使
+\[
+ (1-g)(w-\PP(Z))\le W[L_\epsilon+h_2(g)]+g(\PP(G)-w).
+\]
+确实，取对数和的熵表示后，乘子项为 $\tau(B+Q)(\eta-g)$。若无约束最大点超过 $\eta$，沿 $g=\eta$ 的切线选乘子即可，$\eta=0$ 时取极限。
+
+\note{只需给 $X$ 估价}{设 $\PP(X)\le w+u$，另有非负超额 $\chi$，使同格式张量的谱价至多 $w+\chi$。置
+\[
+ J=\min\{\chi,\ W\log(1+2^{u/W})\}.
+\]
+则无须 $\chi=0$，仍有
+\[
+       w-\PP(Z)\le
+           \frac{W[L_\epsilon+h_2(\eta)]+\eta J}{1-\eta}.     \tag{14}
+\]
+若 $\PP(Z)<w$，用 $G=X-Z$ 及 (1) 得 $\PP(G)\le w+J$。再用 $[h_2(g)/(1-g)]'=-\log g/(1-g)^2\ge0$。若 $\PP(Z)\ge w$，结论直接成立。}
+
+\sect{怎样找到 $u$？}
+$X$ 的每个非零坐标绝对值至少为 $D^{-B}$，因此
+\[
+       |\sppt X|\le D^{2B}\Frob X^2\le D^{2B}(1+\epsilon)^2 N_Y=:M.
+\]
+每个非零坐标是一项简单张量，故 $\PP(X)\le W\log M$。可进一步先把共享选择指标送到中间位置 $y_x$，在那里生成各腿，再移到 $x$。记 $d_x=\prod_{\nu:x\in I_\nu}d_\nu$，得到
+\[
+ \PP(X)\le \inf_{(y_x)}\left[\Delta(\{y_x\})\log M+
+                         \sum_{x\in S}(\log d_x)\|x-y_x\|\right].       \tag{15}
+\]
+当 $y_x=x$ 时，(15) 恢复按非零项计数。所有 $y_x$ 重合时，第一项为零，得到任意同格式张量都能使用的星形网络上界。
+\where{\goto{11}{式 (13)}\sep\as{2053}{2061}{A 的同格式上界}\sep\goto{13}{四点反例}\sep\href{\oldpdf/tensor-duality.pdf}{前稿}}
+
+\start{13}{五\quad / \quad 固定精度的推广}{正方形上的下界与不能取等的原因}
+如果所有共享指标的支撑都有整组点的宽度，坐标计数给出的上界就足以控制整除项。这一条件只需检查有限个点的位置。
+
+\note{等宽支撑的推论\quad 本文推导}{假设每个 $I_\nu$ 都满足 $\Delta(I_\nu)=W$，例如全部包含 $\conv S$ 的所有顶点。对 $Y^{\otimes n}$ 固定 $D,B,Q$，逐坐标 $Z_n\in D^{-B}\Z$、$G_n\in D^Q\Z$，且 $\epsilon_n=\Frob{L_n}/\Frob Y^n\le\epsilon_*<1$。则
+\[
+ \PP(Z_n)\ge nw-C,\qquad
+ \liminf_{n\to\infty}\frac{\PP(Z_n)}n\ge w.                     \tag{16}
+\]
+这里 $Y^{\otimes n}=Z_n+G_n+L_n$。常数 $C$ 与 $n$ 及 $G_n$ 的大小无关。}
+确实，$w=W\log N_Y$。由第 12 页，$\PP(X_n)\le nw+u_*$，其中
+\[
+                 u_*=2W\big[B\log D+\log(1+\epsilon_*)\big].
+\]
+用 (14) 并把 $J$ 换成 $W\log(1+2^{u_*/W})$，再把 $\epsilon$ 换成 $\epsilon_*$，就给出 $C$。更一般地，只要 (15) 的右端不超过 $nw+o(n)$，每份下界仍成立。
+
+\sect{四个顶点足以分清两类结论}
+令 $S$ 为边长一的正方形四顶点，$Y=D_S(2)$。高斯最大投影分解为两个独立坐标的正部之和，故 $W=w=2$。取 $D=2,B=0,Q=1$，相对误差至多 $1/2$。此时 $L_n$ 为整数张量，故 $|\ip{L_n}{Y^{\otimes n}}|\le\Frob{L_n}^2$。于是 $a\le1+\epsilon^2$，$\Frob{X_n}^2/N_Y^n\le1+3\epsilon^2$。由第 12 页首式和坐标计数，可在 (14) 中用
+\[
+ \eta'=\log(7/5),\qquad u'=2\log(7/4),\qquad J'=2\log(11/4).
+\]
+由此得到
+\[
+ \PP(Z_n)\ge 2n-\frac{2[\log(4/3)+h_2(\eta')]+\eta'J'}{1-\eta'}
+                  \ \ge\ 2n-9 .
+\]
+最后一步只用 $\eta'<1/2$、$\log(4/3)<1/2$、$h_2\le1$ 和 $J'<3$。另一方面，把同格式的四条腿沿两条对角线两两连接，每条线维数 $2^n$，记所得张量为 $T_n$。所有 $H$ 都满足
+\[
+                       H(T_n)=2\sqrt2\,n>2n .
+\]
+所以前稿需要的同格式几何上界确实失败。甚至可取 $G_n=2T_n,L_n=0,Z_n=Y^{\otimes n}-2T_n$。因 $2T_n=Y^{\otimes n}-Z_n$，由 (1) 对充分大 $n$ 有
+\[
+             H(Z_n)\ge 2\sqrt2\,n-2 .
+\]
+因此 (16) 一般只能给出下界。若同格式上界也取等，才可再由上界推出收敛到 $w$。这里没有对所有不等宽支撑作固定精度断言。
+\where{\goto{12}{有限常数}\sep\goto{10}{三项估计}\sep\goto{14}{短证}\sep\href{\oldpdf/tensor-duality.pdf}{对照前稿第 11--15 页}\sep\goto{15}{范围}}
+
+\start{14}{五\quad / \quad 独立核验}{只要渐近下界时，可以跳过哪些步骤？}
+如果只关心 (16)，可跳过路径展开、误差多项式和 (13)。这里改写\href{\oldpdf/tensor-duality.pdf}{前稿第 14 页}的固定次幂证明。仍用第 12 页的 $X=Y-L=Z+G$，只假设
+\[
+ \PP(X)\le w+u,\qquad u\ge0,\qquad \epsilon\le\epsilon_*<1 .
+\]
+可以假设 $\PP(Z)<w$。对非零 $G$，由 $G=X-Z$ 有 $\PP(G)\le w+u+W$。
+
+\sect{选一次辅助次数}
+用第 11 页的局部带符号置换取样，改取 $c=bQ-1$、$r=D^c a^{-b}$、$m=\lceil r\rceil$。记 $\mathcal A(V)=D^{-c}\sum_{j=1}^m U_j V$，令 $\tau=(1+\epsilon_*)/D^Q<1$。第 12 页的平方恒等式给出
+\[
+ r^{-1}\le\gamma^{-2b}/r=D(D^\kappa/D^Q)^b\le D\tau^b,\qquad
+          m\le M_0=\left\lceil D^c(1-\epsilon_*)^{-b}\right\rceil .
+\]
+由均方误差公式可选一批样本使 $\mathcal A(X^{\otimes b})$ 的相对误差至多 $e_b=\sqrt{D\tau^b(1+D\tau^b)}$。固定 $b$ 使 $\log(1+3e_b)\le1/[2b(B+Q)]$。这仅依赖 $D,B,Q,\epsilon_*$。
+
+\sect{用原文的系数估计超额}
+令 $G'=\mathcal A(G^{\otimes b})$、$Z'=\mathcal A(X^{\otimes b}-G^{\otimes b})$，$L'=Y^{\otimes b}-\mathcal A(X^{\otimes b})$。此时 $Q'=bQ-c=1,B'=bB+c=b(B+Q)-1$，相对误差小于一，所以 $Z'\ne0$。由 (1)，两种误差相对 $bw$ 的谱超额都至多为
+\[
+                 K=b(u+W)+W\log(M_0+1).
+\]
+对 $G'$ 数 $m$ 项，对 $L'$ 另计理想目标。A 定理 8.1 中 $\theta'\ge1/[2b(B+Q)]$，三点熵至多为 $\log3$，所以
+\[
+ \PP(Z')\ge bw-2b(B+Q)(K+W\log3).
+\]
+另一方面，$X^{\otimes b}-G^{\otimes b}$ 是 $b$ 个张量
+$G^{\otimes j}\otimes Z\otimes X^{\otimes(b-1-j)}$ 之和，$0\le j<b$。故
+\[
+ \PP(Z')\le\PP(Z)+(b-1)(w+u+W)+W\log(bM_0).
+\]
+\note{结论}{相减得 $w-\PP(Z)\le O_{D,B,Q,\epsilon_*}(u+W)$。若把 $Y$ 换成 $Y^{\otimes n}$，次数 $b$ 和样本上界 $M_0$ 都不变。第 13 页给出 $u=O(1)$，所以仍得 (16)。此法只验证亏损的阶，正方形的显式常数由 (14) 给出。}
+\where{\as{2030}{2065}{A 8.1}\sep\as{2393}{2417}{A 的投影}\sep\goto{11}{抽样}\sep\goto{13}{固定精度}\sep\goto{15}{来源}}
+
+\start{15}{索引\quad / \quad 适用边界}{哪些技术只需做一次？}
+\sect{从输入到结论}
+\law{一次性的几何论证\quad 第 4--7 页}{只在证明路径展开定理时使用辅助线、格盒和通量。已知系数按副本顺序的展平秩后，段间只传一个基指标。段内只记录边的次数和路径端点。均方恒等式 (8) 对整体误差成立，因而不必为每种截断重做随机扫描。}
+\law{成本与精度分开处理\quad 第 8--11 页}{图上条件熵只计合法路径。多项式系数估计给出范数截断，整数加法给出整除截断。满足两种截断的字给出低秩系数矩阵。于是同一条 (2) 推出 (10)，再推出原文双误差界以及前稿的带权和相关性估计。}
+\law{常数级亏损\quad 第 12--14 页}{旧的同格式上界可沿用。新的证明只需在亏损为正时控制 $X=Y-L$ 的谱价。等宽条件使非零坐标数的估计刚好够用。第 14 页直接从 A 定理 8.1 推出同阶结论，说明这个推广也可单独使用。}
+
+\sect{原文与前稿}
+\law{A\quad \pdfref{A}{Arithmetic tensor geometry}}{\\OpenAI，2026.12.11。
+\as{637}{691}{§3 价格与求和}，\as{1279}{1295}{定理 5.8}，\as{1483}{1511}{定理 6.1}，\as{1712}{1767}{引理 7.1}，
+\as{2030}{2065}{定理 8.1}，\as{2074}{2110}{引理 8.2}，\as{2112}{2353}{格盒证明}，\as{2381}{2447}{定理 8.3 与推论 8.4}。}
+\law{E\quad \pdfref{E}{Euclidean geometry in the asymptotic spectrum of tensors}}{\\OpenAI，2026.11.24。
+\es{intro}{39}{59}{定理 1.1}，\es{ew}{161}{167}{定理 5.3}。两篇均用 \href{https://github.com/openai/math/commit/\rev}{\texttt{openai/math} 的 \texttt{0364b3e06d1c} 版本}。}
+\law{张量列车}{I.\,V. Oseledets，\href{\ttp}{Tensor-Train Decomposition}，2011 年，定理 2.1。第 4 页用后缀函数空间给出本文所需的精确分解。}
+\law{Reading 前稿}{\href{\oldpdf/atg-methods.pdf}{《算术张量几何的三种简化方法》}第 4--10 页及\href{\oldpdf/tensor-duality.pdf}{《张量几何的凸对偶与网络缩并》}第 11--15 页。本稿可独立阅读。}
+
+\note{没有消去的困难}{A 的模谱平坦空间存在性、非扩张延拓、边界通量定理仍是输入。本文沿用 A 的格盒构造，未重新验证其全部上游证明。第 3 页的秩要求是对某个指定展开的假设，不能据此排除其他表示。第 9 页的最小斜率只针对给定的系数截断。全文不作首创性或形式化验证声明。}
+\where{\goto{1}{首页}\sep\goto{3}{主定理}\sep\goto{6}{均方恒等式}\sep\goto{9}{误差多项式}\sep\goto{13}{固定精度}\sep\goto{14}{短证}}
+
+\end{document}
