@@ -1,0 +1,528 @@
+% !TeX program = xelatex
+% 需安装 Noto Serif CJK SC、Noto Sans CJK SC、Latin Modern 与 TeX Live。
+% 在此目录中执行两次 xelatex tensor-comparison.tex。
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,graphicx,booktabs,tabularx}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=30pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\definecolor{ink}{HTML}{172E3A}
+\definecolor{sea}{HTML}{075D60}
+\definecolor{accent}{HTML}{9B481D}
+\definecolor{muted}{HTML}{50646F}
+\definecolor{mist}{HTML}{E9F3F1}
+\definecolor{light}{HTML}{F2F5F6}
+\definecolor{linecol}{HTML}{BED0CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={张量几何中的谱比较、网络压缩与算术转移},
+  pdfsubject={从严格限制到两类算术转移的共同证明},
+  pdfauthor={张量几何研读笔记},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\folio}{\ifnum\value{page}<10 0\fi\thepage}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\textbf{TG}\quad / \quad 研究稿}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\hyperlink{pg1}{目录}\quad / \quad\hyperlink{pg18}{依赖与核验}}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}张量几何\quad / \quad 谱比较、网络压缩与算术转移}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\folio}\enspace{\color{linecol}/}\enspace 18}
+\renewcommand{\headrule}{{\color{linecol}\hrule height .45pt width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{4.1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.215}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\txt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\sect}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{sea}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\smalltext}{\sffamily\fontsize{9.5}{14.8}\selectfont}
+\newcommand{\goto}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\start}[3]{\ifnum#1>1\clearpage\fi
+  \hypertarget{pg#1}{}\bookmark[dest=pg#1,level=0]{#3}%
+  {\sffamily\bfseries\color{accent}\fontsize{10}{14}\selectfont #2\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{21}{28}\selectfont #3\par}\nobreak\vspace{1pt}}
+\newcommand{\note}[2]{\par\addvspace{8pt}\begingroup
+  \setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.4}{16.5}\selectfont\raggedright\key{#1}\enspace #2}}\par\endgroup}
+\newcommand{\where}[1]{\par\vfill\begingroup\color{linecol}\hrule height .5pt
+ \vspace{4pt}{\smalltext\color{muted}\textbf{对照}\enspace #1\par}\endgroup}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+
+
+\newcommand{\sep}{\enspace{\color{linecol}\textbar}\enspace}
+\newcommand{\law}[2]{\par\addvspace{5pt}\noindent\key{#1}\enspace #2\par}
+\newcommand{\as}[3]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1-L#2}{#3}}
+\newcommand{\es}[4]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/#1.tex\#L#2-L#3}{#4}}
+\newcommand{\rr}[3]{\href{https://github.com/iH-3/Reading/blob/d2517d2448d278e8a3ba1570b6e3e50e93a6fced/tensor-geometry/lecture/#1.pdf\#page=#2}{#3}}
+\newcommand{\refmap}[2]{\href{https://github.com/iH-3/Reading/blob/d2517d2448d278e8a3ba1570b6e3e50e93a6fced/tensor-geometry/raw/theory-map.md\##1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\F}[1]{\lVert #1\rVert_F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bit}{\mathsf h}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\gl}[1]{\textcolor{sea}{\textsf{\bfseries #1}}}
+\begin{document}
+\color{ink}
+
+\newcommand{\poly}{\operatorname{poly}(J)}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Zp}{\mathbb Z_{\ge 0}}
+\newcommand{\cost}{\operatorname{size}}
+
+\start{1}{研究稿\quad / \quad 2026 年 12 月 31 日}{谱比较、网络压缩与算术转移}
+{\sffamily\fontsize{13.2}{19}\selectfont 张量几何中的消去方法\quad / \quad 从全部谱点到两种局部近似\par}
+\sect{何时可以省掉一个辅助量？}
+原证明中，额外副本用于比较张量，分母和有效位数分别控制两类误差，网络重排需要监控每个基点的平均负载，算术转移则要在各处同时选择一个数域元素。这里逐项检查这些辅助量在下游究竟用在哪里。
+
+\note{本稿的主线}{严格谱比较中，供给张量本身提供了吸收额外副本所需的共同指标。高精度提升中，把每次返回转为一批新位置，按分母指数与有效位数之比收费。网络中，用一个均方量封闭归纳。在算术转移中，只要求最终张量的坐标落入整除格。}
+
+\sect{按问题选读}
+\begingroup\renewcommand{\arraystretch}{1.48}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l l@{}}
+\toprule
+\textbf{清单}&\textbf{替代步骤}&\textbf{页码}\\
+\midrule
+G01 & 从任意域的跨割小矩阵到大幂次精确限制 & \goto{2}{2}、\goto{3}{3}\\
+A02、E01 & 高度、插点、十字多胞体与不变谱 & \goto{4}{4}、\goto{5}{5}\\
+A03 & 分母损失、共同数位和全幂次提升 & \goto{6}{6}、\goto{7}{7}、\goto{8}{8}\\
+E02 & 六点比较的最优常数与整数槽位 & \goto{9}{9}、\goto{10}{10}\\
+R03 & 重装只检验一个统计量，负载逐轮减半 & \goto{11}{11}、\goto{12}{12}\\
+R01 & 对置线路与允许的分母增长 & \goto{13}{13}\\
+D01 & 从实线性泛函得到整除张量 & \goto{14}{14}\\
+D01 & 两次截断、无穷处与有限处的转移 & \goto{15}{15}、\goto{16}{16}、\goto{17}{17}\\
+对照 & 原文依赖、反例和核验范围 & \goto{18}{18}\\
+\bottomrule
+\end{tabular*}\endgroup
+
+\law{读法}{第 2--8 页在原文的比较理论内工作。第 9--12 页可以独立阅读，只需平方距离凸性和原有的网络替换构造。第 13 页在已有的 $k$ 维中使用下界。末组依赖原文在全维数上的算术结论，不参与升维证明。}
+\law{约定}{E、A 分别为 OpenAI 的欧氏谱几何、算术张量几何预印本。除注明底数外 $\log=\log_2$。每页下方链接到固定版本。称为原文输入的结果均按该处的全部假设使用。}
+\where{\rr{theory-map}{1}{上次清单 d2517d2}\sep\es{prices}{10}{35}{E 谱点}\sep\as{938}{955}{A 模比较}\sep\as{5596}{5620}{A 算术约定}}
+\start{2}{一\quad / \quad G01}{每个非平凡切割都能抽出一条线}
+固定至少两个带标号的张量因子，称为腿。$U\le V$ 表示逐腿线性变换可将 $V$ 变成 $U$，加法为直和，乘法为张量积。整数 $a$ 表示所有腿共享的 $a$ 元对角张量。谱点 $f$ 保持加法、乘法、零、一和这个次序。任何非平凡切割的展平秩都是谱点。
+
+\law{抽线引理}{给定任意域上的非零张量 $Y$。若一个切割的展平秩大于一，可把割两边各一条腿限制成二元恒等线，其余各腿均缩成标量。每条腿单独操作，允许基域只有两个元素。}
+
+\sect{取最小支撑的偏差}
+选一个非零坐标，把各腿对应指标记作 $0$，再归一化使 $Y_{00}=1$。以左右多重指标 $a,b$ 写
+\[
+                  D_{ab}=Y_{ab}-Y_{a0}Y_{0b}.
+\]
+取 $D_{ab}\ne0$ 且非零腿数最少的一项。两边各有活跃腿，各挑一条保留零与该非零指标。其余活跃腿 $j$ 的指标记作 $i_j$，施加协向量
+\[
+                   e_{i_j}^*+t_j e_0^*,\qquad t_j\in\{0,1\}.
+\]
+未活跃腿直接取零坐标。按最小性，$D$ 只在剩余小矩阵的右下角贡献 $\delta=D_{ab}$。另一个张量 $Y_{\cdot0}Y_{0\cdot}$ 沿此割的秩为一。因此小矩阵的行列式是 $\delta$ 乘左上角。
+
+左上角是各 $t_j$ 的多仿射多项式，单项式 $\prod_jt_j$ 的系数是 $Y_{00}=1$。在布尔立方体取逐变量有限差分恢复这个系数，故有一次取值使行列式非零。对两条剩余腿作可逆变换即可。
+
+\sect{由切割得到共同指标}
+把能抽出二元线的腿对连边。若 $Y$ 的每个非平凡切割秩都大于一，所得图跨过每一割，因而连通。取一棵生成树，每条边分配一份 $Y$。在各顶点仅保留相邻边指标全相等的坐标。这就给出
+\[
+                    2\ \le\ Y^{a-1},\qquad a=\text{腿数}.            \tag{1}
+\]
+\note{适用边界}{一条线跨越某个割，不保证能在割两侧任意指定端点。若某一割秩为一，则所有幂在该割上仍为秩一，不可能供应全体共享的一位。}
+\where{\es{prices}{10}{39}{E 限制与展平}\sep\es{prices}{49}{63}{生成树}\sep\goto{3}{吸收副本}}
+\start{3}{一\quad / \quad G01}{严格比较在大幂次上无须额外副本}
+\law{结论}{对任意域上同一组腿的非零 $X,Y$，若每个普通谱点均满足 $f(X)<f(Y)$，则
+\[
+                  X^n\le Y^n\qquad\text{对每个充分大的 }n .             \tag{2}
+\]
+E 的严格比较引理允许固定数目的直和副本。这里同时给出两种入口，任选其一。}
+
+\sect{从弱渐近谱定理直接得到}
+由谱的紧性及 $1\le f(X)\le\rank_{\rm tensor}(X)$，可取固定正整数 $q$ 使 $f(X)^{q+1}<f(Y)^q$ 处处成立。用 Strassen 的弱渐近谱定理于这两个幂，有
+\[
+             X^{(q+1)t}\le K_tY^{qt},\qquad \log K_t=o(t).
+\]
+所用半环版本同 A 证明模比较时引用的定理。这里用普通限制序。每个非零张量夹在一和有限整数之间，投影给出 $U\le U+V$，展平秩保证整数序不变。
+
+令 $t=\lceil n/(q+1)\rceil$，则 $n-qt\ge t-q$。严格性迫使 $Y$ 跨每一割的秩大于一。按 (1) 剩下的 $n-qt$ 份足够给出 $\lceil\log K_t\rceil$ 位。用这些位供应直和选择，再钉死多余的目标副本，得到 (2)。也可直接调用 E 在这两个幂上的固定副本结论。
+
+\sect{若沿用 E 的分离步骤}
+还能把 E 的清分母和交易写成一个次序。先将半环的加法群完备化，再与 $\mathbb Q$ 作张量积，记 $P$ 为所有满足 $cu=[A]-[B]$、$A\ge B$、$c$ 为某个非零张量的 $u$。整数分母也可并入 $c$。它是有序单位为一的凸锥，对非零张量乘法饱和。以下说明为何可直接在这里分离。
+
+若 $u\notin P$，按 E 的有序分离在归一化正泛函中选极点 $\ell$ 使 $\ell(u)\le0$。给定非零张量 $s$，在 $(1+s)$ 的像上规定 $L((1+s)x)=\ell(x)$。饱和性使定义良好且为正。该像含有序单位 $1+s$，故可正延拓。由 $\ell=L+L(s\,\cdot)$ 和极端性，两项均与 $\ell$ 成比例，且 $L(1)>0$，从而 $\ell(sx)=\ell(s)\ell(x)$。故 $\ell$ 就给出谱点。
+
+所以有整数 $b$ 使 $(b-1)Y-bX\in P$，回到加法群时先乘正整数消去可能的挠元，把此整数并入 $c$。再按群完备化定义补同一个直和项，吸收等式右侧的被减项，得到 $c(b-1)Y+W\ge cbX+W$。选 $j$ 使 $jcY\ge W$，重复使用 $W$ 共 $j$ 次，得 $jcbY\ge jcbX$。此辅助因子可在各幂次复用，取其张量秩即为固定副本上界。
+\law{锥的核对}{对两个见证取共同乘积就能相加。非零张量乘在不等式两侧保序。反之若 $su\in P$，把 $s$ 并入见证即得 $u\in P$。展平秩非负且在非零见证上严格为正，故 $-1\notin P$。整数界给出紧的归一化状态空间，分离不需假设锥闭。}
+\where{\es{prices}{167}{238}{E 严格谱比较}\sep\as{1058}{1086}{A 弱渐近比较}\sep\goto{2}{跨割抽线}}
+\start{4}{一\quad / \quad A02}{只在传递误差时保留格结构}
+取整数代表。写 $T\preceq_D X$，若对每个 $\eta>0$ 和正整数 $c$，所有充分大的 $n$ 都有
+\[
+ T^n=(\bigotimes_i M_i)\,(\text{至多 }2^{\eta n}\text{ 份 }X^n\text{ 的直和})+G+L,
+ \qquad G\in D^{cn}\Z,\quad \|L\|_\infty\le D^{-cn}.
+\]
+格条件逐坐标。原文还要求映射条目绝对值和共同分母至多 $D^{O(n)}$，分母为 $D$ 的幂。$D=2$ 时就是模比较。
+
+\sect{实映射与格映射等价}
+只要求各局部实矩阵的最大绝对行和 $|M_i|_\infty$ 为 $D^{O(n)}$ 即可。原条件推出它，因为每行至多指数多个元素。反过来，先留一位精度率余量，再把各矩阵逐项舍入到 $D^{-Kn}\Z$。每行误差为 $D^{-Kn+O(n)}$，而
+\[
+ \left|\bigotimes_i M_i-\bigotimes_i M_i'\right|_\infty
+ \le \sum_i |M_i-M_i'|_\infty
+           \prod_{j\ne i}\max(|M_j|_\infty,|M'_j|_\infty).
+\]
+输入直和的最大元为 $\|X\|_\infty^n$。腿数固定，取 $K$ 足够大只改变低误差，原高误差保持不动。因此若每个整除 $E$ 的素数也整除 $D$，则 $\preceq_D$ 蕴含 $\preceq_E$。只须先提高内层精度率使 $E^{cn}\mid D^{c'n}$，再按 $E$ 作最终舍入。
+
+\law{传递次序}{先以精度率 $c+1$ 固定外层格映射。若其乘积的分母整除 $D^{hn}$、行和至多 $D^{an}$，则内层取精度率 $c+1+\lceil\max(h,a)\rceil$ 足够。内层误差在各直和块上重复，不增加最大元。副本率分配给两层。故两种损失只需比较同一个最大值。}
+
+\sect{切割秩的单行检验}
+按割分组后，用有理等价把目标和供给化为 $I_r,I_s$。有理变换可直接用实映射版本及传递性，分组只保留相同直和块。于是 $I_{r^n}$ 的近似矩阵秩至多 $2^{\eta n}s^n$。使用最终格映射，取 $c$ 使相对误差 $\epsilon_n\le r^{n/2}D^{-cn}\to0$。前稿第 10 页的体积界，取分母指数 $O(n)$ 和整除指数 $cn$，给出秩至少为 $r^n$ 的固定正比例。先取 $n$ 次根，再令 $\eta\downarrow0$ 得 $r\le s$。
+\note{正反两次使用}{在比较结束时，只用实映射行和即可控制最后的舍入。若后面还要复合另一项比较，须先把外层映射变成格映射。实数倍的整除项一般会失去整除性。这一顺序也是第 8 页最后只舍入一次的理由。}
+\where{\as{925}{1018}{A 定义与切割}\sep\as{1101}{1119}{换底}\sep\rr{tensor-identities}{10}{体积界 (6)}}
+\start{5}{一\quad / \quad A02、E01}{插点只需一份平方证书}
+在旧有限位置上固定归一化谱点 $\varphi$，两点 $a,b$ 距离为 $d>0$。插入 $p$，要求 $ap,bp$ 长度为 $\rho d,(1-\rho)d$。先取 $\rho=l/q$。普通或模谱中如无延拓，紧性给出不能同时满足的非零张量组成的有限表 $X_i$，包括带平凡新腿的旧张量及各 $q$ 份的两种新线。设规定值为 $f_i>0$，$T=\prod_{i=1}^sX_i$，$T_i^\pm$ 把第 $i$ 项加倍或删除。
+
+任意新谱点 $\psi$ 都满足
+\[
+ \frac{\sum_i\big(\psi(T_i^+)/f_i+f_i\psi(T_i^-)\big)}{\psi(T)}
+     =2s+\sum_i\frac{(\psi(X_i)-f_i)^2}{f_i\psi(X_i)}>2s .
+\]
+由紧性可将左侧两种权重各略减为正有理数，清分母得到 $2sL$ 份 $T$ 由相应直和供应。模谱用 A 的比较定理，普通谱在充分大幂次用 (2)。
+
+\law{消去新腿}{在目标把两束等宽线配对，直和块分别收缩并求和。在供给中，每个字的两束总宽 $u,v$ 均为 $q$ 的倍数。把配对拉回得到矩阵，传较短侧指标即可，故可用整数条 $\rho u+(1-\rho)v$ 的 $ab$ 线供应。按字相加恰为逐因子替换后的幂。模情形配对为整数操作，指数多个数的求和由第 4 页余量吸收。在旧谱下替换后的各因子恰取规定值，于是供给价严格小于目标价，矛盾。任意比例由紧性得到。}
+
+\sect{用更少的点检验维数}
+在对缩放、测地谱扩张及超极限封闭的同类空间内，出现 $\R^d$ 等价于可以任意逼近 $2d$ 个点 $\{\pm e_i\}$ 的两两距离。取极限得到精确构型，前稿的中心对称延拓填满其凸包。内含半径 $1/\sqrt d$ 的球。在中心处放大取极限即得整片 $\R^d$。这也适用于模谱，仍可在下游使用原有的立方体排除。
+
+\law{选不变系统}{已知各维平坦空间存在后，在实 $\ell^2$ 上取全部相容、平移不变、齐次的谱系统。有限配置可嵌入有限维空间，故由乘积紧性和有限交性质此集非空紧。输送界给强算子拓扑下正交群作用的联合连续性。由 Gromov--Milman 不动点定理可选一个不变系统。任意 Hilbert 空间上的有限配置都可搬入 $\ell^2$，结果与搬法无关。此法用外部定理替换原文的高斯方差估计。}
+\note{紧性所用的输入}{在每个有限维空间先按 E 的缩放极限取得齐次系统。每个固定放置的价格由输送界限制在紧区间内，谱公理、齐次性、相容性和模单调性均为有限坐标的闭条件。此处对系统本身取不动点，避免平均后丢失直和公理。}
+\where{\as{1136}{1217}{A 插点}\sep\as{1259}{1318}{维数}\sep\rr{tensor-identities}{9}{对称延拓}\sep\es{hilbert}{12}{77}{E 不变性}\sep\href{https://arxiv.org/abs/math/0004010}{Pestov §4.5}}
+\start{6}{二\quad / \quad A03}{分母要和小误差的位数一起计量}
+在 A 的高精度下界中，设已有 $k$ 维模谱平坦空间。固定终端 $S\subset\R^k$，$Y_m$ 为总比特数 $O(m)$ 的共享指标乘积，原价 $w_m$。$\Delta(P)$ 是支持 $P$ 的平均宽度，记 $W=\Delta(S)>0$。设
+\[
+ Y_m=A_m+P_m+N_m,\quad P_m\in D^{q_m}\Z,\quad
+ \|N_m\|_\infty\le D^{-\ell_m},\quad D^{h_m}N_m\in\Z .
+\]
+$D\ge2$ 固定且为偶数，$q_m,h_m$ 为非负整数，$q_m/m,\ell_m/m\to\infty$。$N_m=0$ 取 $h_m/\ell_m=0$。$P_m$ 无大小限制。设 $c_m\ge0$ 为 A 所用的谱上界，即对所有普通谱点 $f$ 有
+\[
+ \log f(A_m)\le c_m\, t_f,\qquad
+ t_f=\max_{P\subseteq S,\ |P|\ge2}
+       \frac{\log f(D_P(2))}{\Delta(P)} ,
+\]
+其中 $D_P(2)$ 为 $P$ 上的一位共享指标，零张量的对数取负无穷。
+\note{比例形式的高精度下界}{在上述条件下，
+\[
+                   c_m+W\log(1+h_m/\ell_m)\ \ge\ w_m-o(m).            \tag{3}
+\]
+特别地，即使 $h_m$ 指数增长，只要 $h_m/\ell_m$ 次指数增长，就没有线性损失。该结论是对 A 原式的加强。}
+
+\sect{从可变目标到固定张量}
+照 A 的反证，假设 (3) 存在线性缺口。取子列使每个支持的比特数除以 $m$趋于 $\rho_P$，使 $m^{-1}\log(1+h_m/\ell_m)\to a$。设 $y=\sum_P\rho_P\Delta(P)$。选 $s>\limsup c_m/m$ 和 $\xi>0$ 使 $s+(a+\xi)W<y$。
+
+取大整数 $H$。目标 $T$ 在各非单点子集 $P$ 取 $\lfloor H(\rho_P-\zeta)_+\rfloor$ 位，供给 $X$ 为各 $P$ 上 $\lceil sH/\Delta(P)\rceil$ 位的全腿直和。令 $n=\lfloor m/H\rfloor$。取小的固定 $\zeta>0$ 后，$Y_m$ 能逐腿选出 $T^n$，同样选择得 $A$ 且 $\log f(A)<n\log f(X)$。这里 $t_f\ge1/W$，供给中取得最大比的那一项给 $\log f(X)\ge sHt_f$。限制只选坐标，故两种误差条件仍成立。
+
+第 7--8 页将推出 $T\preceq_2 X\otimes D_S(2^{k_0})$，其中 $k_0=\lceil H(a+\xi)\rceil$。但在指定模谱中，供给价格至多 $sH+O_S(1)+k_0W$，严格小于 $T$ 的价格，矛盾。
+\note{指标的尺度}{换到块长 $n=\lfloor m/H\rfloor$ 后，分母损失除以 $n$ 的上极限至多 $Ha$。选 $k_0$ 的取整只付一位。若小误差为零可直接省略该分支。对于没有整除条件的纯实或复范数误差，沿用 A 的单独结论。}
+\where{\as{1483}{1511}{A 原式与反例}\sep\as{1513}{1569}{固定张量归约}\sep\goto{7}{提升引理}}
+\start{7}{二\quad / \quad A03}{一次只记录总指数}
+设 $T,X$ 为固定非零整数张量。沿无界子列有 $T^n=A+P+N$，满足第 6 页两种误差条件（以 $n$ 为尺度），且 $f(A)<f(X)^n$ 对每个普通实谱点成立。若在此子列上
+\[
+            \limsup_n n^{-1}\log(1+h/\ell)\le k_0,\qquad k_0\in\Zp ,
+\]
+则 $T\preceq_2 X\otimes D_S(2^{k_0})$。下面给出证明。$A$ 在此分解中为有理张量，复谱假设时可先用 E 的换域引理。
+
+\law{量词}{把允许的副本率预留一半，另一半记为 $\eta>0$，要求格 $D^m\Z$ 和绝对精度 $D^{-Cnb}$，$m=\lceil Mnb\rceil$。给 $M,C$ 留余量，同时先固定第 8 页的 $L$。先选 $\delta>0$ 使任意 $\delta b$ 个块的坐标展开只花至多 $\eta nb/4$ 位，再选足够大的 $n$，最后令重复次数 $b\to\infty$。固定 $n$ 后允许常数依赖 $n$。}
+
+\sect{两个精确表示}
+由 (2) 取 $s_0=s_0(n)$，固定 $s_0$ 至 $2s_0-1$ 的各个限制。拼接后对所有 $s\ge s_0$，$A^s$ 由一份 $X^{ns}$ 供应，局部矩阵最大元至多 $D^{K_ns}$。较小的正 $s$ 用有限个坐标项，增大 $K_n$ 覆盖这些项，空批次用单位。$A=0$ 时直接用零映射。任意坐标项只需固定 $X$ 的一个非零元，再在一条腿上除回相应幂。
+
+写 $Z=T^n-P=A+N$，先展开 $(P+Z)^b$。固定 $p$ 个 $P$ 的位置，对整个 $P^p$ 逐坐标取模 $D^m$ 的非负代表，得到
+\[
+                P^p\equiv\sum_{d=pq}^{m-1}D^d U_d\pmod{D^m\Z}
+                       \qquad(p>0).
+\]
+$U_d$ 的所有元在 $0,\ldots,D-1$ 内。此时其余因子仍是整数 $Z$，故同余有效。$p=0$ 取单位项。非空分支满足 $p<\delta b/2$，因为 $q/n\to\infty$。现在才展开 $Z=A+N$。
+
+\law{成批处理 $A$}{每个局部矩阵精确写成 $\sum_{j\ge0}D^{K_ns-j}M_j$，其中 $K_n$ 取整数，位矩阵有符号且最大元不超过 $D$。若已有标量 $D^d$，腿数为 $a$，则新指数为
+\[
+                d'=d+aK_ns-\sum_{i=1}^a j_i .                        \tag{4}
+\]
+原映射元素可逐项取有符号的精确无穷进位展开。所有批次共用一个下截断 $d'\ge-Lnb$。尾项在第 8 页统一估计。}
+\note{与整除顺序的关系}{对 $P^p$ 同时分解数位无需保留张量积形式，因为这些位置最后全部用坐标展开。若先换成 $A+N$ 再逐项取模，小量的分母可能消耗刚才保留的整除指数。}
+\where{\as{1571}{1616}{A 提升与成批比较}\sep\as{1623}{1665}{数位与分支}\sep\es{prices}{239}{263}{换域}}
+\start{8}{二\quad / \quad A03}{按位数比确定每次返回的规模}
+处理一批后，分支形如 $D^d U\otimes N^l$，其中 $U$ 为整数张量，$\|U\|_\infty\le D^{cnb}$，$c$ 只依赖固定格式、$X,D$。这是因为无标量的位矩阵有界，所用的输入幂次总和至多 $nb$。已处理位置永不再改。设 $N\ne0$，取
+\[
+ R=\left\lceil 1+\frac{4h}{\delta\ell}\right\rceil,\qquad
+ r=\lceil b/R\rceil,\qquad d_* =m+\delta\ell b/4 .
+\]
+
+\law{终止或返回}{若 $p+l\le\delta b$，用坐标展开供应 $P$ 的位张量和剩下的 $N$。否则 $l>\delta b/2$。当 $d<d_*$ 时整支范数至多 $D^{m+cnb-\delta\ell b/4}$，记入绝对误差。当 $d\ge d_*$ 时 $h(r-1)\le\delta\ell b/4$。对 $F(z)=(N+zA)^l$，沿用前稿的系数恒等式
+\[
+ D^d U\otimes N^l\equiv(-1)^rD^d U\otimes
+       \sum_{j=r}^l\binom{j-1}{r-1}[z^j]F(z)\pmod{D^m\Z}.
+\]
+因为 $F(1+z)=(Z+zA)^l$ 的低于 $r$ 次的系数乘 $D^d$ 后均在目标格内。每次返回至少处理 $r$ 个新位置，至多 $R$ 次。$N=0$ 时取 $R=1$，无需返回。}
+
+\sect{同时计算副本与误差}
+固定初始选择。把返回轮次写在每个新位置上，以额外一位容纳 $\binom{j-1}{r-1}\le2^j$ 的重数，故至多 $(1+2R)^b$ 种记录。初始掩码至多 $3^b$ 种。固定 $n$ 后 $R$ 固定，$r\to\infty$，小批次至多在最初出现。由 (4) 各轮上端至多 $m+aK_nb$，截断后可选数位下标的组合数为 $\mathrm{poly}_n(b)$。总记录的位数，包括坐标项，至多
+\[
+ b\log(1+h/\ell)+O_\delta(b)+\eta nb/4+O_n(\log b)
+                         \le (k_0+\eta)nb .
+\]
+若 (4) 首次低过 $-Lnb$，再低 $u\ge0$ 位的组合数为 $O_n((b+u+1)^a)$，求和只多一个多项式因子。故取 $L>C+c+(k_0+\eta)\log_D2+2$ 足够。另一类绝对误差由 $\ell/n\to\infty$ 吸收。保留映射的对数大小为 $O_n(b)$。用第 4 页换底，余幂 $j<n$ 由有界份 $X^j$ 精确供应整数目标 $T^j$，预留的精度和副本率余量吸收常数，遂得全部大幂次。
+\law{尾项的核对}{在一条历史中，(4) 的正增量之和至多 $aK_nb$。总降幅为 $j$ 的局部下标只有 $\binom{j+a-1}{a-1}$ 种。首次丢弃时，其余未处理因子都是最大元不超过一的 $N$，所以每条历史的尾和由
+\[
+ D^{cnb-Lnb}\sum_{u\ge0}O_n((b+u+1)^a)D^{-u}
+\]
+控制。乘回记录数仍满足精度。这里先固定 $n$ 再放大 $b$，并未把依赖于 $n$ 的多项式次数当作一致常数。}
+\where{\as{1664}{1699}{A 返回与舍入}\sep\rr{tensor-identities}{12}{前稿 (8)}\sep\goto{18}{极端例}}
+\start{9}{三\quad / \quad E02}{六点网络的最优比较常数}
+在任意 $\operatorname{CAT}(0)$ 空间，记 $AB=d(A,B)$。需求为 $\alpha AB^2+\beta CD^2$，$\alpha,\beta>0$。两组供给边分别为
+\[
+           (AC,AM,CM,DN),\qquad(BC,BN,CN,DM).
+\]
+每组可分配的质量为 $\alpha+\beta$。求使需求不超过 $J\sum q_e d_e^2$ 的最小通用系数，质量 $q_e$ 事先固定。令 $s=\sqrt{\alpha^2+\alpha\beta+\beta^2}$，则
+\[
+                       \boxed{\ J_*=1+\frac{s}{\alpha+\beta}.\ }       \tag{5}
+\]
+\sect{两次消元}
+两组按所列次序采用相同的有效系数 $J_*q_e$，
+\[
+          (a,b,c,d)=\big(\alpha+\alpha^2/s,\ \alpha\beta/s,\
+                            \beta^2/s,\ \beta\big).
+\]
+它们之和为 $\alpha+\beta+s$。令 $h=a+b,\ t=b/h$，$U=[C,M]_t$，$V=[C,N]_t$。平方距离凸性给
+\[
+        aAC^2+bAM^2\ge hAU^2+(ab/h)CM^2 .
+\]
+对 $B,N$ 同做。因 $c+ab/h=d=\beta$，余下四项以 $MN$ 中点分组，至少为 $\beta(CD^2+MN^2)$。又 $UV\le tMN$，故剩余三项串联的有效系数为
+\[
+ h(AU^2+BV^2)+\beta MN^2
+ \ge\frac{(AU+BV+tMN)^2}{2/h+t^2/\beta}\ge\alpha AB^2 .
+\]
+最后用 $2/h+t^2/\beta=1/\alpha$。两个系数关系均由 $s^2=\alpha^2+\alpha\beta+\beta^2$ 直接得到。
+
+\sect{一个同时检验全部权重的平面构型}
+记 $v_u=(\cos u,\sin u)$，取 $C=0,\ M=v_\theta,\ A=v_{\theta+\pi/3}$，取 $N,B$ 分别为 $M,A$ 关于横轴的镜像，$D=(2\cos\theta,0)$。八条供给边等长一，故无论如何分配，供给能量均为 $2(\alpha+\beta)$。需求为
+\[
+ 2(\alpha+\beta)+(\alpha+2\beta)\cos 2\theta+\sqrt3\,\alpha\sin 2\theta .
+\]
+最大值为 $2(\alpha+\beta+s)$，恰给 (5)。允许两组权重不同也不能改进。此处最优性针对全部 $\operatorname{CAT}(0)$ 度量及给定八条边。
+\note{布局比例固定的意义}{$s/(\alpha+\beta)=\sqrt{1-\alpha\beta/(\alpha+\beta)^2}$ 在等质量时最小。但原槽位构造规定了两类需求的数目，不能把自由优化后的比例直接带回网络。}
+\where{\es{compressor}{155}{164}{E 两种布局}\sep\es{compressor}{214}{255}{六点估计}\sep\as{3154}{3166}{A 引用处}}
+\start{10}{三\quad / \quad E02、R03}{先分配整数槽位，再切分宽度}
+原布局每 $K/4$ 条双厚线配 $3K/4$ 条其余线，因此取 $\alpha=1/3,\beta=1$。式 (5) 给出 $J_*=1+\sqrt{13}/4\simeq1.901388$，原文采用 $31/16=1.9375$。下面让系数可用于原模板，并省去逐边向下取整造成的质量损失。
+
+\sect{有余量的二进权重}
+在每组采用下列相对质量及两级比较常数，
+\[
+ q=\tfrac1{1024}(229,150,448,538),\qquad J_0=\tfrac{381}{200},
+ \qquad J'=\tfrac{61}{32}.
+\]
+逐项有 $J_0q_e>(a,b,c,d)_e$，而 $\sum q_e=1365/1024<4/3$。因此可直接应用 E 的固定图形转换或 A 的模模板，比较常数为 $J_0<J'$。原布局只在容量上限处使用总质量，少用的部分留空。
+
+\law{整数槽位}{设原位置数 $n$、出入度各为 $d$，$d$ 为二的幂，$K=2^{2d+1}d$。旧质量 $p=1/(nd)$，新位置数 $n'=n/K$。取 $d'=1024Kd$ 或其更大的二次幂倍数，$p'=1/(n'd')$。每个保留类型拆成 $pq_e/p'$ 个槽，恰为整数。在最小选择下，每个方向剩下
+\[
+                d'-d(3K/4)\,1365=Kd/4
+\]
+个槽，用零宽线补齐。两种布局对同一供给展开的保留能量相加恰为全部供给能量。须对所有图块统一选择较小者。}
+
+\sect{迭代只剩一种舍入}
+整数宽度 $b$ 平分给 $l$ 个槽，令 $u=b\bmod l$。平方和正好是 $b^2/l+u(l-u)/l$。故宽度舍入仍有原来的有界加项，质量没有损耗。若需把系数逼近最优，对任意 $J_*<J_0<J'<2$，均可逐项向上逼近 $(a,b,c,d)/J_0$ 为二进有理数，并使总和小于 $4/3$。
+
+\note{接入原迭代}{令 $Y^2=nd\sum_e w_e^2$。本次收缩后的能量至多
+$ (61/64)Y^2+O(n^2m^2+n\sum f^2)$。$m$ 为模板尺度，$f$ 为局部修正计数。普通情形没有修正。恢复度数仍用原端口图及其常数，先取足够多次收缩使整个块的平方系数至多 $1/4$，最后一次可把度数增大到允许的端口图阶数。}
+\where{\es{compressor}{36}{63}{E 转换}\sep\es{compressor}{365}{426}{宽度与槽位}\sep\as{3170}{3225}{A 收缩}\sep\as{3227}{3306}{恢复度数}}
+\start{11}{四\quad / \quad R03}{重装只需检验一项均方偏差}
+沿用 A 的带编号有向图。每个基点有同样多的二进地址，称为通道。一个位置由基点及通道决定，弧在通道上按固定向量平移。度数回到 $d_0$ 时，位置负载 $\ell_i=m+\sum_{e\ni i}w_e$ 不含开放腿。本节只归纳
+\[
+             \sqrt n\,\|\ell\|_2\le X,\qquad x=X/n .                  \tag{6}
+\]
+于是 $\sum\ell_i\le X$，$m\le x$。记 $\mu_v$ 为基点 $v$ 的通道均值。取大而固定的二次幂 $R$，用截断后的均值决定每组大小，
+\[
+ \nu_v=\max\{x,\max_u (4d_0)^{-\mathrm{dist}(u,v)}\min(\mu_u,Rx)\},
+ \qquad t_v=2^{\lfloor\log(Rx/\nu_v)\rfloor}.
+\]
+只查有界半径，邻接组长之比至多 $8d_0$。按距离 $j$ 的基点数至多 $(2d_0)^j$，故 $\sum_v\nu_v\le3x\,\#\{v\}$，组数仍在 $n/R$ 与 $6n/R$ 之间。$\mu_v>Rx$ 时 $t_v=1$。
+
+\sect{把分组写成正交投影}
+令前 $\log R$ 个高位为 $g$，其余高位和全部低位合为 $z$，长度为 $L$。统一选择线性换址 $T(g,z)=(Bg,z+Mg)$，其中 $B$ 均匀取可逆矩阵且与 $M$ 独立。组内变化为前 $\log t_v$ 位子空间 $U_t$。设 $f=\ell-\mu_v$，$P_t$ 表示在 $U_t$ 陪集平均。以均匀概率归一化 Fourier 系数，若该基点有 $N$ 个通道，则
+\[
+ \sum_G(S_G-t\mu_v)^2
+ =Nt\,\|P_t(f\circ T)\|_2^2
+ =Nt\sum_{\chi\ne1}|\widehat f(\chi)|^2
+       \ind_{\chi\circ T|_{U_t}=1},\qquad S_G=\sum_{i\in G}\ell_i .
+\]
+纯前缀非平凡字符的保留概率为 $(R/t-1)/(R-1)\le1/t$。其余字符只要对每个非零 $g$ 使 $Mg$ 的非平凡字符平均绝对值至多 $1/R$，在 $U_t$ 上平均即得保留概率至多 $1/t+1/R$。故可统一选出一个 $T$ 使左端跨基点求和至多 $2\sum_i\ell_i^2$。
+
+\law{显式候选}{$L=0$ 时取 $M=0$。否则取大小为至少 $R\max(1,L)$ 的最小二次幂阶域，线性嵌入 $g\mapsto c(g)$。取全部域元对 $a,b$，令 $(Mg)_j=\lambda(bc(g)a^j)$，$0\le j<L$，$\lambda$ 为非零的 $\mathbb F_2$ 线性泛函。先平均 $b$，再数非零多项式的根，偏差至多 $(L-1)/|\mathbb F|$。候选仅 $O_R((L+1)^2)$ 个。}
+\note{怎样公开核验}{无需计算 Fourier 系数。把基点通道数 $N$ 乘到组偏差上，即得整数 $N\sum_G S_G^2-t(\sum_i\ell_i)^2$。每个候选只需按既有地址扫描。$L=O(\log h)$ 时连同候选枚举，每通道仅需 $\mathrm{polylog}(h)$ 的工作。}
+\where{\as{3370}{3403}{A 分组}\sep\as{3405}{3462}{两项检验}\sep\as{3654}{3676}{公开报告}\sep\as{3715}{3727}{整数核验}}
+\start{12}{四\quad / \quad R03}{不切走异常基点也能使负载减半}
+沿用第 11 页的确定性选择，取按固定次序首个通过者。若 $\mu_v\le Rx$，则 $t_v\mu_v\le Rx$。其余基点虽然重，却已分为单点，故
+\[
+ \sum_G(S_G-Rx)_+^2
+ \le 2\|\ell\|_2^2+\sum_{v:\,\mu_v>Rx}\sum_{i\text{ 在 }v}\ell_i^2
+ \le3X^2/n .                                                       \tag{7}
+\]
+这一步允许保留所有活动弧。旧平移在新地址上仍是平移，每个低位陪集仍整体移动。按原文的相交分组、拼接和分叉树重装，每组产生有界个位置，负载各至多 $2S_G$。开放腿继续随表携带。于是
+\[
+ \bar n\asymp n/R,\quad e=(\bar\ell-2Rx)_+,\quad
+ \|e\|_2\lesssim X/\sqrt n,\quad
+ \bar Y\le\sqrt{d_0\bar n}\|\bar\ell\|_2\le C_0X .
+\]
+这里 $C_0$ 与 $R$ 无关，且 $\bar\ell_{\max}\le2R\ell_{\max}$。
+
+\sect{修正项只用一次内积}
+从重装后的图开始做固定 $r$ 个压缩块。原槽位列表中，每个局部修正量由有界个旧位置供应，每个旧位置出现有界次。故计数向量 $f\ge0$ 满足 $f\le P\bar\ell$，非负矩阵 $P$ 的行和、列和均为 $O_r(1)$，常数项可由 $\bar\ell_i\ge m$ 吸收。其二范数算子界也为 $O_r(1)$。置 $F=\sum f_i$，则
+\[
+ \|f\|_2^2\le \langle f,P\bar\ell\rangle
+ \le C_r\big(RxF+\|f\|_2\|e\|_2\big),\qquad
+ \sqrt{\bar n}\,\|f\|_2\lesssim_r\sqrt{XF}+X/\sqrt R .
+\]
+原文能量递推给 $Y'\le 2^{-r}\bar Y+O_r(\bar n m+\sqrt{\bar n}\|f\|_2)$。度数固定时，由每点 $2d_0$ 条关联弧、每弧计两次，
+\[
+ \sqrt{n'}\|\ell'\|_2\le n'm+2Y'
+ \le 2^{1-r}C_0X+O_r\big(X/\sqrt R+\sqrt{XF}\big).
+\]
+先选 $r$，再增大 $R$，最后缩小原修正预算使 $F=O_r(\delta X)$，即得 (6) 在 $X/2$ 下成立。初始位置数 $n_0=O(S/w)$，$m$ 固定后 $h$ 充分大，负载一致为 $O(w)$。故 $\sqrt{n_0}\|\ell\|_2\le n_0\ell_{\max}=O(S)$。每轮仍只消耗有界个高位。原文切线宽度和切线通信均可置零，直方图、两类精度与开放区间仍须核验。
+\law{程序中可以删除的字段}{新地址到旧地址的线性变换可逆。固定高位后，低位只作一次整体平移，故地址顺序和开放区间仍由原规则恢复。每轮最大负载至多乘 $2R$ 和固定块的有界列表常数。重选原文允许的轮数系数后，基点数与最大负载仍满足 A 的 $h^\gamma$ 倍增长限制。各候选只报告组偏差，不再报告切片平均和异常基点，不再发送切线消息。原有两种布局的总能量、层数和修正量的检查仍需保留。}
+\where{\as{3308}{3355}{A 计数列表}\sep\as{3464}{3513}{异常处理}\sep\as{3518}{3585}{减半与初值}\sep\as{3728}{3741}{端口}}
+\start{13}{四\quad / \quad R01}{从对置线路直接读出分母预算}
+先固定已存在的 $k$ 维模谱平坦空间。设 $Y$ 是 $E$ 条二元线的乘积，各线连接 $-e_i,e_i$。每条价格为二，故 $w=2E$。所有腿都可送到原点，故相同格式的任何张量的整片普通谱价格上确界 $\PP$ 均不超过 $w$。令 $W$ 为实际端点集的平均宽度。
+
+设 $Y=Z+G+L$，逐坐标 $Z\in 2^{-B}\Z$，$G\in2^Q\Z$，$B\ge0,\ Q\ge1$ 为整数，$\epsilon=\F L/\F Y<1$。记
+\[
+      \lambda=\frac{Q-\log(1+\epsilon)}{B+Q},\qquad
+      d=\frac{2E-\PP(Z)}W .
+\]
+\law{只代入一个参数}{取 $X=Y-L$。它与 $Y$ 夹角的余弦为 $\gamma>0$，令 $a=\langle X,Y\rangle/\F Y^2$，$\kappa=\log(a/\gamma^2)$。投影与平方展开给 $\gamma^2\ge1-\epsilon^2$、$\kappa\le\log(1+\epsilon)$。在前稿的带格相关性公式 (13) 中直接取乘子 $W/(B+Q)$，两项格指数为 $-B,Q$，得
+\[
+             1-\epsilon^2\le\gamma^2
+             \le 2^{1-\lambda-d}+2^{-\lambda}.
+\]
+若 $G=0$ 可补上该非负上界。故只要分母为正，
+\[
+       0\le 2E-\PP(Z)\le W\log\frac{2}{2^\lambda(1-\epsilon^2)-1}.
+                                                                        \tag{8}
+\]}
+\sect{允许什么增长速度？}
+原文取 $Q=4E$，逐元绝对误差至多 $2^{-4E}$。相对误差至多 $2^{-7E/2}$。若 $\log(1+B)=o(E)$，则 $\epsilon^2=o(\lambda)$，从而
+\[
+       2E-\PP(Z)\le W\log(1+B/(4E))+O_k(1).
+\]
+这已排除固定比例的缩短。更一般地，若 $\limsup E^{-1}\log(1+B/(4E))=\sigma<7$，同一式子仍成立。若端点集变化，以全坐标框架的宽度 $W_k$ 代替 $W$，则固定节省 $\delta E$ 与 $W_k\sigma<\delta$ 不相容。
+
+\note{依赖方向}{原始推导也可用三项熵链式法则。置 $v=Q/(B+Q)$，则 $\bit(v-\alpha,\alpha,1-v)=h_2(v)+v h_2(\alpha/v)$。式 (8) 走的是相关性路线，只用当前维数中的条件下界，不预设下一维存在。}
+\law{一个边界}{若 $B$ 增长而 $\epsilon$ 固定，(8) 的分母可能非正。这时不能从本页读出有意义的亏损界。对单次矩阵切割，第 4 页所引体积法与 (8) 使用的量不同，不能直接将切割的秩比例用作谱价格比例。}
+\where{\as{2492}{2521}{A 对置线}\sep\as{2528}{2573}{升维}\sep\rr{tensor-transfer}{11}{前稿 (13)}\sep\as{5480}{5535}{最终缺口}}
+\start{14}{五\quad / \quad D01}{把两种转移归为一个整除问题}
+A 从数域中选乘子，再取迹，有限处还要修正局部同余。下面把约束换到最终张量的坐标上。只对同一个实线性泛函作一次近似。由此可以去掉这两条转移定理对数域根判别式的上界。仍需原文证书、共同分母高度和域次数控制。
+
+\sect{行向量给出的整除引理}
+设 $y_a\in\R^D$ 是有限个行向量，$x_a=L_0(y_a)$ 来自同一个实线性泛函，$m>0$。若每个非零整数线性组合的长度至少为 $mD/2$，则
+\[
+       x_a=G_a+\langle b,y_a\rangle,\qquad
+       G_a\in m\Z,\qquad \|b\|_2\le1 .                                \tag{9}
+\]
+事实上 $\Gamma=\sum_a\Z y_a$ 由分离条件在实张成内成格。设秩为 $r'$。零秩时结论显然。否则用 A 引用的 Banaszczyk 转移定理，
+\[
+        \operatorname{covrad}(m\Gamma^*)\le
+                       \frac{mr'}{2\lambda_1(\Gamma)}\le1 .
+\]
+将 $L_0$ 限制到该张成空间，以内积表示，取与 $m\Gamma^*$ 中某元的差作为 $b$ 即可。若两行相同而目标值不同，就不能随意指定 $L_0$。
+
+\sect{构造行向量的共同规则}
+数域 $K$ 次数为 $r$，$d_v=[K_v:\mathbb Q_{v_0}]/r$，绝对值按 A 归一化。把一列数域元素 $U_a$ 同时放到全部实嵌入以及每个复共轭对的一份实部、虚部中，复坐标乘 $\sqrt2$。可在各无穷处另乘正权 $2^{s_v}$。对整数行组合得到的 $u\ne0$，乘积公式给出
+\[
+ \log\|\text{该组加权坐标}\|_2\ \ge\
+ \sum_{v\mid\infty}d_v s_v-\sum_{v\nmid\infty}d_v\log|u|_v.           \tag{10}
+\]
+这里最大坐标组长度支配加权几何平均。若整列的共同有限分母费用至多 $H$，最后一个和至多为 $H$。整数系数的大小不进入该处估计。
+
+\note{如何读出结果}{目标固定为 $\operatorname{Re}\iota(U_a)$，先除回特殊处的权再读数。式 (9) 的余项是各嵌入张量的线性组合。复坐标对的系数为 $2^{s_v}(b_1-ib_2)/\sqrt2$ 及其共轭，模至多 $2^{s_v}$。特殊处与真正目标之间的误差最后再加回。}
+\where{\as{5826}{5849}{A 高度}\sep\as{5859}{5918}{原覆盖及转移定理}\sep\goto{16}{无穷处}\sep\goto{17}{有限处}}
+\start{15}{五\quad / \quad D01}{两次截断只数例外位置}
+沿用 A 第四部分。$J\to\infty$，$P$ 超过 $J$ 的任意固定幂，$\log P,\log r\le\poly$。$X$ 为共享指标乘积，有 $D_X$ 个坐标，$\log D_X\le\poly$，原价 $w$，宽度介于一与三。$0<g=o(1)$ 且 $1/g\le\poly$。固定任意正整数 $B$，置 $t=\lceil J^B\rceil,\ q=\lfloor P^{1/10}\rfloor,\ m=2^q$。
+
+\law{下游只需一种矛盾}{保留 A 的模阻碍引理。若对每个固定 $B$ 和所有充分大 $J$ 都有
+\[
+        X^t=G+Z+L,\qquad G\in m\Z,\quad \F L=J^{-\omega(1)},
+\]
+而 $Z$ 是 $M_0$ 个带系数的 $t$ 重积之和，每积的证书上界之和至多 $t(w-g/2)$，$\log M_0\le tg/100+\poly+O(\log t)$，就产生矛盾。证书是对任意复参数赋值都满足价格上界的整数多项式张量。次数、系数 $\ell^1$ 范数加一的对数和指定参数满足 A 的统一界。外乘子正对数至多 $(1+t)^{O(1)}2^{\poly}$。多项式界均须独立于 $B$。}
+
+\sect{一个截断算子}
+令 $c\ge1$ 表示例外因子允许超过 $w$ 的量，取
+\[
+ \delta=\frac{g}{1024(1+c+\log(1/g))},\quad k=\lfloor\delta t\rfloor,
+ \qquad J_k(A\mid B_0)=\sum_{j=0}^k[z^j](B_0+z(A-B_0))^t .
+\]
+下面 $M,L_0,L_1\ge0$。在任一所用范数下，若两个输入至多 $2^M$，差至多 $2^{-L_0}$，则 $A^t$ 的截断余项至多 $2^{t(M+1)-\delta tL_0}$。超度量下去掉 $+1$。这是因为每个遗漏项有 $k+1>\delta t$ 个或更多的差因子。
+
+\law{第二次换元}{在保留字中只将独立的 $B_0$ 位置换为 $V+(B_0-V)$，差位置 $A-B_0$ 保持完整。再只留至多 $k$ 个新差。三个输入范数至多 $2^M$，$\|B_0-V\|\le2^{-L_1}$ 时，新尾至多 $2^{t(M+3)-\delta tL_1}$。这里无需旧差在新位置很小。旧差至多 $2^{M+1}$，遗漏字至多 $3^t$ 个，均含至少 $k+1$ 个新差。按位置展开只可能出现 $A,-B_0,V,B_0,-V$ 五种选择。合并后字母只有 $V,A,B_0$，非 $V$ 位置至多 $2k$，整数系数绝对值总和至多 $5^t$。}
+若 $V$ 的证书价至多 $w-g$，另两种至多 $w+c$，则每字至多 $t(w-g)+2k(c+g)\le t(w-g/2)$。字数对数至多 $t[h_2(2\delta)+2\delta]\le tg/100$，末步由 $h_2(u)\le u\log(e/u)$ 及 $g\to0$ 得到。
+\note{证书的使用顺序}{第一次截断只在特殊嵌入或指定有限处使用小误差。第二次截断在复嵌入使用另一份小误差。若把第一次保留的差也拆开替换，就会改变被截取的位置集，不能直接使用以上字数。$k=0$ 时两轮均只保留常数项。}
+\where{\as{5596}{5610}{A 尺度}\sep\as{5676}{5743}{证书与模阻碍}\sep\as{5971}{6024}{两次展开}}
+\start{16}{五\quad / \quad D01}{无穷处只需一次加权}
+采用 A 无穷处转移定理的输入。$P\le H\le2^{\poly}$，$T$ 的大小至多 $H$（无穷处最大正对数加有限处共同分母费用），每个嵌入都有 $w+1$ 的证书。在不含特殊处的若干无穷处，权重和为 $\rho$，有 $Q$ 位的 $w-g$ 证书近似，$Q\le2^{\poly}$。复共轭近似对由同一整数多项式给出。
+
+\note{替代精度条件}{在第 15 页取 $c=1$。只需 $\rho\delta Q\ge24H$。特殊嵌入 $\iota$ 直接逼近 $X$ 时保留原来的 $P^{1/5}$ 位。若逼近有 $w+1$ 证书、模 $m$ 同余于 $X$ 的整数张量 $Y$，$\F Y\le2^{H_0}$，$P\le H_0\le H$，则改为要求 $\delta L_0\ge24H_0$ 位数预算，即误差至多 $2^{-L_0}$。两种情形仍都不可能。}
+
+\sect{特殊处形成目标}
+直接逼近时令 $Y=X,U=T^t$。特殊处误差至多 $t(\F X+1)^{t-1}2^{-P^{1/5}}$，比 $J$ 的任意负幂还小。同余情形取 $U=J_k(Y\mid T)$。在 $\iota$ 处两输入范数至多 $2^{H_0+1}$，由第 15 页第一重截断得同样的结论。因此 $\operatorname{Re}\iota(U)$ 可替代 $Y^t$。两种情形的有限分母费用至多 $tH$，每个嵌入中 $\|\sigma(U)\|_F\le2^{2tH}$。
+
+\sect{用乘积公式直接给出整除张量}
+第 14 页只用一列 $U$，$D=r$。在选定无穷处令 $s_v=\delta tQ/3$，其余处取 $s_v=-4tH$。任一非零整数行组合的长度对数至少为
+\[
+                      \rho\delta tQ/3-5tH\ge3tH .
+\]
+它超过 $q+\log r$，可用 (9)。未选处贡献合计至多 $r2^{-2tH}$。在选定处用第 15 页第二次换元，把 $\sigma(T)$ 换成有低价证书的 $V_\sigma$。直接逼近情形只需这一次截断。乘入权重后总误差至多
+\[
+                      r\,2^{3tH-2\delta tQ/3}=J^{-\omega(1)} .
+\]
+整除项再扣掉 $Y^t-X^t$，仍逐元属于 $m\Z$。所余乘积的项数只多一个因子 $r$，乘子的正对数为 $O(t+tQ)$，落入第 15 页的模阻碍。在 $J$ 充分大时 $24/\delta=O(\log(1/g)/g)$，原来 $H/g^4$ 量级的精度要求由此可降到 $H\log(1/g)/g$ 量级，特殊处同理。
+\note{度数的作用}{在 (10) 中出现的是选定处的权重和 $\rho$。在误差与项数内出现的是嵌入个数 $r$。前者决定所需的局部精度，后者只贡献 $\log r$。即使特殊处为复处，取实部的误差也不超过原来的 Frobenius 误差。}
+\where{\as{5931}{5957}{A 原假设}\sep\as{6026}{6071}{乘子与域迹}\sep\goto{14}{行向量引理}\sep\goto{15}{统一截断}}
+\start{17}{五\quad / \quad D01}{有限处用系数列记录局部近似}
+沿用 A 有限处定理的固定图表与局部实现。设 $\Sigma$ 为选定的有限处集，$\rho\ge1/\poly$ 为其总权。特殊处满足 $\|\iota(T)-X\|_F\le2^{-P^{1/5}}$。$P\le H\le P\poly$，$T$ 的大小和各选定处正对数至多 $H$。每处以 $F_v$ 在指定局部点逼近 $T$ 达 $Q$ 位，$\log Q\le\poly$。$\deg F_v\le P$，共同系数大小至多 $Q\poly$。在每个对应复多圆盘至少半数测度的基点上，所有片都能以统一的 $w-g$ 证书逼近 $\sigma(F_v)$ 达 $L_1$ 位。保留 A 的证书大小要求。
+
+取 $c=1+3\log D_X$ 并以此确定 $\delta$，设
+\[
+ M=H+P\log(P+2)+\max_{v\in\Sigma}\cost(F_v)+\log D_X .
+\]
+\law{放宽的条件}{只需 $\rho\delta Q\ge24H$ 及 $\delta L_1/M\to\infty$。因此一次选定的复精度即可。原超多项式的 $Q/P$ 以及任意大固定 $C$ 的 $QJ^C$ 位近似蕴含这些条件。}
+
+\sect{一张行表的两种非零情形}
+令 $U=T^t$。在各 $v$ 把 $W_v=J_k(T\mid F_v)$ 在原图表中清分母并约化，得到 $d(a)^{D'}W_v=\sum_\mu C_{v\mu}\mu(a,b)$，$D'=O(Pt)$，指定点上 $d\ne0$。次数 $O(Pt)$，每处列数 $(Pt)^{O(1)}$。沿用 A 的约化估计，联合有限分母费用对每列至多 $h=O(tM)$，因每项有 $t$ 个来自 $T,F_v$ 的因子，约化只添 $O(Pt)$ 位。$W_v$ 在局部点与 $U$ 之差的最大元至多 $2^{tH-\delta tQ}$。
+
+把 $U$ 和全部系数列按第 14 页放在同一行表中，实维数 $D\le r(1+r(Pt)^{O(1)})$。$U$ 缩小 $2^{4tH}$ 倍，系数列放大 $2^{h+q+\lceil\log(2D)\rceil}$ 倍。
+\law{有系数列非零}{在任一整数行组合中，若某个系数列组合非零，用 (10) 于该列，长度至少 $2^q D$。}
+\law{只有 $U$ 非零}{此时每个 $W_v$ 的组合都为零，故相应 $U$ 组合在 $\Sigma$ 上只剩局部误差，整数权重不放大它。其余有限处分母至多 $tH$。由 (10)，加权长度对数至少 $\rho\delta tQ-6tH\ge18tH$。}
+
+由于 $\log D\le\poly+O(\log t)$，两种长度均足够，可用 (9)。特殊处与 $X^t$ 之差同第 16 页，$U$ 余项至多 $r2^{-2tH}$。用 A 的全片插值把每个系数列写成 $(Pt)^{O(1)}$ 次 $W_v$ 取值的线性组合。乘子正对数 $O(Pt\log(Pt))=O(tM)$。对这些取值作第二次换元，$T,F_v$ 用坐标全自由的平凡证书，价格至多 $3\log D_X$。只替换独立的 $\sigma F_v$ 位置。紧集上三个输入的范数正对数均为 $O(M)$，$M\le 2^{\poly}$，且 $\log t=o(\log P)$。放大与插值乘子的总对数费用为 $O(tM)$，故总尾误差至多 $2^{O(tM)-\delta tL_1}$。项数对数只增加 $\poly+O(\log t)$，由第 15 页得矛盾。
+\where{\as{6207}{6247}{A 原假设}\sep\as{6282}{6304}{图表约化}\sep\as{6342}{6398}{全片插值及精度}}
+\start{18}{查证\quad / \quad 原文与推广}{哪些条件仍然不可省？}
+\law{严格性与有限构型}{第 3 页 (2) 对所有普通谱点要求严格不等式。弱谱比较只在此用作渐近输入。第 5 页的 $2d$ 点判据借用前稿的精确延拓。等距不变性另用 Gromov--Milman 定理，几何上的高维存在仍需 E、A 各自的归纳。}
+
+\sect{分母损失的两个检验}
+\law{首项不能普遍降低}{照 A 取 $Y_m=I_{2^m}$，$A_{ij}=D^{m^2(i-j)}$。下三角由整除项支付，上三角由小误差支付。$A$ 为秩一，$\ell_m=m^2$，$h_m=m^2(2^m-1)$。故 (3) 的对数恰为 $m$，支付全部线长。将 $m^2$ 改成任意超线性整数序列，比例不变。}
+\law{新旧预算分开的例子}{取 $Y_m=I_{2^m}$，阶数 $J_m=2^m$，令 $N_m=D^{-J_m}I_{J_m}$、$P_m=0$、$A_m=Y_m-N_m$。旧对数为 $m+o(1)$，(3) 的对数为一。这里秩可直接核验。例子只比较两种下界提供的信息，不依靠它证明 (3)。}
+
+\sect{三个适用范围}
+\law{网络}{第 9 页常数对固定的两组八条供给边最优。实际位宽、度数恢复和原始槽位表仍由原文实现。第 11--12 页删去重装时的异常切线，保留开放腿、最大负载上界、数位校正和公开核验。原程序的多轮路由与控制器未在此重证。}
+\law{算术}{第 14--17 页移除两条转移定理的数域根判别式上界，仅涉及构造整除张量的这一步。保留 $\log r$ 的多项式界、共同分母、图表的非分歧条件及所有片上的近似。原文在其他地方若另用判别式，仍须另查。}
+\law{复核}{脚本 \texttt{check\_comparison.py} 检查小域抽线与位数计数，\texttt{check\_energy.py} 检查最优权、整数槽及分组投影。\texttt{check\_truncation.py} 核对两次截断的整数系数、位置计数和尾项。有限枚举不能替代全称证明。上述短证与加强为本稿推导，未作首创性判断或形式化认证。}
+\note{一个不能交换的步骤}{在有限处用 $T-F_v$ 的小量，在复处用 $F_v-V$ 的小量。它们属于不同的范数。传到复处的是约化多项式的系数关系，绝不能把前一个小量也当作复范数的小量。}
+\where{\href{https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15}{OpenAI Math @ 0364b3e06d1c}\sep\rr{theory-map}{1}{原清单}\sep\goto{1}{目录}}
+\end{document}
