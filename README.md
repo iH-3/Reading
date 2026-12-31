@@ -8,6 +8,10 @@
 | [Hilbert 空间不变子空间问题](invariant-subspace/) | [讨论记录](invariant-subspace/raw/discussion.md) | [反例构造与证明](invariant-subspace/lecture/guide.pdf) | [题册](invariant-subspace/teaching/problems.pdf) · [逐题详解](invariant-subspace/teaching/solutions.pdf) |
 | [合成算术上同调](synthetic-arithmetic-cohomology/) | [讨论记录](synthetic-arithmetic-cohomology/raw/discussion.md) | [从截面到上同调与导出零点](synthetic-arithmetic-cohomology/lecture/guide.pdf) | [题册](synthetic-arithmetic-cohomology/teaching/problems.pdf) · [逐题详解](synthetic-arithmetic-cohomology/teaching/solutions.pdf) |
 
+## 专题合读
+
+[从有限切割秩读出椭圆方程的上同调](synthetic-arithmetic-cohomology/lecture/torsion-cuts.pdf) · [问题与核验](synthetic-arithmetic-cohomology/raw/torsion-cuts.md) · [TeX](synthetic-arithmetic-cohomology/lecture/torsion-cuts.tex)。把张量几何的有限码切割用于合成算术上同调研读稿的椭圆曲线模型，区分整矩阵与全部坐标子矩阵的恢复。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。

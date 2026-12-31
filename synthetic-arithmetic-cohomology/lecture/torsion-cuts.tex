@@ -1,0 +1,219 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={从有限切割秩读出椭圆方程的上同调},pdfsubject={张量几何、合成算术上同调研读与广义空间}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 扭点与切割秩}
+\fancyhead[R]{\small\sffamily\color{accent}复乘椭圆曲线\quad / \quad 有限阿贝尔码}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}扭点与切割秩}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\readsrc}[2]{\href{https://github.com/iH-3/Reading/blob/6a68cbd68d45c8234ef604e60c565769777ed40d/#1}{#2}}
+\newcommand{\gsrc}[2]{\href{https://github.com/iH-3/General-Space/blob/47f53338340f90948a98b5ac250b4d2c22f1f23f/raw/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 从有限切割秩读出椭圆方程的上同调\par}
+{\sffamily\color{accent}专题合读\quad 2027 年 1 月 1 日\quad 张量几何、导出相交与零点对偶}
+
+\section[同一组解，为什么相差四倍？]{\sffamily\color{ink}同一组解，为什么相差四倍？}
+在 $E=\C/\Z[i]$ 上，取\readsrc{synthetic-arithmetic-cohomology/lecture/guide.tex\#L271-L288}{合成算术上同调研读稿第 10 页}的方程组。比较只取前三行与取全部五行：
+\[
+ M=\begin{pmatrix}
+ 1&1&0&0\\ 1&-1&0&0\\ 0&0&1+i&0\\
+ 2&0&0&0\\ 1&1&1+i&0
+ \end{pmatrix},
+ \qquad Mx=0.
+\]
+第四行是前两行之和，第五行是第一、三行之和。两组方程不但有相同的解，而且在每一级有限扭点上也有相同的核。保留输出位置，把函数 $x\mapsto Mx$ 的图写成一个零一矩阵。行标为输入，列标为输出，恰在对应的输出处填 $1$。记它在 $m$ 扭点上的秩为 $R_m$。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.34}
+\begin{tabular}{@{}lrrlc@{}}
+\toprule
+方程 & $R_2$ & $R_4$ & 导出零点的维数生成函数 & 总维数\\
+\midrule
+前三行 & $8$ & $512$ & $8(1+t)$ & $16$\\
+全部五行 & $8$ & $512$ & $8t^{-2}(1+t)^3$ & $64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\focus{两次秩读数给出独立方程数 $\log_4(512/8)=3$，再给出连通分支数 $4^3/8=8$。还须保留原来的行数。多出的两行各贡献一个负一次外代数生成元，故总维数乘 $2^2$。}
+
+\key{可以推广到哪里？} 对任意高斯整数矩阵，两级合适的扭点读数就足以恢复上述生成函数。若还想从同一对张量读出所有行、列子矩阵的答案，可增加一条记录输入的腿。没有这条腿时，即使给出每一级的全部切割秩，也可能漏掉单个方程的分支数。
+
+\where{本文在研读稿的复乘椭圆曲线模型内自行推导。结论不涉及假想算术曲面的构造，也不把有限码的公式推广到一般张量。第 2–3 页证明恢复公式，第 4 页给反例，第 5–6 页讨论层级选择、核验与谱价。}
+
+\topic{几何端：独立方程、有限分支与冗余行}
+记 $R=\Z[i]$，$\Nm z=z\bar z$。令 $B\in R^{a\times b}$，$f_B:E^b\to E^a$ 为矩阵给出的同态。研究的是导出零纤维的结构层超上同调：
+\[
+ Z_B^{\rm der}=E^b\times^{\mathbf R}_{E^a}\{0\},\qquad
+ P_B(t)=\sum_{k\in\Z}\dim_{\C}H^k\!\left(R\Gamma(E^b,Lf_B^*\OO_0)\right)t^k .
+\]
+它不是经典零点的奇异上同调。设 $B$ 在 $\Q(i)$ 上的秩为 $s$，非零 Smith 因子为 $d_1\mid\cdots\mid d_s$，取
+\[
+        N_B=\prod_{j=1}^s\Nm d_j,\qquad d=b-s,\qquad e=a-s .
+\]
+空积为 $1$。以下结果来自\readsrc{synthetic-arithmetic-cohomology/lecture/guide.tex\#L211-L269}{研读稿问题 D}，这里给出计算所需的证明。
+
+\key{引理 1} 有
+\[
+ \boxed{\quad P_B(t)=N_B(1+t)^{b-s}(1+t^{-1})^{a-s}.\quad} \tag{1}
+\]
+故第 $k$ 阶维数是 $N_B\binom{d+e}{k+e}$，二项式下标越界取零。
+
+\key{证明} 可逆的高斯整数行、列变换在目标与源上都是保原点自同构。因此计算整个 $B$ 时可化到 Smith 形；若要计算指定子矩阵，须先取子矩阵，再作变换。
+
+每个非零因子 $d_j$ 在 $E$ 上给出有限平展同源，核为 $d_j^{-1}R/R$，有 $\Nm d_j$ 个点，拉回不产生高次 Tor。每个自由列贡献一个 $E$，因 $H^0(E,\OO_E)$ 和 $H^1(E,\OO_E)$ 均为一维，贡献 $1+t$。
+
+每个零行给出原点在 $E$ 内的自交。取原点局部参数 $z$，把分解 $[\OO\xrightarrow{z}\OO]$ 拉回原点得到 $[\C\xrightarrow{0}\C]$，次数为 $-1,0$。因此每行贡献 $1+t^{-1}$。各因子相乘得式 (1)。\done
+
+\focus{与\gsrc{38-excess-intersection/excess-intersection.tex\#L68-L87}{广义空间 D06}的关系：负次方向正是过剩余法方向。一般正则相交即使逐层 Tor 是外幂，也不能据此推出整体复形分裂。这里可以相乘，是因为 Smith 变换给了整个映射的直积分解。}
+
+\where{同一矩阵在\readsrc{synthetic-arithmetic-cohomology/lecture/guide.tex\#L323-L348}{研读稿问题 B}的指定二分图线丛模型中给出 $t^aP_B(t)$。这是该模型的移位比较，不能据此认同两个问题的乘法结构。}
+
+\topic{张量端：用一条输入副本选出任意子矩阵}
+取正整数 $m\ge2$。写 $G=E[m]\simeq R/(m)$，$q=|G|=m^2$。先记
+\[
+ I_m(B)=|\im(B:G^b\to G^a)|.
+\]
+函数图的矩阵中，每个非零列是一条非空纤维的指示向量，不同非零列支撑不交。因此在任意域上，输入与输出间的切割秩就是 $I_m(B)$。
+
+\key{定理 2（一次布置，逐块读取）} 对 $r\times n$ 矩阵 $M$，除输入和输出外，再用一条腿把整个输入当作一个字母记录：
+\[
+ \widehat T_m(M)=\sum_{x\in G^n}
+       e_x^{\rm ref}\otimes\bigotimes_{j=1}^n e_{x_j}
+                   \otimes\bigotimes_{i=1}^r e_{(Mx)_i}.
+\]
+取输入列集 $S$、输出行集 $U$，令 $B=M_{U,S}$。按下表把张量展成矩阵，记其秩为 $\rho_m(S,U)$。
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & 副本 & 输入 & 输出\\
+\midrule
+左侧（行） & $x$ & $x_S$ & $(Mx)_{U^c}$\\
+右侧（列） & 无 & $x_{S^c}$ & $(Mx)_U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+        \boxed{\quad \rho_m(S,U)=q^{\,n-|S|} I_m(M_{U,S}).\quad} \tag{2}
+\]
+\key{证明} 左侧记录唯一确定 $x$，故每个有效行恰有一个 $1$。固定右侧的 $x_{S^c}=z$，剩余输出恰遍历陪集 $M_{U,S^c}z+\im B$。不同的 $z$ 给出不同列标，计数即得。\done
+
+\key{推论 3（两级反演）} 称 $m$ 对 $B$ 充分，若每个非零 $d_j$ 在 $R$ 中都整除 $m$。此时乘 $d_j$ 在 $G$ 上的核有 $\Nm d_j$ 个元素，故
+\[
+ I_m(B)=m^{2s}/N_B,\qquad
+ s=\log_4\!\frac{I_{2m}(B)}{I_m(B)},\qquad
+ N_B=\frac{m^{2s}}{I_m(B)}.                                  \tag{3}
+\]
+先按式 (2) 分别去掉两级的已知幂，再代入式 (3)、(1)。这样同一对带副本张量可恢复全部子矩阵的 $P_B$，只需选对它们共同充分的 $m$。副本维数为 $q^n$；这是信息恢复结论，不是低成本算法。
+\topic{去掉副本，为什么所有切割仍可能失灵？}
+考察普通图码 $C_M=\{(x,Mx):x\in G^n\}$。对任意有限阿贝尔子群码 $C\le L\times K$，记其指示矩阵的秩为 $r(C)$。令 $C_L=C\cap(L\times0)$，类似定义 $C_K$。有
+\[
+ r(C)=\frac{|\pi_L C|\,|\pi_K C|}{|C|}
+     =\frac{|C|}{|C_L|\,|C_K|}.                               \tag{4}
+\]
+确实，非零行的支撑是 $C_K$ 的陪集；两行支撑相同当且仅当行标相差一个 $C_L$ 的元素。取第 3 页的切法但删去副本，两个交分别是 $M_{U,S}$ 与 $M_{U^c,S^c}$ 的核，故切割秩为
+\[
+                 I_m(M_{U,S})\, I_m(M_{U^c,S^c}).              \tag{5}
+\]
+看到乘积并不等于能分开两个因子。
+
+\key{命题 4（逆转置反例）} 以下两矩阵在每个 $m$ 的普通图码上，所有同标号切割的秩完全一致：
+\[
+           M=\begin{pmatrix}1&1\\1&2\end{pmatrix},
+       \qquad M'=(M^{-1})^{\mathsf T}
+              =\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
+\]
+但左上角子矩阵分别是 $[1]$ 与 $[2]$，其 $P$ 分别为 $1$ 与 $4$。取 $m=2$、$U=S=\{1\}$，带副本的切割秩分别为 $16$ 与 $4$。
+
+\key{证明} 把\href{https://github.com/iH-3/X-I-Operator/blob/bbf656d13aac906ae7b4c898357795dcd6a4e05d/XI.tex\#L134-L144}{X–I 的零点对偶}用在有限加法群上。每个 $G$ 取配对
+$\langle z,w\rangle=\Re(zw/m)\bmod\Z$，直积取和。用 $w=1,i$ 检验即知非退化。于是 $|D^\perp|=|L|/|D|$ 对 $D\le L$ 成立：正交元对应 $L/D$ 的特征标，有限阿贝尔群按循环分解与其特征标群等势。这也给出双正交恢复。
+
+由于 $(C^\perp)_L=(\pi_L C)^\perp$，另一侧同理，式 (4) 给出 $r(C^\perp)=r(C)$。图码的正交码由 $u+M^{\mathsf T}v=0$ 描述，故为 $-M'$ 的图码。输出取负仅置换各腿的字母，保持每个切割秩。\done
+
+\key{有限核验} 对 $m=2,3,4,5$，直接在 $\mathbb F_2$ 上作稀疏消元，以上两图码的 $16$ 种标号切割（含互补与平凡切割）秩均逐项相同。对应的带副本左上角读数依次为 $(16,4),(81,81),(256,64),(625,625)$。这也说明，补了标记仍须选对扭点层级。
+
+\where{这里用双线性配对而非 Hermite 配对。对偶码背景见 \href{https://arxiv.org/abs/cs/0408038}{Forney–Trott}。补记输入的思路与\gsrc{47-tensor-diagonal/tensor-diagonal.tex\#L211-L225}{原稿 47 的纤维标记}相通，但两个恢复问题不同，不推出一般仿射代数的张量对角恢复。}
+
+\topic{层级要怎样选，能否读到比维数更多的信息？}
+\key{统一充分层级} 对指定的 $B$，只需最大非零 Smith 因子整除 $m$。若希望同时处理 $M$ 的每个子矩阵，可以取所有非零方形子式 $\Delta$ 的范数的公倍数 $m\ge2$。确实，对秩 $s>0$ 的子矩阵，$d_1\cdots d_s$ 整除其任一非零 $s$ 阶子式（由 Smith 形和 Cauchy–Binet 公式），而 $\Delta\mid\Nm\Delta$。零秩没有条件。
+
+\key{仅取大整数不够} 一般地，对 $0\ne\alpha\in R$，将第 3 页的 $G$ 改为 $E[\alpha]\simeq R/(\alpha)$，$q=\Nm\alpha$。在此环上，乘 $d_j$ 的余核是 $R/(\alpha,d_j)$。有限群自同态的核和余核等势，故
+\[
+ I_\alpha(B)=\frac{q^s}{N_{B,\alpha}},\qquad
+ N_{B,\alpha}=\prod_{j=1}^s \Nm\gcd(\alpha,d_j).               \tag{6}
+\]
+例如 $B=[3]$ 而 $3\nmid m$ 时，两级 $m,2m$ 读出的像大小均与 $[1]$ 相同，但分支数是 $9$ 而不是 $1$。更一般地，没有独立于输入的有限通用层级表：取与表中各层级互素的非单位即可。
+
+\focus{\textbf{定理 5（逐素恢复）}\quad 固定形状及各腿标号。两矩阵在所有高斯素元幂层级上的带副本切割秩逐项相等，当且仅当每对对应子矩阵的非零 Smith 因子个数相同，且逐项只差单位。}
+
+\key{证明} 固定 $B$ 和高斯素元 $\pi$。设 $Q=\Nm\pi$，$v_j=v_\pi(d_j)$，令 $L_0=0$。由式 (2)、(6) 读得
+\[
+ L_k=\log_Q I_{\pi^k}(B)=\sum_{j=1}^s(k-v_j)_+,\qquad
+ L_k-L_{k-1}=\#\{j:v_j<k\}.                                  \tag{7}
+\]
+差分的最终值为 $s$，相继作差给出各重数。整除链保证每个素元处的赋值都按同一顺序非减，故逐位相乘恢复 $d_j$ 至单位。反向由式 (6)、(2) 立即得到。任何切割都能把副本一侧称为左侧，故没有遗漏。\done
+
+\where{正整数层级无法区分 $[2+i]$ 和 $[2-i]$，因为共轭保持式 (6) 的范数；在 $\alpha=2+i$ 处两个像的大小为 $1$ 和 $5$。仅有有限个读数且无先验界时，不能把暂时不变的差分当成最终值。}
+
+\topic{一次复算与反向应用}
+\key{复算第 1 页} 前三行的非零 Smith 因子可取 $1,1+i,2$。前两列组成的方块消元给出 $1,2$，而 $1+i\mid 2$；加回两条冗余行只添零行。因而 $m=2$ 对这两个整矩阵都充分。也可不作消元：在 $m$ 为偶数时，前两式给出 $x_1=x_2\in E[2]$，第三式给出 $x_3\in E[1+i]$，而 $x_4$ 任取。于是
+\[
+          \#\{x\in E[m]^4:Mx=0\}=4\cdot2\cdot m^2,\qquad
+          R_m=m^8/(8m^2)=m^6/8.
+\]
+这独立给出 $R_2=8,\ R_4=512$。五行时各阶维数由式 (1) 展开如下：
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+次数 & $-2$ & $-1$ & $0$ & $1$ & 合计\\
+\midrule
+前三行 & 0 & 0 & 8 & 8 & 16\\
+全部五行 & 8 & 24 & 24 & 8 & 64\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{反过来，用上同调算切割} 对 $a\times b$ 的 $B$ 取充分的 $m$，选 $t>0$ 满足 $(1+t)(1+t^{-1})=m^2$。由式 (1)、(3) 得
+\[
+        \boxed{\ P_B(t) I_m(B)=(1+t)^b(1+t^{-1})^a.\ }         \tag{8}
+\]
+特别地，若所有相关分支群都被 $2$ 消去，取 $t=1$，只用总维数就能算出式 (5) 的每个切割。对不充分的 $m$，式 (8) 右端还要乘 $N_B/N_{B,m}$。
+
+\key{代入张量几何 X01} 把普通图码的各腿放在欧氏位置 $p_j$。对整片欧氏平坦空间上的普通谱系统，\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7006-L7043}{原文的高斯切割公式}为
+\[
+ H(T_C;p)=\frac{\sqrt{2\pi}}2\,\mathbb E_g
+ \int_{\mathbb R}\log_2 r_{T_C}\big(\{j:g\cdot p_j>u\}\big)\,du ,
+\]
+其中 $g$ 是标准高斯向量。式 (5)、(8) 把被积函数化为互补子矩阵的几何数据。特别地，第 4 页两图码在任何相同放置下谱价一致，故改变位置也不能替代输入标记。
+
+\where{来源和范围：\readsrc{tensor-geometry/lecture/tensor-reciprocity.tex\#L181-L213}{局部编码与对偶校验，第 4 页}及\readsrc{tensor-geometry/raw/theory-map.md\#x01}{清单 X01}。恢复公式只用有限群计数和具体几何分解；最后一步才引用谱公式。恢复的是指定的数值或 Smith 数据，不是坐标变换、全部映射或一般导出对象。}
+\end{document}

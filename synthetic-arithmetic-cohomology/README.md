@@ -25,12 +25,16 @@
 
 配套参考包括 Stacks Project 的 [Proj](https://stacks.math.columbia.edu/tag/01M3)、[Koszul 正则列](https://stacks.math.columbia.edu/tag/062D)、[拟凝聚层的 Čech 上同调](https://stacks.math.columbia.edu/tag/01X8) 及 [椭圆曲线 Fourier–Mukai 变换讲义](https://math.pku.edu.cn/puremath/docs/2025-05/20250530155446773636.pdf)。
 
+## 专题合读 · 有限扭点与张量切割
+
+[六页讲义](lecture/torsion-cuts.pdf) · [TeX](lecture/torsion-cuts.tex) · [讨论记录](raw/torsion-cuts.md) · [算例核验](raw/check_torsion_cuts.py)。从问题 D 的五行算例出发，用两级充分扭点的函数图恢复上同调维数。第 4 页给出普通图码的逆转置反例，第 5 页给出逐素恢复判据。
+
 ## 编译
 
-安装 XeLaTeX、Noto Serif CJK SC 和 DejaVu Sans。在专题根目录执行以下命令，输出保存在各源稿旁。
+安装 XeLaTeX、Noto Serif CJK SC、Noto Sans CJK SC 和 DejaVu Sans。在专题根目录执行以下命令，输出保存在各源稿旁。
 
 ```sh
-for f in lecture/guide teaching/problems teaching/solutions; do
+for f in lecture/guide lecture/torsion-cuts teaching/problems teaching/solutions; do
   (cd "$(dirname "$f")" && latexmk -xelatex -halt-on-error "$(basename "$f").tex") || exit 1
 done
 ```
