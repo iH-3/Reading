@@ -1,0 +1,485 @@
+% !TeX program = xelatex
+% 需安装 Noto Serif CJK SC、Noto Sans CJK SC、Latin Modern 与 TeX Live。
+% 在此目录中执行两次 xelatex tensor-routing.tex。
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,graphicx,booktabs,tabularx}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=30pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\definecolor{ink}{HTML}{172E3A}
+\definecolor{sea}{HTML}{075D60}
+\definecolor{accent}{HTML}{9B481D}
+\definecolor{muted}{HTML}{50646F}
+\definecolor{mist}{HTML}{E9F3F1}
+\definecolor{light}{HTML}{F2F5F6}
+\definecolor{linecol}{HTML}{BED0CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={张量几何中的短置换、开放端口与对角论证},
+  pdfsubject={从有向读数到单一宽度递归与固定接线},
+  pdfauthor={张量几何研读笔记},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\folio}{\ifnum\value{page}<10 0\fi\thepage}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\textbf{TG}\quad / \quad 研究稿}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\hyperlink{pg1}{目录}\quad / \quad\hyperlink{pg18}{依赖与核验}}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}张量几何\quad / \quad 短置换、开放端口与对角论证}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\folio}\enspace{\color{linecol}/}\enspace 18}
+\renewcommand{\headrule}{{\color{linecol}\hrule height .45pt width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{4.1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.215}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\txt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\sect}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{sea}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\smalltext}{\sffamily\fontsize{9.5}{14.8}\selectfont}
+\newcommand{\goto}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\start}[3]{\ifnum#1>1\clearpage\fi
+  \hypertarget{pg#1}{}\bookmark[dest=pg#1,level=0]{#3}%
+  {\sffamily\bfseries\color{accent}\fontsize{10}{14}\selectfont #2\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{21}{28}\selectfont #3\par}\nobreak\vspace{1pt}}
+\newcommand{\note}[2]{\par\addvspace{8pt}\begingroup
+  \setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.4}{16.5}\selectfont\raggedright\key{#1}\enspace #2}}\par\endgroup}
+\newcommand{\where}[1]{\par\vfill\begingroup\color{linecol}\hrule height .5pt
+ \vspace{4pt}{\smalltext\color{muted}\textbf{对照}\enspace #1\par}\endgroup}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+
+
+\newcommand{\sep}{\enspace{\color{linecol}\textbar}\enspace}
+\newcommand{\law}[2]{\par\addvspace{5pt}\noindent\key{#1}\enspace #2\par}
+\newcommand{\as}[3]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1-L#2}{#3}}
+\newcommand{\es}[4]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/#1.tex\#L#2-L#3}{#4}}
+\newcommand{\rr}[3]{\href{https://github.com/iH-3/Reading/blob/10a3683177e10b27f523a2477e6dc5621c57f931/tensor-geometry/lecture/#1.pdf\#page=#2}{#3}}
+\newcommand{\refmap}[2]{\href{https://github.com/iH-3/Reading/blob/10a3683177e10b27f523a2477e6dc5621c57f931/tensor-geometry/raw/theory-map.md\##1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\F}[1]{\lVert #1\rVert_F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bit}{\mathsf h}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\gl}[1]{\textcolor{sea}{\textsf{\bfseries #1}}}
+\begin{document}
+\color{ink}
+\newcommand{\Tag}{\operatorname{Tag}}
+\newcommand{\EL}{\mathcal L}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ww}{b}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ST}{\mathfrak S}
+
+
+\start{1}{研究稿\quad / \quad 2027 年 1 月 1 日}{短置换、开放端口与对角论证}
+{\sffamily\fontsize{13}{19}\selectfont 张量几何中的路由\quad / \quad 怎样让半份数据替另一半定价\par}
+\sect{一项共同的计算}
+原文为缩短地址，先在局部测试距离，继而增加探针、购买线路、实现较短的置换。这里保留原布局，把一个方向的正、负读数合成有向位移。它在整条链上相加，足以支付探针。于是可以一次合并两半库存，省去分步回填、连续改变权重和相应积分。
+
+\note{主要结论}{写 $n=2^g$，$w$ 为每个记录的数据位数，$t$ 为缩短地址的比例，每个正尺度槽按 $w t^p$ 位计费，$p>1$。在 E 或 A 原有的最大维数反设下，扣除借用线路的原价后，净布线费可控制在 $O_k(t^{p-1})nw$。在同一反设下，E 的有限域模型中固定有理数 $0<\kappa<1$，取 $w=\lceil g^{1+\kappa}\rceil$，由此得到大小 $O(nw)$、数据端全部开放的带标记置换近似。}
+
+\sect{四个步骤}
+\begingroup\renewcommand{\arraystretch}{1.54}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l l@{}}
+\toprule
+\textbf{清单}&\textbf{被替换的技术步骤}&\textbf{页码}\\
+\midrule
+E03、R03 & 共用坐标、探针与有限步费用 & \goto{2}{2}、\goto{3}{3}、\goto{4}{4}、\goto{5}{5}、\goto{6}{6}\\
+E03 & 用相同掩码下的等式替代局部排序 & \goto{7}{7}、\goto{8}{8}\\
+E03、R03 & 短调用、定长核验及单一宽度递归 & \goto{9}{9}、\goto{10}{10}、\goto{11}{11}、\goto{12}{12}\\
+E04 & 复用、分配与有限域对角论证 & \goto{13}{13}、\goto{14}{14}\\
+R04 & 固定接线、两层中转与换名消去 & \goto{15}{15}、\goto{16}{16}、\goto{17}{17}\\
+对照 & 原文输入、反例与脚本 & \goto{18}{18}\\
+\bottomrule
+\end{tabular*}\endgroup
+
+\law{逻辑位置}{E 指欧氏谱几何预印本，A 指算术张量几何预印本。两者各自假设已有 $k\ge1$ 维平坦空间且没有下一维，再构造矛盾。本稿改写反证内部的引理。第 11 页的线性大小结论有这一前提，不能据此宣布一般域上的无条件线性算法。下文 $\log=\log_2$。}
+\where{\rr{theory-map}{16}{上次清单}\sep\es{protocol}{32}{84}{E 路由}\sep\es{width}{1}{24}{E 目标}\sep\as{4390}{4433}{A 路由}\sep\as{5102}{5143}{A 控制器}}
+
+\start{2}{一\quad / \quad E03、R03}{先把两种路由放在同一张图上}
+$\Tag(g,w)$ 是一个取值为零或一的张量。给定 $n=2^g$ 个 $w$ 位字 $p_a$ 和 $n$ 个记录 $(a_i,q_i)$，它检验标记 $a_i$ 恰好构成一个排列且 $q_i=p_{a_i}$。所有标记和数据都留在外部。固定合法标记后，任务变成连接指定的两列数据。
+
+\sect{沿用的布局}
+取有理数 $p>1$，$t=2^{-W}$ 足够小且 $pW$ 为整数。置
+\[
+ T=t^p,\qquad N=18(t^{-1}-1)+1,\qquad U=nw .
+\]
+本节 $T$ 是以字为单位的安装费用，$U$ 为总数据位数。沿用 E 的排列分解。每条数据路径跨 $N$ 层，每层在固定组中经过一对匹配的输入、输出位置，称作一块。每层各有 $n$ 块，输入互异，输出互异。组两侧的表长为 $2^{tg+O_t(1)}$，每层单侧表长总和至多 $C_t n$。
+
+每个位置有一根柱，中心和 $2k$ 个端部分别位于 $0,\pm Me_j$ 层。柱内中心到端部的费用为 $M$，异轴端部间为 $\lceil\sqrt2 M\rceil$，同轴相反端部之间借用价格 $2M$ 的恒等线。每块同层横线长一。相邻层次的固定连接，以及组内从输出到输入的采样图连接，在对应高度费用为零。核心图含上述柱内线、横线与零连接。可以另加同组中心间的单位长探针。
+
+\law{费用}{宽 $b$ 长 $l$ 的线计 $bl/U$。每条横线、每次安装的探针另计 $T/n$，故核心槽费正好为 $(1+2k)NT$。借用的 $N_c$ 位恒等线扣去 $2MN_c/U$。闲置的借线走柱中心，收支相抵。每处允许有界个槽，容量 $O_t(w)$，常数可依赖固定布局。}
+
+\sect{局部测试}
+每个数据对报一个距离 $x_i\in[0,N]$。每块 $b\to c$ 另报从 $b$ 的中心到 $c$ 的 $M\alpha$ 端的距离 $x_\alpha\in[0,M+1]$，$\alpha=\pm e_j$。在每个固定半径的核心球上，要求一个谱度量实现相应报价、借线价以及所有线长上限。容许零尺度，最小的最大违反量称为偏差。球间只共用报价。
+\note{两种实现}{E 用有限域普通谱及精确张量恒等式。A 用有理数上模谱与整数数位模板，额外修正码另计。前六页只需要两者共有的局部几何和第 6 页的替换性质。}
+\law{谱价的单位}{记 $H$ 为缩放的对数谱点。一位线的价格等于两点之间的距离，张量积的价格相加，逐点线性映射不增加价格。若在同一组端点上加 $m$ 项，价格至多为最大单价加上共同一位指标的价格乘 $\log m$。这些规则只在相应谱和相应的比较序中使用。}
+\where{\es{catalysts}{27}{65}{E 标记及端口}\sep\es{protocol}{231}{304}{E 柱与槽}\sep\as{4113}{4156}{A 布局}\sep\as{4199}{4235}{A 局部测试}}
+
+\start{3}{一\quad / \quad E03、R03}{平行的两张平坦空间只差平移}
+在固定长度的路径或链上，需要各柱共用一套欧氏坐标。沿用原文的紧性步骤。先取精确测试并令 $M\to\infty$，在第一中心作带基点超极限。这里沿用原文的完备测地 CAT(0) 谱扩张。每柱的相反端点给一条穿过中心的轴。对不同轴上半径 $r$ 的两点，距离上界趋于 $\sqrt2 r$。在一条轴的对径点上用另一点测试中点不等式，两个上界同时取等。
+
+由前稿的中心对称延拓，每柱的 $\{\pm re_j\}$ 填满十字多胞体。扩大 $r$ 时由测地唯一性相容，得到参数化的整片 $\R^k$。相邻柱的同向轴在相同参数处相距至多一，沿零连接则距离为零。
+
+\sect{用一个函数代替逐轴分裂}
+记相邻两片为 $F,G$。函数 $x\mapsto d(F(x),G(x))$ 凸，在所有轴上至多一，轴的凸包是全空间。于是对每个 $z$，$x\mapsto d(F(x),G(x+z))$ 凸且上界为 $1+|z|$，必为常数 $D(z)$。
+
+对四边形 $F(0),F(v),G(z+v),G(z)$ 用两条对角线的平方和上界，反向用 $F(0)$ 测试 $G(z\pm v)$ 的中点，得到恒等式
+\[
+        D(z+v)^2+D(z-v)^2=2D(z)^2+2|v|^2 .
+\]
+故 $D(z)^2-|z|^2$ 连续且中点仿射，配方给 $D(z)^2=|z-a|^2+b^2$。若 $b>0$，取 $x\in\{0,b\}^k$，两组 $F(x),G(x+a)$ 恰是 $(k+1)$ 维立方体角点，与极限中仍排除立方体矛盾。故 $G(x+a)=F(x)$。相邻柱遂可沿整条路径对齐，零连接处的中心重合。
+
+\sect{远端读数只用三角不等式}
+令 $q$ 为前柱中心，$p_r$ 是后柱在有向轴上的点，记 $E_{\pm r}=d(q,p_{\pm r})-r$。由相反端点距离 $2M$ 及同轴相加，
+\[
+               -E_{-r}\le -E_{-M}\le E_M\le E_r .
+\]
+先固定 $r$ 取超极限，再令 $r\to\infty$，两端都趋于 $\langle z_c-z_b,\alpha\rangle$，$z$ 表示中心坐标。由固定图样的紧性，对任意 $\eta>0$ 先取足够大的 $M$，再取足够小的球偏差，即可同时实现原文的路径距离、探针上限以及有向读数，误差均至多 $\eta$。这里用的是路径内的坐标，未要求不同球共用坐标。
+\note{极限的顺序}{先固定路径长度、度数和球的组合图样。中心沿有限条长至多一的边相连，所以一直留在有界区域。对已选定的有限 $M$，若偏差趋零仍不能满足要求，核心树控制谱尺度，取收敛子列即可得到反例的精确实现。对有限种图样取共同阈值。}
+\where{\es{protocol}{352}{476}{E 局部展平}\sep\as{4274}{4302}{A 坐标}\sep\rr{tensor-identities}{9}{对称延拓}\sep\es{curvature}{207}{230}{四边形}}
+
+\start{4}{一\quad / \quad E03、R03}{固定一份价格函数，只分一次库存}
+以 $w$ 位为单位，令 $z_i\ge0$ 为各对尚未供应的数量，$a_i$ 为第 2 页的报价上限。写 $\ip xy=n^{-1}\sum_i x_i y_i$，$\|x\|^2=\ip xx$。只有有向读数使用 $v_i(x)=(x_i-M)_+$。选正有理数 $c$ 使 $c\|a\|^2\le T$，定义
+\[
+ f(x)=c\|x\|^2+\frac{T}{nN}\sum_{\rm 有向}v_i(x)^2,\qquad
+ F_s(z)=\max_{0\le x\le a}\big(\ip zx-s f(x)\big),\qquad s=1,\tfrac12 .
+\]
+记最优报价为 $x_s(z)$。有 $0\le f(x)\le(1+2k)T$。参数 $s$ 表示整份或半份，整个过程只用这两个值。
+
+\sect{同一个平方差给出两项费用}
+设 $x=x_s(z)$。对任意可行 $y$，记 $G(y)=F_s(z)-\ip zy+s f(y)$。由最优点的一阶条件和
+$u_+^2-v_+^2-2v_+(u-v)=(u_+-v_+)^2+2v_+(-u)_+$ 得
+\[
+ G(y)\ge sc\|x-y\|^2+\frac{sT}{nN}\sum_{\rm 有向}(v_i(x)-v_i(y))^2 .
+\]
+第一项配方即给任意满足 $z+d\ge0$ 的改变
+\[
+ F_s(z+d)\le F_s(z)+\ip xd+\frac{\|d\|^2}{4sc}.                 \tag{1}
+\]
+第二项用于把两份库存 $u,v$ 合并。将 $x_1(u+v)$ 代入两个半份的 $G$ 并相加，记 $V(z)$ 为 $x_{1/2}(z)$ 上的全部正部读数向量，则
+\[
+ F_{1/2}(u)+F_{1/2}(v)-F_1(u+v)
+ \ \ge\ \frac{T}{4nN}\sum_i\big(V_i(u)-V_i(v)\big)^2.           \tag{2}
+\]
+这一步只用两个平方之和至少为差的平方的一半。
+
+\law{整位分割}{令 $u_i=\lfloor wz_i/2\rfloor/w$，$v=z-u$。由 $2F_{1/2}(z/2)=F_1(z)$ 及 (1)，对称的线性项相消，分割至多多付 $O_t(w^{-2})$。冻结 $u$，修复 $v$ 后用 (2) 合并。}
+\note{精确报价}{置 $r=z_i/(2s)$。数据价为 $r/c$。有向价在 $r\le cM$ 时同此，否则为 $(r+TM/N)/(c+T/N)$，各价最后截到 $a_i$。所以 $z_i\ge 2scx_i$，冻结份与原报价逐元相差至多 $1/(2cw)$。各类型有公分母 $O_t(w)$，只需有限菜单判断球偏差。}
+\where{\es{probing-appendix}{13}{40}{E 原势}\sep\as{4497}{4545}{A 原势}\sep\goto{5}{合并缺口}\sep\goto{6}{库存变动}}
+
+\start{5}{一\quad / \quad E03、R03}{整条链的有向位移支付探针}
+取 $H=\lceil128N/T^2\rceil$，$\eta=T/(100k)$。采样图保证同组两侧大小均达 $\delta l$ 的集合之间有边，$l$ 为该组表长。取 $4k\delta C_t<T/4$。先定能容纳数据路径和 $H$ 块链的球半径，再按第 3 页选 $M$ 和正的偏差阈值。只在核心平均偏差足够小时使用以下步骤。
+
+\law{标记}{若某有向读数 $v_\alpha\ge T$，给该块标一个这样的方向，平局按固定顺序打破。标记少于 $TnN$ 时，平均数据价至多 $6\sqrt k\,NT$。事实上，在通过测试的路径内，无标记块和有标记块的位移长度分别至多 $\sqrt{k}(T+\eta)$ 和 $\sqrt{k}(1+\eta)$。每块只在一条路径上出现。至多 $Tn$ 条坏路径每条按 $N$ 计，另加端点误差 $\eta$，即得所述界。}
+
+\sect{标记多时只作深度优先搜索}
+按组和标记分别建有向图，采用采样图的有界度邻接表。若一块的输出可沿零连接到另一块输入，就连一条边。深搜栈长达到 $H$ 时整栈取走为一条链，清空后从未访问处继续。正常弹出的点到未访问集永远无边。首次正常弹出数达到 $a=\lceil\delta l\rceil$ 时，未访问点少于 $a$，栈内少于 $H$。所以最终剩下少于 $2a+H$ 个点。若未达到 $a$ 也成立。
+
+按所有组和方向相加，剩余至多 $4k\delta C_t nN+o(n)$，因为最小组长趋于无穷。得到 $m\ge TnN/(2H)$ 条不交链。在每条链首尾装单位探针，共付 $P=mT/n$。这些探针形成匹配。
+
+\sect{原报价与修复后报价}
+调低两次平均偏差的容许值，使两次各至多 $TnN/(8H)$ 个链首球不通过。例如用球阈值乘 $\min(T,TN/(8H))$，为查表再留余量。至少 $m/2$ 条链两次都通过。对共同方向 $\alpha$ 写 $u=v_\alpha-v_{-\alpha}$。旧报价满足 $u\ge T-\eta$，新报价沿链相加至多 $1+\eta+2H\eta$，因为有向投影相消。冻结后旧读数只改动 $O_t(1/w)$。故充分大 $w$ 时，每条好链有
+\[
+ \sum_{\rm 两向}(v-v')^2\ge \frac{1}{2H}
+                  \left(\sum_{\rm 链}(u-u')\right)^2\ge HT^2/8 .
+\]
+代入 (2)，一条好链节省至少 $HT^3/(32nN)\ge4T/n$。合计至少 $2P$。此处两次测试可用各自的坐标系。
+\note{两种成本的尺度}{探针数可以只占数据量的很小一部分。这里与 $t$ 无关的是最终净费用前的常数。单轮保证下降的量、所需半径和菜单规模都可依赖 $t$。增大 $H$ 不会增加核心横线数。}
+\where{\es{protocol}{478}{564}{E 原标记}\sep\es{protocol}{606}{665}{E 链}\sep\as{4303}{4361}{A 原触发条件}\sep\goto{18}{单侧反例}}
+
+\start{6}{一\quad / \quad E03、R03}{完整协议只对数据分批}
+\law{局部修复的输入}{沿用前稿和原文的有限菜单。球偏差超过固定值时，把所有正价需求和借线作为目标，所有需求、借线和可用链接作为候选供给。若每个候选单价都略增后仍无法取得严格节省，按最大价格比归一化，紧性给一个满足全部上限且目标各项都饱和的谱度量，矛盾。故有严格节省。有限覆盖可固定每种操作所取的需求清单，使被取的报价一致远离零。}
+
+普通谱用直和限制，模谱用数位模板。对新需求按当前 $x$ 计，立即安装的线按实际长度计，借线扣回原价。取选择字码率足够小，可连同沿核心树传输的费用一起节省。A 的两类额外修正码在第 12 页另付。给定标记，控制器逐轮读直方图并更新库存。修复球、链和相同报价下的顺序都由固定规则选定。
+
+\sect{为什么不需要无穷小步长}
+记已付净费用为 $S$。平均测试不通过时，偏差有界、球重叠有界，故可选固定正比例的互不相交坏球。每球重复 $\lfloor\alpha w/b\rfloor$ 次宽 $b$ 的菜单操作。库存足够，因为 $z_i\ge 2scx_i$。对每种允许的直方图，$S$ 与库存线性增量之和至多 $-c_1\alpha$，而 $\|d\|^2=O_t(\alpha^2)$。先固定小 $\alpha>0$，再令 $w$ 足够大，由 (1) 每轮 $S+F_s$ 至少下降固定的 $\gamma>0$。给第 8 页的编码预留一半节省。
+
+\law{探针只合并一次}{通过核心测试且标记多时，付 $P$ 并冻结一半。对另一半在新测试下只作上述修复。通过即合并，由第 5 页净降至少 $P-O_t(w^{-2})$。若修复累计降幅已超过 $P+1$，直接合并，(2) 非负已足够。已装的探针保留付费记录，下次只从核心重新测试。}
+
+\sect{输入和停止}
+初值 $z=0$，$S=(1+2k)NT$。在核心通过且标记少时给每个数据对加入同样的一批。将 $w$ 位均分为固定 $J$ 批，末批后直接走核心。由 (1)，全部注入费用至多 $6\sqrt k\,NT+(1/J+1/w)/(4c)$，取后项至多 $T$。结束时用 $\ip az\le F_1(z)+f(a)$。故最终净费用至多 $C_k NT$，其中 $C_k$ 独立于 $t$。
+
+\law{统一轮数}{库存超过所有边际斜率上界时，超额直接走核心，势等量下降。即使从未通过，所有注入按 $N$ 计，末次清空多付至多 $f(a)$。累计下降超过这些费用和初费后即可直接完成。因 $P\ge NT^2/(2H)$，轮数和每柱借线位数除以 $w$ 均有固定上界，允许依赖 $t$。}
+\note{把费用写在一行}{在提前结束以外的情形，扣除借线原价后的归一化费用至多
+\[
+        (1+2k)NT+6\sqrt k\,NT+T+(1+2k)T .
+\]
+各项依次来自核心、注入的线性项、分批余量以及最终清空。探针的安装费已由合并支付。}
+\where{\rr{tensor-reciprocity}{14}{局部菜单}\sep\es{probing-appendix}{42}{124}{E 供给}\sep\es{probing-appendix}{126}{208}{原日程}\sep\as{4447}{4638}{A 势与日程}}
+
+\start{7}{二\quad / \quad E03}{只在同一掩码上检验相等}
+原文把同类供给汇成一条线。每次出现哪些位，要由选择字决定。两端知道同一个选择字，因而知道相同的有效位置。下面的二进制引理可省去门数随位宽对数增加的局部排序。
+
+\sect{稀疏等式检验引理}
+设 $0<\eps<1$，$C\ge1$ 固定。至多 $Cw$ 个位置中，允许的掩码族 $\mathcal A$ 满足
+\[
+        |\mathcal A|\le 2^{\eps w/8},\qquad
+        |S|\le K\quad(S\in\mathcal A),\qquad K\le Cw .
+\]
+充分大的 $w$ 上存在二元矩阵 $B$，行数至多 $K+\eps w$，非零元共 $O_{C,\eps}(w)$ 个，且
+\[
+     \supp u,\supp v\subseteq S\in\mathcal A
+          \quad\Longrightarrow\quad
+                \ind_{u=v}=\ind_{Bu=Bv}.                            \tag{3}
+\]
+矩阵固定于整个族，实施时无需译码。指示函数取原张量系数域中的零或一，矩阵运算只处理位。
+
+\law{小支撑}{先留 $\lfloor\eps w/3\rfloor$ 行。用 E 压实引理证明中的八邻接图，把每一列连到这些行。存在固定 $\beta>0$ 使任意 $1\le j\le\beta w$ 列有超过 $4j$ 个邻居，故某行恰连一次。将邻接数模二作为系数，任何这样支撑的非零向量都不会被消掉。原引理的输入数与预留行数之比在这里固定。}
+
+\law{大支撑}{另取 $K+\lceil\eps w/2\rceil$ 个独立行。每行有放回均匀抽 $d$ 个位置，各自乘独立均匀比特后异或。对支撑大于 $\beta w$ 的固定向量，单行输出零的概率至多 $(1+(1-\beta/C)^d)/2$。取固定 $d$ 使括号内的和的对数至多 $\eps/[8(C+1)]$。同一掩码内可能的非零差共有至多 $2^{K+\eps w/8}$ 个，故漏检概率至多}
+\[
+             2^{K+\eps w/8-(K+\lceil\eps w/2\rceil)+\eps w/8}
+                        \le 2^{-\eps w/4}.
+\]
+两部分行数之和满足要求。每个输入按出现次数复制，所有异或用二元门分解，连同扇出只需线性大小。
+\note{确定性}{概率只用来为每个大小选择一次固定接线。选定后对全部允许输入逐项精确。若两端可自行选择不同掩码，差的支撑可能越界，第 18 页给出碰撞。}
+\where{\es{compaction}{29}{53}{E 小集扩张}\sep\es{probing-appendix}{70}{95}{E 选择字与排序}\sep\goto{8}{线路替换}}
+
+\start{8}{二\quad / \quad E03}{把选择字留在局部张量内}
+以下只用于 E 的精确限制。每次局部替换先固定供给种类 $e$ 及其略增后的正单价 $l_e$。每份宽 $b$ 的菜单选项中，第 $e$ 种至多用 $C_e b$ 位，$C_e$ 只由替换前的价格余量决定。因为 E 中供给是一条宽度至多 $b_0L_-/l_e$ 的候选线的重复乘积，取 $b=b_0r$ 即得。这里 $L_-$ 是每位目标允许的较低总费用。
+
+\sect{先定余量，再定字母表}
+先固定 $\alpha$、下降余量和种类数。取小常数 $\eps$，让每种多送 $2\eps w+O(1)$ 位的合计费用低于预留额。新增码线即使留作库存，也由 $F_s(z+d)\le F_s(z)+\ip ad$（$d\ge0$）控制。选择 $b_0$ 再选择 $r$，使 $J=\lfloor\alpha w/b\rfloor$ 次的完整选择字编码不超过 $\eps w/8$ 位，且树上通信费用满足第 6 页的预留。确实，$m$ 种候选的选项数至多 $C(b_0)m^r$，故每目标位的描述率可以任意小。
+
+每种 $e$ 在每次出现处预留 $\lceil C_e b\rceil$ 个位置，只把实际线宽的前缀标为有效。全长 $O_t(w)$。按有效总位数向上取整至步长 $\lceil\eps w\rceil$ 的档 $K$。对每个档，所有可能掩码不多于选择字数，用 (3) 选一张矩阵。矩阵的行数可补到 $K+\lfloor\eps w\rfloor$。
+
+\law{为何保持张量}{外层只给选择的直方图。内层仍对每个满足它的有序字求和，按固定长分块把整字经树送到所有相关点，拒绝非规范编码。在每个端点把无效位定为零，产生码字，连接两个码字的对应位。对固定字和固定局部位，(3) 保证新旧等式因子完全相同。故所有收缩和原系数均保持。若此线仍是待供给的需求，直接把码字等式记入库存，以后可在这些位上继续作精确替换。}
+
+\sect{实际门数}
+每个固定字母用固定真值表。直方图由平衡加法树核验，第 $j$ 层每项 $O(j+1)$ 门，总大小为 $O(J)$。树传播按固定长编码，次数与长度事先固定。码矩阵可以全部接好，只启用所选一张，其余内部线唯一归零。
+
+每次新增的线宽只有有限个档。初始分批、等分、定额取货、截顶和按序拼接都只执行固定次，所以在给定 $g,w$ 时，各处可能的切点数有与 $g$ 无关的上界。按候选偏移布线后用控制位选择即可。故每处物理大小为 $O_t(w)$，包括扇出。整体控制记录另由第 10 页核验。
+\note{为什么档数有界}{总有效长度至多 $J\lceil C_e b\rceil=O_t(w)$，所以每类仅有 $O_t(1/\eps)$ 个档。实际线宽只用档号。完整有序字始终由局部张量求和，外层仅记录直方图，每种字母计数用 $O(\log w)$ 位。两端相同的字由树上等式强制，未用位只有一种填充。}
+\where{\es{probing-appendix}{65}{95}{原局部展开}\sep\es{probing-appendix}{190}{208}{原门数}\sep\rr{tensor-comparison}{3}{严格比较}\sep\goto{11}{线性大小}}
+
+\start{9}{三\quad / \quad E03、R03}{先扣除借线，再数实际安装的槽}
+以下取固定有理数 $0<\kappa<1$，$b(g)=\lceil g^{1+\kappa}\rceil$，$w=b(g)$，$1<p<1+\kappa$。在 A 中取 $p<1+\kappa/2$。以 $U=nw$ 为一份体积。写 $K=2MN_c$，取 $\rho=C'_k NT$ 覆盖第 6 页的净费用和预留，故可令 $\rho$ 任意小。先选 $t$，再定局部常数，最后取大 $g$。
+
+\sect{以跨层费用截断}
+E 中每个合法标记用一个原位指示张量，乘该排列的路由恒等式再求和。保留跨层总长 $C_{\rm cross}\ge K-\rho U$ 的项。其余项把各层位置除以 $M$，同层操作全在本地，谱价至多 $2N_c-\rho U/M$。计入标记、外层选择器后项数对数为 $O_t(ng\,\mathrm{polylog}\,g)=o(U)$。内部选择字已在本地表和安装的线上求和。用端点与中心组成的星形上界 $2k$ 计普通和，仍节省至少 $\rho U/(2M)$，数据端均在原点并保持开放。
+
+保留项中正尺度链路含槽费合计至多 $2\rho U$。令 $g'=\lfloor tg\rfloor-b_0$，$L=2^{g'}$，$w'=b(g')$。因 $w'/w\sim t^{1+\kappa}<T$，每条链路向上补成 $w'$ 位的整数倍，末尾损失由已有槽费支付。同一对槽上多次增加的位先拼接，只给整条线的尾部补零。故一共至多 $2\rho U/w'$ 次传输。
+
+\sect{物理容量也需要一个上界}
+沿用 E 的分组。复制候选槽以区分方向和分片，同组不拆开，按序将整组装入容量 $O_t(2^{tg})$ 的大组。每项至多半容量，故大组数为 $O_t(1+n/2^{tg})$。这些常数可以先于 $b_0$ 固定。每个大组按最多 $L/2$ 次实际传输分批。选 $b_0$ 足够大，使大组数乘 $Lw'$ 至多 $\rho U$。于是
+\[
+              \text{非空批占用的完整调用体积}\ \le 5\rho U .
+\]
+\law{E 的第二次压实}{用稀疏匹配引理分别填批内两表，再把非空批整体送进 $\lceil10\rho U/(Lw')\rceil$ 个模块。实际安装的体积至多 $11\rho U$。未用位置按序配对且数据全零。候选批总数与模块数之比仅依赖固定参数。控制规划按槽扫描，整批切换只复制有界次，结合第 8 页总大小 $O_t(U)$。}
+\note{两种压实的区别}{批内只让有效词占槽位的一半，用唯一的补零标签完成排列。第二次把一整批的两张表作为一个对象送往物理模块。压实引理允许候选总量是目标数的固定倍数，且给出有界度的接线及确定性选择。此处每种候选都必须计入开关成本。}
+\where{\es{width}{211}{245}{E 截断}\sep\es{width}{298}{355}{E 装填}\sep\es{compaction}{10}{18}{稀疏压实}\sep\as{4683}{4724}{A 启用量}}
+
+\start{10}{三\quad / \quad E03、R03}{定长的稳定分包只用一次块内置换}
+E、A 都要核验控制计算。猜测有固定填充的存储器访问表，按地址、时刻及步内次序排序，扫描核对初始化与每次读取。另将外露标记排序，逐个与 $0,\ldots,n-1$ 比较，非法输入拒绝。合法运行恰有一个见证。两表加表号作最高键，合为同一核验批。表长可固定为 $m=O_t(n\,\mathrm{polylog}\,g)$，补足 $m\ge n$，记录宽 $O(g)$。A 的隐常数还可依赖精度。
+
+取 $\ell\asymp g^{1-d}$，$0<d<1/10$。用 E 的短排序提升引理，记其幂指数为 $C_0$。选 $d$ 小到
+\[
+       1+d(C_0+2)<(1-d)(1+\kappa).
+\]
+置 $Q=2^\ell$，取二次幂 $b'\asymp g^{d(C_0+2)}$。这样一包 $b'$ 条记录连同位置和键放得进 $b(\ell)$ 位。令 $L$ 是不小于 $2m$ 的最小 $Q/2$ 倍数。每趟输入和输出都恰有 $L$ 槽，空槽允许夹在实记录间。
+
+\sect{从最低位起，每趟处理 $\lfloor\ell/3\rfloor$ 位}
+每 $Q/2$ 槽补到 $Q$。用一次 $\Tag(\ell,b(\ell))$ 猜输出及对应的输入位置，再按连续 $b'$ 个槽为一包作扫描。按以下规则同时排序、对齐。
+
+\law{实记录}{非空包在前。每包内实记录构成非空前缀且数位相同。跳过空位后，按数位和本趟输入位置严格递增。未满包的下一包不能再含同一数位。}
+\law{空记录}{所有空记录按本块输入位置递增。各数位只能在末包留空，因此这些规则唯一决定每个位置。真实记录先后由输入槽号判定，数据相同也不产生额外见证。}
+
+再把 $2L/b'$ 个包稳定排序，用空包标志、数位和当前包号作键。局部和全局的稳定性合成全表稳定性。含实记录的包占用的槽数至多
+\[
+             m+(2L/Q)b'2^{\lfloor\ell/3\rfloor}\le L .
+\]
+故可截掉后 $L$ 槽。块内空间同理由 $Q/2+b'2^{\lfloor\ell/3\rfloor}\le Q$ 保证。
+
+\note{体积}{全局包排序用固定置换和底层 $Q$ 槽排序，每个底层排序用一次同宽的带标记置换，核对相邻键及原包号，补位有固定编号。每趟总底层槽数 $O(L+(L/b')(1+g/\ell)^{C_0})=O(L)$。共 $O(g/\ell)$ 趟，故调用体积 $O(L b(\ell)g/\ell)=o(U)$。比较、复制和扫描的门数也在此界内。}
+\law{核验的作用}{在调用精确时，输入标签、次序和空位规则保证唯一性。在 A 的误差传播中，切开调用后这一点不再保证。因此在第 12 页把整个核验线路的所有位都计入路径数。}
+\where{\es{exact}{37}{96}{E 长度提升}\sep\es{width}{40}{55}{排序见证}\sep\as{4724}{4777}{A 原分包}\sep\goto{18}{唯一性反例}}
+
+\start{11}{三\quad / \quad E03}{沿一个宽度序列直接归纳}
+\law{条件结论}{在 E 关于有限域最大平坦维数 $k$ 的反设下，固定有理数 $0<\kappa<1$。对 $\Tag(g,b(g))$，存在三价网络，大小至多 $D\,2^g b(g)$，误差折价至少}
+\[
+       A_g=2^g\,2^{-C\log^2(2g)} .                                  \tag{4}
+\]
+即在每个容许的单位标架上，误差的普通谱价至多借线原价减 $A_g$。数据与借线两端全部开放，大小计入接口。$D,C$ 与 $g$ 无关。
+
+\sect{批量放大只需数误差位置}
+一批 $s$ 个同高度 $j$ 的子调用，写理想张量连同借线为 $F$，近似为 $X$。展开 $(X+(F-X))^{\otimes s}$，只实现至多 $\lfloor s/j\rfloor$ 个差的位置，沿用 E 的稀疏压实与精确检验构造。若 $\log s\le j^{O(1)}$，大小至多原近似总大小的绝对常数 $C_{\rm amp}$ 倍。每个遗漏字有超过 $s/j$ 个差，其余 $X$ 再展开成理想项和误差，共至多 $3^s$ 项。因此批量折价至少
+\[
+             (s/j)A_j-2ks\log 3\ge sA_j/(2j)
+\]
+对充分大 $j$ 成立。这里利用了 (4) 的指数规模，原文处理更小折价时仍有用。
+
+\sect{两个更短地址，同一归纳假设}
+数据调用取第 9 页的 $j=g'$，核验调用取第 10 页的 $j=\ell$。固定线路允许把同尺寸的所有调用先作张量积，再在原点接回，彼此有接线也无妨。两批各自至少有 $n$ 个底层槽，数据批由 $10\rho w/w'\ge1$ 保证（可增大 $C'_k$）。核验批由第一趟块内调用保证。两批 $\log s=O_t(g)$。所以批量折价至少 $n\,2^{-C\log^2(2j)}/(2j)$。因 $j\le g/2$，有 $\log^2(2g)-\log^2(2j)\ge2\log g+1$。取 $C\ge3$，该折价超过 $4A_g$。第 9 页原折价也超过此值。代入两批只损失至多 $4k$，得到 (4)。
+
+\law{大小闭合}{选 $t$ 使 $11 C_{\rm amp}\rho<1/4$。总大小至多 $C_t U+C_{\rm amp}D(11\rho U+o(U))$。先固定与 $D$ 无关的大高度阈值，再增大 $D$ 覆盖首项与阈值以下的精确网络。把两列数据高位同时钉为零，不增误差价。故可得任意 $r>0$ 的 $O(n g^{1+r})$ 对数宽度结论，只需取 $\kappa<r$。}
+\note{参数相容性}{当 $t\downarrow0$ 时，$\rho=C'_k NT\to0$，而 $\rho/t^{1+\kappa}\to\infty$。因此短调用可同时满足放大所需的槽数下界和归纳所需的体积上界。控制记录的 $O_t(ng\,\mathrm{polylog}\,g)$ 大小来自原 RAM 逐步核验，因 $\kappa$ 固定而被 $U$ 吸收。}
+\where{\es{width}{56}{129}{E 放大硬件}\sep\es{catalysts}{70}{93}{开放代入}\sep\es{width}{357}{441}{E 原归纳}\sep\goto{8}{局部门数}}
+
+\start{12}{三\quad / \quad R03}{模谱中分开核算启用量和精度}
+在 A 的一层中取 $U=rm\,2^g b(g)$，共 $r$ 个单元，每个 $m$ 次调用。保留原文的整数数位模板、逐步直方图与原始控制表。此处不需要第 7 页的编码。先固定 $t$ 使 $5\rho<1/128$。第 6 页的步数、结构常数及每父调用 $O_t(2^g b(g))$ 位的借线储备均先于数值精度固定。
+
+\sect{一层的三种输出}
+\law{两类数值误差}{每步分别截去过多的高、低修正。每个修正所需额外码长是被替换位数的有界倍。故先把两种容许比例取小，使各步额外码费之和小于预留的 $\rho U/2$，再选精度及模板块长。按 A 的数位引理，以 $(c+1)U$ 位操作，固定步数相加后仍有 $cU$ 位的整除精度和绝对精度。这里 $\rho$ 已为普通净费预留另一半。}
+\law{低价项}{公开记录逐步指数、修正量、总长、跨层长及启用数，先固定每单元记录再分别求和。若 $C_{\rm cross}<2MrmN_c-\rho U$，第 9 页的计数逐单元相加，谱价至多 $2rmN_c-\rho U/(2M)$。这些项仍在分解中。}
+\law{保留项}{按第 9 页分批，每个候选批都有物理调用，核对标志总数。物理体积 $O_t(U)$，启用体积至多 $5\rho U$。第 10 页的延迟核验体积 $o(U)$。切开调用后，核验位和伪记录也全数计入 $o(U)$，其余只猜有界缓冲区。给定缓冲区与控制位，处理唯一，故路径数至多 $2^{O_t(U)}$，指数常数不依赖精度。}
+
+\sect{多层只需几何求和}
+沿用 A 的下降记号，$V=2^h$，入口大小 $Y$，原针数 $e$，压缩指数 $a$。取 $D=Yh^{-a}+e$，将层容量改为 $\mathcal W_i=2^i\lceil Dh^{2\kappa}\rceil$。取 $g_{i+1}=\lfloor tg_i\rfloor-b_0$，低于 $(\log h)^2$ 直接精确计算。延迟至首个不超过 $g_i^{1-d}$ 的后续高度，若没有则用 $\lfloor g_i^{1-d}\rfloor$。沿用合块与均摊，$U_i\in[\mathcal W_i,2\mathcal W_i]$。下一层启用量至多 $2\mathcal W_i/128+o(\mathcal W_i)<\mathcal W_{i+1}/16$。延迟量与切开后的路径对数均以 $\sum_{j\le i}\mathcal W_j<2\mathcal W_i$ 控制。
+
+层数不超过 $1+\log h/\log(1/t)$，取 $1/\log(1/t)<\kappa$，原大小上界 $Dh^{4\kappa}$ 仍成立。原轨串联中用 $\rho/(2M)$ 作单层折价系数再选焦距，仍有固定比例节省。公开指数截断与最终精确短排序均可照用。
+\note{同时保住两端精度}{取路径数上界 $2^{C_1\mathcal W_i}$，选 $c>C_1+5000$。按原文只保留旧指数 $j\in[-2048E-(C_1+2)\mathcal W_i,2048E)$。因 $U_i\ge\mathcal W_i\ge E$，$cU_i+j\ge2048E$，低端放大后至多 $2^{C_1\mathcal W_i+2048E-cU_i}$。这里 $E$ 是原轨数。}
+\where{\as{4657}{4694}{A 数位}\sep\as{4817}{4887}{A 分层}\sep\as{4970}{5043}{轨与精度}\sep\rr{tensor-reciprocity}{15}{串联}}
+
+\start{13}{四\quad / \quad E04}{固定外端点，复用和反证共用一个尺度}
+E 的网格与 A 的串联可用前稿同一个变分估计。把所有外端固定在 $\pm e_j$。内网格边长 $g$、间距三，以原点为中心，所有内部点的坐标同时乘 $\tau\in(0,1]$。沿用 E 的原接法。每条轨道上各段按轴投影求和正好为二，借线对占去的投影已在格点费用中扣清。内部直线段平行于轴。仅首尾两段具有横向速度，速度模为 $O_k(g)$。
+
+若单位标架上任一格点误差至少节省 $D$，外轨共 $E$ 条，一项的总价至多 $2E-\tau D+C_k E g^2\tau^2$。这是因为 $\|u+\tau v\|\le1+\tau\langle u,v\rangle+\tau^2\|v\|^2/2$ 对单位 $u$ 成立，而在内部把谱价和距离同时除以 $\tau$ 后可用单位标架的原假设，乘回即节省 $\tau D$。对每种布线按错误格点集合展开，至多 $2^{g^k}$ 项。连同 $\ell$ 位布线选择，单位标架上的误差价至多
+\[
+        2E-\tau D+C_k E g^2\tau^2+2k(\ell+g^k).                   \tag{5}
+\]
+原端点相同，所以不同布线也可以相加。
+
+\law{先用于摊销复用}{取 $\ell=0$，各输入针已固定。若 $D=V^{1-o(1)}$，$g=V^{o(1)}$，$E\le V^{1+o(1)}$，取 $\tau=D/(D+2C_k E g^2)$，仍有 $V^{1-o(1)}$ 折价。每条直线只留两端，故每份借线端口数除以 $g$。于是第 11 页可按 E 的精确编译和固定次数下降接入摊销模拟。}
+
+\sect{再用于最终反证}
+记 $V=2^w$。E 给出复制数 $q\le Q=V^{o(1)}$ 和逐针折价 $D_*=V^{1-o(1)}\le V$ 的统一界。令 $M$ 是不小于 $\max(2^{\sqrt w},Q,V/D_*)$ 的最小二次幂。在取具体机器前规定
+\[
+ P=V/M^3,\quad g=M^5,\quad \tau=M^{-5k-9},
+ \quad\ell=V/M^{5k+12}.
+\]
+每台有 $P$ 个针，开放所有针损失至多 $2kqP$，故 $D\ge D_*/2$。设每格各方向借线 $B=\lceil qV/w^A\rceil$，总外轨数 $E=2kg^{k-1}B=O_k(VM^{5k-4})$。代回 (5) 得
+\[
+ C_k E g^2\tau^2+2k(\ell+g^k)=O_k(V/M^{5k+12}),
+ \qquad \tau D\ge V/(2M^{5k+10}).
+\]
+于是对每个程序均有严格折价。这里 $M=V^{o(1)}$ 且超过 $w$ 的任意固定幂。原文的复制上界与折价下界均须在具体程序确定之前选好。
+\where{\rr{tensor-reciprocity}{15}{固定端点}\sep\es{catalysts}{46}{60}{缩放}\sep\es{descent}{34}{98}{E 原费用}\sep\es{descent}{149}{246}{复用与下降}\sep\es{diagonal}{43}{124}{原尺度}}
+
+\start{14}{四\quad / \quad E04、R04}{用固定维向量舍入分配任务}
+\law{分配引理}{将 $n$ 个任务分给 $T$ 台。每个任务有 $d$ 个非负整数资源坐标，第 $i$ 个坐标至多 $M_i$。可使每台各坐标与平均值的偏差至多 $3dM_i/2$。$T$ 为二次幂时至多 $dM_i$。无需按资源大小分箱。}
+
+将机器按 $\lfloor T/2\rfloor,\lceil T/2\rceil$ 二分，左侧比例为 $p$。每次读入向量就给左侧份额 $p$。若分数份额的向量线性相关，沿有理核方向移动份额，直到某项触到零或一。固定所有到达边界的项。余列重新独立，因为加入前各列独立，唯一关系的某个非零系数已经被移走。零向量可直接放到右侧。
+
+两边的资源和始终恰按比例分配。最后至多 $d$ 个分数，就近取整损失至多 $dM_i/2$。递归分配两侧的整数任务，每层旧偏差乘至多 $2/3$，相加即得结论。等分时乘 $1/2$。固定输入次序、核方向和舍入平局，分配完全由任务描述决定。
+
+\law{计算量}{余下份额由独立列与剩余目标唯一确定，目标等于已读总量的 $p$ 倍减去整数分配量。因此可每步用小行列式重算，固定维下位长仅为总量和台数位长的常数倍。共 $O_d((n+T)\log(2T))$ 次小矩阵运算。}
+
+\sect{有限域的精确对角式}
+续第 13 页。有 $T=g^kq$ 台。E 的加速求值时间上限 $U\asymp g^kB w^{c_1}$。用原配对输入的计算迹分解，取 $s=(10k+14)\log M=o(w)$。于是 $2^{-s}U/\ell=O(w^{c_1}/M)$，可吸收任意固定多项式，历史描述的 $V^{0.6}$ 位也为 $o(\ell)$。
+
+按工作、各向外轨对数及其他输入位分配。各任务坐标至多 $V^{0.6}$，平均工作与单台上限之比为 $O(w^{c_0+c_1+c_2-A})$，选 $A>c_0+c_1+c_2$。每条线有 $2B+O_k(gq V^{0.6})=2B+o(B)$ 对，每格只接入 $O(B/g)=o(P)$ 对。其余输入均值 $O_k((E+Bw^2)/T)=o(P)$，故余位足够。每条线还有至少 $B$ 对可供每格借用。
+
+\law{控制器的余量}{原迹分解有至多 $V^{0.6}$ 个任务，重算描述及分配在 $V^{0.8}$ 步内。写针和规划另需 $(TP+E+B)w^{O(1)}=o(g^kB)$ 步，因为 $g$ 超过任何固定多项式且 $P/V=M^{-3}$。每台设置需 $V^{0.8}+Pw^{O(1)}=o(V/w^{c_0})$，所读描述与初始选择器均有固定长度上限。}
+
+控制器读自己的程序，按历史和末线赋值逐对执行，每对恰有一个带规范填充的选择器，另有唯一恒等分支。因此 $Z-\widehat Z=I$，与 (5) 矛盾。这里逐项保持重数，适用于任何有限特征。
+\where{\es{diagonal}{127}{186}{E 迹分解}\sep\es{diagonal}{189}{303}{E 原分配与程序}\sep\as{5415}{5448}{A 分配}}
+
+\start{15}{五\quad / \quad R04}{固定所有外轨和消息针}
+A 的控制器需要两套计算。先对每个程序证明精确值 $Z$ 和加速值 $\widehat Z$ 的差可控，再为其中一个程序实现加速值的再压缩。若坚持每项的外轨名字完全相同，就需要在加速网络中实现可变置换。这里把换名留到最后的线性运算。
+
+\sect{静态接口}
+沿用 A 的二次幂参数。$V=2^h$，$T=2^{(\log h)^4}$ 台，每台 $P=V/h^A$ 针，$e=TP$，各方向每台 $p$ 条轨，总数 $E=kpT=\Theta(e)$。并行束长 $H=h^K$，整段长 $Q=H/2^{\lfloor .05\log h\rfloor}$。取 $\lambda=\sigma e$，$\sigma$ 为固定的小二进负幂，沿用
+\[
+ \lambda<E/100,\qquad \Delta_k\lambda<d_* E/4,\qquad
+                   2kp+16\lambda/T<P .
+\]
+$d_* E$ 是加速节省，$\Delta_k$ 是整个端点框架的宽度。
+
+每台永久拥有各方向的 $p$ 条外轨。另设两层共享串。每层每个有序台对都有一条长 $C=\lambda/(2T^2)$ 的串，包括自环。每位在两端读同一变量。两层合计 $\lambda$ 个求和位，每台 $4TC=2\lambda/T$ 个针。$C,p$ 均为 $H$ 的倍数。空位是否为零由程序检查，物理接口不随程序改变。
+
+\law{对任意程序的比较}{控制器读选择器 $d$ 和自己的程序。只需输出整数指数 $|j_d|\le100E$ 及各台辅助指令，求和遍历全部 $\lambda$ 位。固定 $d$ 和这些位后，非轨针已经指定，各台未使用的辅助针固定为零。由原加速定理和普通和上界，}
+\[
+ Z-\widehat Z=C_0+G+L,\qquad
+ \PP_k(C_0)\le2E-d_*E/2,\quad G\in2^{100E}\Z,\quad
+ \|L\|_\infty\le2^{-100E}.                                         \tag{6}
+\]
+确实，若原选择器长度上限为 $m=o(E)$，总项数小于 $2^{m+1+\lambda}$。乘标量至多耗去原 $1000E$ 位中的 $100E$ 位，绝对误差求和再损失 $m+1+\lambda$ 位。$C_0$ 的二进分母指数仍至多 $e h^{O(1)}$。
+\note{接口的代价}{各台的输入与输出针分开。自环两端也读取同一串。恒等分支须检查所有消息位为零，才能给出一份恒等张量。}
+\law{为什么公开计划可以换名}{精确接口上的每对针都有固定名字。任务计划可在本台按任意顺序把本台的整段解释为所需外轨，只要同段两端使用同一顺序。这样可能改变某一项作为外轨张量的值。第 17 页在求和后统一消除这个差异。}
+\where{\as{2656}{2704}{A 并行与加速}\sep\as{5141}{5220}{原控制器}\sep\as{5221}{5274}{被省去的置换}}
+
+\start{16}{五\quad / \quad R04}{两层固定中转实现任意合法计划}
+\law{沿用的输入}{把共享位的求和放在主图内，直接连两端的整束。外轨两端在转置前共用原文的四腿表 $\delta_{a,x}\delta_{b,y}$，故同一 $Q$ 段的两端交同一任务。每 $H$ 台与每台 $H$ 个针间的转置仍按原文逐位交换地址，开销 $O(e\log H)$。线路掩码只看通道号。保持原主图上界 $S=H\lceil eh^{2\epsilon}/H\rceil$，副计算的每条路径猜测并验证一对旧选择器与加速描述，按旧指数之和分类，对所有合法路径求和。}
+
+由 A 的再次压缩及高低指数截断，得到 $F=\sum_v F_v$，其中 $v$ 是公开计划，$F-\widehat Z$ 逐元为 $2^{20E}$ 的整数倍加绝对值至多 $2^{-19E}$ 的量。每项已含标量，在同一计划内即使不同路径给出相同针值，也要分别计入。
+
+\sect{先分配，再切消息}
+第 14 页的资源取工作、各方向轨数、消息端点位数和指令长度。按 A 的任务上界，每项各量至多 $V^{0.6}$。每方向将多出的 $Q$ 整段交给不足的台，任务留在原处，两端值通过消息送回，发送台核对与所接轨针一致。台内按整段顺序对应固定轨针。每台每方向只参加其偏差数目的轨道移动。故各台恰有 $p$ 条轨，消息端点总位数由均值至多 $\lambda/(32T)$ 增至至多 $\lambda/(8T)$，因为 $V^{0.6}=o(\lambda/T)$。
+
+对每个有序对 $(i,j)$ 串接其全部消息，长度记为 $a_{ij}$。把该串按顺序均分为 $T$ 片，第 $u$ 片经 $u$ 中转。第一层 $i\to u$ 按 $j$ 排，第二层 $u\to j$ 按 $i$ 排。每条固定串所需容量至多
+\[
+              \max\{\max_i\sum_j a_{ij},\,\max_j\sum_i a_{ij}\}/T+T
+              \le\lambda/(8T^2)+T\le C .
+\]
+中转台逐片核对相等，全部空位验零。于是每个逻辑消息赋值恰有一个物理赋值，重复经过同一台也如此。
+
+\law{指令能否容纳}{按累积偏移切分，只增加 $O(T^3)$ 个片描述，每台 $O(T^2)$ 个。消息原边界与切口取并集，费用相加。沿用 A 的指令预算 $D=e h^{-K+c},B=e h^{-K+10c},m=e h^{-K+20c}$。因 $T^3=V^{o(1)}$、$e/Q\le D$，新增指令及每台 $O(P/Q)$ 个轨段描述仍在原余量内。每台仅多扫描 $O(P)$ 位，控制器只写偏移。参数次序仍是先取基本开销指数 $c$，再取 $K>100c$ 与充分大的 $A$。}
+\note{再次压缩的截断}{令 $X_*$ 为 A 的末轮负载，仍选 $\lambda/512<X_*\le\lambda/256$。副计算长度 $m h^{O(1)}=o(X_*)$，外侧求和满足压缩引理。只留指数 $[-30E,20E)$，上端是整除项，下端由路径数界至多贡献 $2^{-30E+X_*+o(X_*)}$。}
+\where{\as{5275}{5345}{A 再压缩}\sep\as{5346}{5404}{任务界}\sep\as{5450}{5479}{指令预算}\sep\goto{17}{换名}}
+
+\start{17}{五\quad / \quad R04}{在证明末尾消去全部换名}
+公开计划 $v$ 确定旧指数和 $j_0$ 及新指数 $-30E\le j'<20E$，故 $j'$ 在控制器允许的范围内。给定 $v$，第 16 页的分配和转移确定外轨的一个排列 $\pi_v$。每一方向只换 $Q$ 整段的名字，两端同换，段内次序不变。这个排列不读取外轨的值，也不依赖副计算随后猜测的旧选择器与路径。
+
+\sect{新的对角式}
+沿用 A 的自应用程序，复制自身只读输入以检查初始化。控制器设置唯一的恒等分支和每个合法计划一个分支。副计算的旧选择器与当前计划的选择器独立。由唯一填充和消息核对，对这一程序有
+\[
+                Z=I+\sum_v\pi_v F_v,\qquad F=\sum_v F_v.
+\]
+一般不能消去单个 $\pi_v$。令 $\Pi=(\ST_{pT/Q})^k$，$\mathcal S=\sum_{\pi\in\Pi}\pi$。每个排列只在同一端点重排指标，保持谱价且固定 $I$。由右乘封闭，
+\[
+       \mathcal S(Z-F)=|\Pi|I,\qquad
+       \log|\Pi|\le (E/Q)\log(pT/Q)=o(E).                            \tag{7}
+\]
+该和只在证明中使用，机器不枚举它。
+
+\sect{怎样保住二进精度}
+由 (6) 与第 16 页，$Z-F=C_0+G'+L'$，分别有 $20E$ 位整除精度和 $18E$ 位绝对精度。写 $|\Pi|=2^\nu b$，$b$ 奇。取 $1\le a<2^{4E}$ 满足 $ab\equiv1\bmod 2^{4E}$。将 (7) 乘 $a2^{-\nu}$，再扣掉 $(ab-1)I$。置 $C'=a2^{-\nu}\mathcal S C_0$，得到
+\[
+        I-C'\in2^{4E}\Z+[-2^{-4E},2^{-4E}]\qquad\text{逐元}.
+\]
+高项还剩 $20E-\nu$ 位，低项至多 $b\,2^{4E-18E}$。分母指数只增 $\nu$。普通和只增加 $\Delta_k\log|\Pi|=o(E)$，故
+\[
+       2E-O(\log h)\ \le\ \PP_k(C')\ \le\ 2E-d_*E/2+o(E).
+\]
+左边用已有维数的对置线路下界，因为分母指数至多 $e h^{O(1)}$，$E=\Theta(e)$。矛盾给出 A 所需的升维步骤。
+\note{为什么分两步处理群阶}{直接除群阶可能引入奇分母，直接乘奇部的逆又须计算绝对误差。这里只在有理数的双误差比较中作此运算。有限域中若特征整除群阶，(7) 的右端会消失。}
+\where{\as{5480}{5533}{A 原对角式}\sep\as{2492}{2521}{A 对置线路}\sep\rr{tensor-comparison}{13}{分母预算}}
+
+\start{18}{对照\quad / \quad 适用条件}{哪些输入还留在原文中？}
+\sect{按依赖关系回查}
+\law{E03、R03}{第 3 页仍用测地谱扩张、平方距离凸性、超极限与高一维立方体排除。第 5 页的长链依赖固定布局、零连接采样图和可调整的固定球半径。第 6 页的菜单分别依赖普通谱严格比较和模谱数位模板。先固定 $t$，再放大地址长度，维数与布局常数不随长度增长。}
+\law{E03}{第 7 页用按规模预先选好的固定接线，第 10 页用短排序提升，第 11 页沿用批量放大的精确修正电路。线性规模只在 $w=\lceil g^{1+\kappa}\rceil$ 且 $\kappa>0$ 固定时给出。取 $\kappa$ 逼近零不能推出 $w=g$ 也有线性上界。}
+\law{E04、R04}{向量舍入只代替分配。有限域仍调用配对计算迹与通用加权机器，算术情形仍调用并行加速、含外部线性映射的压缩及原任务上界。第 16 页只固定接线，任务描述和零位检查仍属于程序。}
+
+\sect{三个删错条件的例子}
+\law{只记正向}{设一条链旧投影全为 $T$。新投影中取最接近 $HT/(1+T)$ 个为 $-1$，其余仍为 $T$。总投影模至多一，单侧平方差仅 $O(HT^3+T^2)$。这是读数估计的反例，不要求把它补成一张全局谱图。}
+\law{没有共同选择字}{在十二位的例子里，每个合法掩码有六个有效位。同一稀疏码在每个子空间上都单射，却把不同掩码中的整数 $95$ 和 $212$ 送到相同值。}
+\law{允许同数位连续半包}{包长二、两个同数位的实记录后有两个空记录。它们既可同包，也可各占半包。两种见证会重复计算同一项。}
+
+\note{核验范围}{五个脚本分别核对冻结与双向读数、掩码、稳定分包、单宽递归及轨道换名。有限例检验系数、费用与见证，不证明渐近存在性。正文的替代推导未作首创性判断或形式化认证。}
+\where{\href{https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15}{OpenAI Math @ 0364b3e06d1c}\sep\as{2776}{2815}{A 数位引理}\sep\es{diagonal}{153}{185}{E 迹引理}\sep\goto{1}{目录}}
+\end{document}
