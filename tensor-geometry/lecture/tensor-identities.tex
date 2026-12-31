@@ -1,0 +1,435 @@
+% !TeX program = xelatex
+% 需安装 Noto Serif CJK SC、Noto Sans CJK SC、Latin Modern 与 TeX Live。
+% 在此目录中执行两次 xelatex tensor-identities.tex。
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,graphicx,booktabs,tabularx}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=30pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\definecolor{ink}{HTML}{172E3A}
+\definecolor{sea}{HTML}{075D60}
+\definecolor{accent}{HTML}{9B481D}
+\definecolor{muted}{HTML}{50646F}
+\definecolor{mist}{HTML}{E9F3F1}
+\definecolor{light}{HTML}{F2F5F6}
+\definecolor{linecol}{HTML}{BED0CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={张量几何中的支撑函数与精确恒等式},
+  pdfsubject={平均宽度、带评分外幂与算术秩的短证},
+  pdfauthor={张量几何研读笔记},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\folio}{\ifnum\value{page}<10 0\fi\thepage}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\textbf{TG}\quad / \quad 研究稿}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\hyperlink{pg1}{目录}\quad / \quad\hyperlink{pg13}{依赖与核验}}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}张量几何\quad / \quad 支撑函数与精确恒等式}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\folio}\enspace{\color{linecol}/}\enspace 13}
+\renewcommand{\headrule}{{\color{linecol}\hrule height .45pt width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{4.1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.215}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\txt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\sect}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{sea}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\smalltext}{\sffamily\fontsize{9.5}{14.8}\selectfont}
+\newcommand{\goto}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\start}[3]{\ifnum#1>1\clearpage\fi
+  \hypertarget{pg#1}{}\bookmark[dest=pg#1,level=0]{#3}%
+  {\sffamily\bfseries\color{accent}\fontsize{10}{14}\selectfont #2\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{21}{28}\selectfont #3\par}\nobreak\vspace{1pt}}
+\newcommand{\note}[2]{\par\addvspace{8pt}\begingroup
+  \setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.4}{16.5}\selectfont\raggedright\key{#1}\enspace #2}}\par\endgroup}
+\newcommand{\where}[1]{\par\vfill\begingroup\color{linecol}\hrule height .5pt
+ \vspace{4pt}{\smalltext\color{muted}\textbf{对照}\enspace #1\par}\endgroup}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+
+
+\newcommand{\sep}{\enspace{\color{linecol}\textbar}\enspace}
+\newcommand{\law}[2]{\par\addvspace{5pt}\noindent\key{#1}\enspace #2\par}
+\newcommand{\as}[3]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1-L#2}{#3}}
+\newcommand{\es}[4]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/#1.tex\#L#2-L#3}{#4}}
+\newcommand{\rr}[3]{\href{https://github.com/iH-3/Reading/blob/ef8fb895edc5a8260553849800b5c7e1e345dc38/tensor-geometry/lecture/#1.pdf\#page=#2}{#3}}
+\newcommand{\refmap}[2]{\href{https://github.com/iH-3/Reading/blob/ef8fb895edc5a8260553849800b5c7e1e345dc38/tensor-geometry/raw/theory-map.md\##1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\F}[1]{\lVert #1\rVert_F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bit}{\mathsf h}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\gl}[1]{\textcolor{sea}{\textsf{\bfseries #1}}}
+\begin{document}
+\color{ink}
+
+\start{1}{研究稿\quad / \quad 2026 年 12 月 31 日}{张量几何中的支撑函数与精确恒等式}
+{\sffamily\fontsize{13.2}{19}\selectfont 平均宽度、带评分外幂与算术秩的短证\par}
+\sect{一条线段能决定多少信息？}
+设 $K$ 是有限个位置的凸包。在各处共享一位的价格是 $K$ 的平均宽度。给每个位置再添一个评分，把共享改成在外幂中挑选一列，答案变成随机线性函数的最大值的期望。为什么两种计算都能从两个位置开始？
+
+\note{共同原理}{在每个输入上同时加一条线段。凸性与次模性对同一个中点给出相反方向的约束，迫使增加值与原配置无关。于是逼近时允许把线段移到等号两边。在全球面还需三角形来识别奇部，在带评分的上半球，线段已经足够。}
+
+\sect{从原文结论反查替换步骤}
+\begingroup\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l l@{}}
+\toprule
+\textbf{原清单}&\textbf{证明的关键操作}&\textbf{页码}\\
+\midrule
+G04、X02 & 中点等号、支撑函数消去与半空间判别 & \goto{2}{2}、\goto{3}{3}\\
+G04 & 在三条边上用一个整数平方选出对角张量 & \goto{4}{4}\\
+X02 & 分开颜色、计算线段、按秩积分 & \goto{5}{5}、\goto{6}{6}、\goto{7}{7}\\
+X02 & 有限长度误差的对数首项 & \goto{8}{8}\\
+N04 & 平方距离的余项与中心对称配置的延拓 & \goto{9}{9}\\
+A01、F03 & 补足缺失维数、多素数整除与熵的端点 & \goto{10}{10}、\goto{11}{11}\\
+A03 & 用一次系数截断处理高整除分支 & \goto{12}{12}\\
+范围 & 原文依赖、检验及未覆盖步骤 & \goto{13}{13}\\
+\bottomrule
+\end{tabular*}\endgroup
+
+\law{两项定量推论}{若列基多面体维数为 $d$，固定位置和评分下，长度 $n$ 的最大评分与主项相差至多 $\frac d2\Delta\ln n+O(1)$，允许位置重合。单次矩阵切割中，固定分母、整除精度与相对误差 $\epsilon<1$ 时，始终保住正的秩比例，最低一位整除精度也适用。}
+\law{记号}{E 与 A 分别指 OpenAI 的欧氏谱几何与算术张量几何预印本。普通谱价格 $H$ 以比特计，外幂第 5--8 页换成自然对数。本文的短证及推论单独标明所用原文输入。}
+\where{\rr{theory-map}{1}{原清单 ef8fb89}\sep\es{ew}{161}{166}{E 共享定理}\sep\as{7462}{7482}{A 外幂定理}\sep\as{457}{473}{A 切割定理}}
+
+\start{2}{一\quad / \quad G04、X02}{两个中点不等式给出同一个等号}
+用 $F(\mathbf K)$ 记有限列标签的价格。第 $i$ 种标签在多面体 $K_i$ 的各顶点供应。假定已有下列性质。两种应用将在第 4、6 页核对，以下只用有限列表。
+
+\law{凸性与冗余}{对固定的标签表，价格是各位置的有限联合凸函数。重复标签或在同种标签的凸包内补点不改变价格。共同平移使价格增加一个只依赖位移的线性函数，原点配置价格为零。}
+\law{次模性}{对两张列表并、交，有 $F(A\cup B)+F(A\cap B)\le F(A)+F(B)$。只要求公共部分已经含有每种标签的一个副本。相同输入可分别命名。}
+
+\sect{线段增量引理}
+取 $S=[0,w]$。把每个顶点复制两份，原位置表记为 $X$，每对副本的位移表为 $0,w$，总表记为 $Y$。令
+\[
+ f_X(t)=F(X+tY)=F((K_i+tS)_i),\qquad t\ge0.
+\]
+联合凸性给出 $2f_X(t)\le f_X(0)+f_X(2t)$。反过来，取三层顶点，位移依次为 $0,tw,2tw$。把前两层和后两层看成共用中层的两张列表。中层价格比原价多出的平移项，恰好也是后两层比前两层多出的量。次模性给出
+\[
+                   f_X(2t)+f_X(0)\le 2f_X(t).
+\]
+于是凸函数在每段 $[0,2t]$ 的中点取到弦值，故 $f_X(t)=f_X(0)+t c_X$。
+
+\law{斜率也固定}{再次对同样大小的位置表取中点，得到
+\[
+ 2 f_X(t)\le f_{2X}(0)+f_0(2t),\qquad
+ 2 f_0(t)\le f_{-X}(0)+f_X(2t).
+\]
+比较一次项便有 $c_X=c_0$。从而对任意线段 $S$，包括平移后的线段，
+\[
+            \boxed{\ F((K_i+S)_i)=F(\mathbf K)+F((S)_i).\ }           \tag{1}
+\]}
+\note{作用}{只需在所有标签共用的线段上计算一次。对任意多条线段的闵可夫斯基和迭代即可。没有假设整个谱系统齐次，也没有对一般凸体假设加法性。}
+\law{两个读法}{只用一种标签时，(1) 说共享同一位的价格增加一段线长。把标签换成张成 $r$ 维空间的列，最后一坐标当作分数时，(1) 说只需求一个秩一的二点值，再乘 $r$。后一种解释用到独立列相加，见第 6 页。}
+\where{\es{ew}{19}{29}{E 平移}\sep\es{ew}{176}{201}{E 平移链}\sep\as{7603}{7640}{A 次模性}\sep\as{7642}{7689}{A 共同线段}}
+
+\start{3}{一\quad / \quad G04、X02}{用半空间判别支撑函数的线性张成}
+记 $h_K(u)=\max_{x\in K}x\cdot u$。在单位球面 $S$ 或其闭上半球 $D$ 上比较支撑函数。设 $F$ 随支撑函数逐点单调，$F(\{0\})=0$，$\Lambda$ 是有限正测度的积分。若对一族图形 $T$ 及其正数倍都有
+\[
+                    F(K+T)=F(K)+\Lambda h_T ,
+\]
+则同样的公式适用于它们的有限和。假设这族图形能加出一个 $h_Q\ge1$ 的盒子。
+
+\law{消去引理}{若 $h_K\le h_A-h_B+\eta$，其中 $A,B$ 都是这样的有限和，便有
+\[
+ F(K)+\Lambda h_B=F(K+B)\le F(A+\eta Q)=\Lambda(h_A+\eta h_Q)
+\]
+（$\eta\ge0$）。下界对调两边即可。因此只要线性张成的闭包中有 $f_-\le h_K\le f_+$，就得 $\Lambda f_-\le F(K)\le\Lambda f_+$。这里和下文取一致闭包。}
+
+\sect{两种稠密性只用同一张坐标图}
+在全球面上，三角形（含退化者）的支撑函数线性张成稠密于 $C(S)$，中心对称线段 $[-b,b]$ 的支撑函数线性张成稠密于偶连续函数。用 Hahn--Banach 与 Riesz 表示，只需证相应的有限有符号零化测度 $\nu$ 必为零。第二种可取偶测度。
+
+\law{三角形}{令 $A=(a\cdot u)_+$。由 $\min(A,B)=A+B-\max(A,B)$，对 $B=M(b\cdot u)_+$ 有 $\int\min(A,B)\,d\nu=0$。令 $M\to\infty$，得到 $\int_{b\cdot u>0} A\,d\nu=0$。}
+\law{线段}{对 $\int|(b+ta)\cdot u|\,d\nu=0$ 在零点作对称差商。由有界收敛及偶性，
+\[
+ 0=\int(a\cdot u)\operatorname{sgn}(b\cdot u)\,d\nu
+   =2\int A\operatorname{sgn}(b\cdot u)\,d\nu .
+\]
+规定 $\operatorname{sgn}(0)=0$。取 $b=a$ 得 $\int A\,d\nu=0$。再用 $b-\eta a$ 代替 $b$，令 $\eta\downarrow0$，也得到严格半空间上的零积分。}
+将 $A\,d\nu$ 从 $a\cdot u>0$ 推到 $p=u/(a\cdot u)$。上述集合正是平面 $a\cdot p=1$ 中全部开仿射半空间。所有一维投影皆零，故由 Fourier 唯一性推前为零。坐标图可逆，取 $a=\pm e_j$ 覆盖球面即得结论。
+\note{为何要分两种情况}{任意线段的支撑函数的奇部都是线性函数。因而在维数至少二的全球面上，仅靠线段无法逼近一般三角形的支撑函数。上半球可将不匹配的部分推向赤道，只要目标测度在那里没有质量。第 6 页给出具体的上下包络。}
+\where{\es{ew}{202}{296}{E 三角形与逼近}\sep\as{7719}{7787}{A 支撑测度}\sep\goto{6}{上半球的边界处理}}
+
+\start{4}{二\quad / \quad G04}{在三角形上只保留一个平方的零集}
+设普通谱系统定义在整片欧氏空间上。共享一位的价格记为 $\delta$。原文用输送界给出平移不变性，用谱测地线给出联合凸性，用复制引理给出相交集合上的次模性。凸包内补一个点的价格至多是各顶点补点价格的最大值，反向只需删腿。故 $\delta(K)$ 满足第 2 页假设，线段增量就是线长。
+
+\sect{投影到总权为零的坐标}
+一般地，在张量的每个局部坐标上赋整数权，若支撑上总权非负，保留总权为零的项得到 $T_0$，则 $H(T_0)\le H(T)$（只论非零输出）。在 $m$ 次幂中，所有副本总权为零恰好等于逐副本为零。固定各腿累计权就得到 $T^{\otimes m}$ 的局部投影。腿数 $a$ 固定，前 $a-1$ 个累计权只有 $O_T(m^{a-1})$ 种，末腿的权随之确定。普通和只多花 $O_T(\log m)$，除以 $m$ 即可。
+
+\law{三角形}{三条维数为 $n$ 的恒等线绕三角形 $T$，边变量 $i,j,k$ 取 $0,\ldots,n-1$。每个顶点看见一对边变量。令 $c=n-1$，按循环顺序取权
+\[
+ w(i,j)=i^2+2ij-2ci,\qquad
+ w(i,j)+w(j,k)+w(k,i)+c^2=(i+j+k-c)^2.
+\]
+常数加在一个顶点。零集有 $n(n+1)/2$ 项，任意一对变量唯一确定第三个。删去未用坐标并重标后就是对角张量，故
+\[
+  \delta(T)\log_2\!\big(n(n+1)/2\big)\le \operatorname{per}(T)\log_2 n .
+\]
+令 $n\to\infty$，得 $\delta(T)\le W(T)=\operatorname{per}(T)/2$。此处整数只用于分组，不在基域中计算。}
+
+\sect{把上界变成增量等式}
+对 $K,T$ 的顶点逐对列标签。由联合凸性及刚得的上界，
+\[
+ \delta(K+T)\le (1-\eta)\delta(K/(1-\eta))+\eta\delta(T/\eta)
+                 \le(1-\eta)\delta(K/(1-\eta))+W(T).
+\]
+令 $\eta\downarrow0$，用有限凸函数连续性。$T+(-T)$ 恰为三条有向边线段之和，总增量已知是 $2W(T)$。连续两次上界只好都取等。第 3 页取 $\Lambda h=\sqrt{2\pi}\,\E h(G)$（一次齐次延拓，$G$ 标准高斯），即得 $\delta(K)=W(K)$。
+\note{从数值到全部共享指标}{由高斯的对称性和三角形投影长度等于三条边投影绝对值之和的一半，$W(T)$ 确为半周长。对任意有限集 $I$，谱的直和归一化遂给出 $q$ 值共享指标的价格 $W(\conv I)\log_2 q$。这里只识别共享指标的价格，未假设一般张量由切割秩决定。}
+\where{\es{ew}{47}{59}{E 复制引理}\sep\es{ew}{120}{138}{三角形上界}\sep\es{ew}{140}{174}{平均宽度}\sep\es{ew}{203}{224}{差体}}
+
+\start{5}{三\quad / \quad X02}{分开颜色，得到两种卷积}
+在域 $\mathbb K$ 上取生成 $\mathbb K^r$ 的 $s$ 列 $v_i$，位置 $x_i\in\R^p$，评分 $t_i\in\R$。每列标签带一个子集 $S_i\subset[n]$。按 $(i,j)$ 字典序排列 $v_i\otimes e_j$（$j\in S_i$），以其行列式作系数，列数不为 $rn$ 时取零。固定 $|S_i|=k_i$ 得张量 $T_n(k)$，下称次数为 $k$ 的分量。
+
+按颜色 $j$ 分组可知，每个颜色须恰选一个列基。故可行的 $k$ 是 $n$ 个基示性向量之和。记这些示性向量的凸包为 $\mathcal B$，$d=\dim_{\rm aff}\mathcal B\le s-1$。在其仿射方向空间上可挑 $d$ 个单射投影坐标，故可行次数至多 $(n+1)^d$ 个。
+
+\sect{同时保留最大值与总和}
+令 $\Delta=W(\{x_i\})$，$P=(\ln2)H$。先设 $\Delta>0$。对非零分量记
+\[
+ z_n(k)=\exp\big((P_x(T_n(k))+t\cdot k)/\Delta\big),\quad
+ m_n=\max_k z_n(k),\quad Z_n=\sum_k z_n(k).
+\]
+其余权重取零。$M_n=\Delta\ln m_n$ 即原文的最大评分。把 $n+m$ 种颜色切成两组，各腿投影到组内次数 $a,b$。分量化为两个张量的积，符号 $(-1)^{\sum_{i>j}a_i b_j}$ 只依赖次数。反过来，总分量就是这些项嵌入后的和。在给定腿表上，先取直和再局部相加，谱的直和公理与第 4 页给出
+\[
+ \max_{a+b=k} z_n(a)z_m(b)\ \le\ z_{n+m}(k)\
+                \le\sum_{a+b=k} z_n(a)z_m(b).                         \tag{2}
+\]
+左端取最大、右端求和，得到 $m_n$ 超乘、$Z_n$ 次乘。由 $1\le Z_n/m_n\le(n+1)^d$ 可知两者只差多项式因子。由 Fekete 引理，两侧对数除以 $n$ 后收敛且极限相同。记 $F=\lim M_n/n$，则
+\[
+ \boxed{\quad 0\le nF-M_n\le\Delta\ln(Z_n/m_n)
+                          \le d\Delta\ln(n+1).\quad}                 \tag{3}
+\]
+\note{可计算的误差}{第一项上界是归一化权重 $z_n/Z_n$ 的最小熵乘以 $\Delta$。$d=0$ 时完全精确。若 $\Delta=0$，所有非零分量的谱价为零，逐颜色选最高分基即可，仍有 $M_n=nF$。}
+\law{例子}{取 $e_1,e_2,e_1,e_1+e_2$。除第一、三列的配对外都是基。可行次数满足 $k_1+k_2+k_3+k_4=2n$，任取前三个坐标已足够恢复全表，四个仿射独立的基向量表明 $d=3$。若两组各有两个平行列且组间独立，则每组次数之和均为 $n$，只需每组记一个数，$d=2$。}
+\where{\as{7402}{7451}{A 次数分量}\sep\as{7462}{7477}{原误差}\sep\as{7537}{7571}{原分块}\sep\goto{8}{对数首项}}
+
+\start{6}{三\quad / \quad X02}{上半球只需要线段}
+令 $b_i=(x_i,t_i)$，将第 5 页的 $F$ 看成带标记列的函数 $\Phi$。它是 $M_n/n$ 关于 $n$ 的上确界，因而是位置与评分的联合凸函数，处处有限。平移 $(y,h)$ 增加 $rh$。每列可由一个多面体 $K_i$ 的顶点供应。下列两项沿用 A 的线性代数论证，均不要求齐次性。秩零时答案为零，零列只能取零次，下文取正秩并删去零列。
+
+\law{同点张成}{在同一位置与评分处加入原有列的线性组合，把新生成元代入旧生成元的外代数。逐旧次数分解只产生多项式个同分项，除以 $n$ 后代价消失。再用凸性可在同一列的凸包内补点。}
+\law{次模性}{把两表置于 $V\oplus V$，剪切 $(a,b)\mapsto(a+b,b)$，在公共输入恢复两份原列。若公共输入张成 $V$，在并表与交表的非零次数中，交表已经占满第二分量。故其余混合列中的第二分量不起作用，得到第 2 页所需的次模性。}
+
+独立直和的行列式在固定次数下相乘至多差一个常号，最大评分相加。当每列都在同一线段上时，只需留一组基。因此 (1) 的增量为 $r\Phi_1(S)$，其中下标 $1$ 表示秩一。
+
+\sect{从二项式直接指定积分}
+取旋转不变向量 $Z$，每个单位投影的尾概率为 $(1+e^u)^{-1}$。可按 A 取 $Z=G(2\sum_{j\ge1}\xi_j/j^2)^{1/2}$，其中标准高斯 $G$ 与各个均值一的独立指数变量相互独立。令 $\Lambda h=\E h(Z,1)$。对 $S=[0,(x,t)]$、$a=\norm{x}>0$，两个输入按补集配对，秩为 $\binom nk$，故
+\[
+ \Phi_1(S)=\lim_n\frac an\ln\max_k\binom nk e^{kt/a}
+         =a\ln(1+e^{t/a})=\E(x\cdot Z+t)_+ .
+\]
+中间用二项式和，末项积分尾概率。$a=0$ 时两边都是 $t_+$。
+
+\law{消去赤道}{上半球支撑序等价于包含在另一凸体加竖直向下射线内，故由评分单调性可比较价格。对 $u=(v,\tau)$、$\tau\ge0$，取 $\chi=\min(1,R\tau)$、$C=\|h_K\|_\infty$。函数 $\chi h_K\pm(1-\chi)C$ 在赤道为常数，可向下偶延拓。用第 3 页的线段逼近和消去引理夹住 $\Phi_1(K)$。径向归一化 $(Z,1)$ 所得测度以 $\|(Z,1)\|$ 加权，有限且赤道质量为零。令 $R\to\infty$ 即得 $\Phi_1(K)=\Lambda h_K$。}
+\note{分布的角色}{二点公式同时验证所有方向的线段价格。直接代入一个已知分布，再作支撑函数比较即可，无须先构造依赖于 $K$ 的支撑测度。积分公式须在所有点上共用同一个 $Z$。}
+\where{\as{7573}{7584}{A 齐次化}\sep\as{7592}{7648}{列规则}\sep\as{7707}{7735}{二点与单调性}\sep\as{7788}{7808}{分布构造}}
+
+\start{7}{三\quad / \quad X02}{在每个高度只读取一个子空间的秩}
+现在把秩一积分提升到任意秩。沿用 A 的阈值构造。第 2、6 页已在原谱上给出全部所需性质，因而可以跳过原文对谱取两端缩放极限的步骤。
+
+\sect{把所有下包络同时变成支撑函数}
+令 $J=[s]$，$u=(Z,1)$。在位置与评分的空间中取
+\[
+ Q=\sum_{i<j}[b_i,b_j],\quad h_i=h_Q+b_i\cdot u,\qquad
+ \ell_S=\min_{i\in S}h_i\quad(\varnothing\ne S\subseteq J).
+\]
+把 $u$ 暂取为任意法向。$\ell_S$ 是多面体 $D_S$ 的支撑函数。事实上，把 $S$ 内线性值从小到大排列，所有内部两两最大值之和再加最小值，所得权重依次为 $1,1,2,\ldots,|S|-1$（单点直接成立）。由重排不等式，这是有限个线性函数的最大值。其余线段的贡献不变。
+
+\sect{两种背景给出完全相同的增量}
+从 $D_J$ 上供应整个 $V$ 开始。按逆包含次序，在 $D_S$ 上供应 $L_S=\mathrm{span}\{v_i:i\in S\}$。用同点张成规则，最终正好等价于在 $Q+b_i$ 上供应 $v_i$。
+
+加入 $S$ 时，由次模性，实际增量夹在以下两种背景的增量之间。两者都保留 $D_J$ 上的 $V$。较小的背景只在严格超集的多面体上保留 $L_S$，较大的背景在所有已处理多面体上供应 $V$。把 $L_S$ 的基延成 $V$ 的基，两次计算都只改变前 $\dim L_S$ 条独立基线。由第 6 页得增量
+\[
+  \dim L_S\,\E(\ell_S-g)_+,\qquad
+  g=\max_{T\supsetneq S}\ell_T\quad\text{或}\quad
+  g=\max_{T\ \text{已处理}}\ell_T .
+\]
+对任一已处理的不可比 $T$，有 $\min(\ell_T,\ell_S)=\ell_{T\cup S}$。因此两种正部逐方向相等，且正好是超水平集 $\{i:h_i\ge z\}$ 等于 $S$ 的高度区间长度。
+
+\law{求和}{加上起始项 $r\ell_J$，逐高度累加秩，由贪心选基恰得最大基权。每个基恰含 $r$ 列，两边消去 $r\Phi_1(Q)$，结论为
+\[
+             F=\E\max_{B\text{ 为列基}}\sum_{i\in B}(t_i+x_i\cdot Z).
+\]}
+\sect{用哪一组入选概率？}
+记 $P_m(k)=P_x(T_m(k))$。在非零分量上，把所有 $(k/m,a)$、$0\le a\le P_m(k)/m$ 的闭包记为 $C$。它由 (2) 的积下界及按任意比例重复拼接而凸，由第 5 页在 $t=0$ 的界而紧。故 $F(t)=\max_C(a+t\cdot p)$，其关于 $t$ 的次微分正好是取等面在 $p$ 上的投影（由支撑函数的次梯度公式）。每个 $p\in\partial F(t)$ 都可由渐近最优的次数比实现，重复各分量 $n$ 次还可使长度为 $n$ 的倍数。特别地，对随机权重按固定次序破平局，最优基的平均示性向量即为可用的 $p$，因为它给出 $F$ 的支撑仿射函数。
+\where{\as{7810}{7854}{A 阈值多面体}\sep\as{7856}{7916}{秩增量}\sep\goto{2}{共同增量}\sep\goto{6}{秩一公式}}
+
+\start{8}{三\quad / \quad X02}{用二项熵把对数首项减半}
+固定长度 $n$。任取 $p\in\partial F(t)$ 和第 5 页的 $d$ 个单射投影坐标 $I$。令 $A_n(a)=P_n(a)+t\cdot a$，$\mathsf H$ 为自然对数熵。令 $\mathcal Q_n(p)$ 为可行次数上的分布 $q$，要求每个边缘 $q_i=\mathrm{Bin}(n,p_i)$。本页证明
+\[
+ nF\le\max_{q\in\mathcal Q_n(p)}\Big\{\E_q A_n+\Delta\mathsf H(q)\Big\},
+ \qquad
+ 0\le nF-M_n\le\Delta\sum_{i\in I}\mathsf H(\mathrm{Bin}(n,p_i)).       \tag{4}
+\]
+第二式来自 $\mathsf H(q)=\mathsf H(q_I)\le\sum_{i\in I}\mathsf H(q_i)$。下面只用分块，允许位置重合。$\Delta=0$ 时直接从最优基的混合中独立抽取 $n$ 次即可。
+
+\sect{先做逐行投影，再按联合频率计数}
+取第 7 页的渐近最优分量，长度 $N=jn$，次数 $k$，使 $p'=k/N\to p$。随机排列颜色再分 $j$ 块。对固定支撑项，第 $i$ 行块次数的分布是 $j$ 个独立的 $\mathrm{Bin}(n,p'_i)$ 条件于总和等于 $k_i$，因为该行是均匀的 $k_i$ 元子集。条件事件取在众数，概率至少 $1/(N+1)$。
+
+保留每行块次数经验分布与相应二项分布逐项相差至多 $\eta>0$ 的坐标。这是各腿坐标投影的积。在条件化前对各频率用 Hoeffding 界，条件化后任一固定支撑项被删的概率至多
+\[
+                   2s(n+1)(N+1)e^{-2j\eta^2}.
+\]
+支撑至多 $2^{sjn}$ 项。独立选 $L$ 次排列，令 $2L\eta^2>sn\ln2$，则对充分大 $j$ 存在覆盖。容斥把原张量写成至多 $2^L$ 项，任一交都是其中一次投影的再限制。颜色置换只带来全局符号 $(\operatorname{sgn}\pi)^r$ 和各腿把 $\pi S_i$ 排序的局部符号，故任意特征都有效。
+
+对一次投影，把 $j$ 个块的次数向量按联合经验分布 $q$ 分组。类型仅有 $(j+1)^{O_n(1)}$ 种。每类有至多 $\exp(j\mathsf H(q))$ 张表，每张表的带评分谱价恰为 $j\E_q A_n$。用普通和界，除以 $j$，覆盖和类型数的费用消失。先令 $j\to\infty$，再令 $\eta\downarrow0$，由有限单纯形紧性及熵连续性，极限边缘恰为指定的二项分布，得到 (4)。
+
+\note{显式上界}{给每个二项变量加独立的单位区间均匀噪声，微分熵等于原熵，方差至多 $n/4+1/12$。由高斯最大熵，$nF-M_n\le \frac{d\Delta}{2}\ln\!\big(2\pi e(n/4+1/12)\big)$。若 $p_i=0$ 或 $1$，该坐标的实际熵费用为零。}
+\law{两种公式的关系}{当 $\Delta>0$，记 $\pi_n=z_n/Z_n$。把 (4) 的第一项改写为
+\[
+ nF\le\Delta\ln Z_n-\Delta\min_{q\in\mathcal Q_n(p)}
+            D_{\rm KL}(q\Vert\pi_n).
+\]
+相对熵项恰好量出指定边缘分布对第 5 页总和界的改进。只在概率向量上施加约束，未要求给定视角下各列的选择相互独立。}
+\where{\as{7537}{7571}{A 原分块界}\sep\goto{5}{基本记号}\sep\goto{13}{达到首项的例子}}
+
+\start{9}{四\quad / \quad N04}{平方距离的余项与中心对称配置}
+保留 E 的测地谱扩张、切向射线和欧氏扇形引理。令 $m=[x,y]_s$，$\lambda=1-s$，$\mu=s$，$0<s<1$。将从 $m$ 到 $x,y,z$ 的三条线段在 $m$ 处放大，记单位参数处为 $X,Y,Z$，切向距离记为 $D$。同参数距离与参数之比单调，故 $D(X,Z)\le d(x,z)$，其余同理。
+
+\sect{直接取任意分点}
+写 $a=D(X,tZ),\ b=D(Y,tZ),\ l=d(x,y)$。由两片欧氏扇形的余弦公式及加权平方恒等式，
+\[
+ \lambda\mu l^2+c t+t^2d(m,z)^2
+   =\lambda a^2+\mu b^2=\lambda\mu(a+b)^2+(\lambda a-\mu b)^2.
+\]
+右端至少是 $\lambda\mu l^2$，因为 $a+b\ge D(X,Y)=l$。看 $t=0$ 的右导数即得 $c\ge0$。平方距离凸性不等式的差恰为
+\[
+\begin{aligned}
+ &\lambda d(x,z)^2+\mu d(y,z)^2-\lambda\mu l^2-d(m,z)^2\\
+ &\quad=c+\lambda\big(d(x,z)^2-D(X,Z)^2\big)
+           +\mu\big(d(y,z)^2-D(Y,Z)^2\big)\ge0.                       
+\end{aligned}\tag{5}
+\]
+当 $0<s<1$ 时，取等迫使两条距离比在 $(0,1]$ 上恒定，因此原来的两片扇形也是欧氏的。零长射线允许退化。端点处 (5) 恒取等，不能推出另一片扇形的刚性。
+
+\sect{从立方体推广到中心对称的有限点集}
+设欧氏有限集 $S=-S$ 等距嵌入上述空间，沿用字母表示像。取一对对径点的中点 $o$。由 (5) 对每对 $\pm z$ 有 $d(o,\pm z)\le |z|$，三角不等式迫使等号，故 $o$ 是公共中点。
+
+插入 $p=(x+y)/2$ 的测地中点像 $P$。在 $x,-x$ 上以 $y$ 测试，(5) 取等，故扇形给 $d(P,o)=|p|$。在 $x,y$ 上测试 $\pm z$ 得 $d(P,\pm z)^2\le|p\mp z|^2$。在 $z,-z$ 上测试 $P$ 得两式之和的反向界，故逐项取等。
+
+同法加入 $-p$ 的像 $P'$。对 $P,x,-y,P'$ 用 E 的四边形不等式。模型中这是平行四边形，其余五距已知，故 $d(P,P')\ge 2|p|$，经 $o$ 得反向。反复成对补中点，在完备化中等距延拓到凸包。每个有限凸组合也可经有限次测地插值得到，故像仍在原测地空间中。
+\note{延拓的唯一性}{每个新中点均由旧点确定。两种表达若代表同一欧氏点，等距性给出距离零。完备化中的连续延拓保留已给端点间的测地线段，可先用二进分点核对，再取极限。立方体和任意中心对称多面体由此共用一个证明。}
+\where{\es{curvature}{184}{205}{E 扇形及放大}\sep\es{curvature}{207}{229}{平方距离与四边形}\sep\es{curvature}{231}{241}{矩形和立方体}}
+
+\start{10}{五\quad / \quad A01}{用等距嵌入补回缺失的维数}
+取正整数 $r,h,k$。设实矩阵 $Y$ 的支撑是 $r$ 个 $h\times k$ 满矩形，行集彼此不交，列集彼此不交，每个非零元为 $\pm1$。若
+\[
+ Y=Z+G+E,\quad Z\in D^{-b}\Z,\quad G\in D^q\Z,\quad
+ \F E\le\epsilon\F Y,\quad R=\operatorname{rank} Z ,
+\]
+格条件逐坐标成立，$D\ge2,b\ge0,q\ge1$ 均为整数，$0\le\epsilon<1$，则
+\[
+ \boxed{\quad \frac Rr\ge
+ \frac{(1-\epsilon^2)(q-\log_D 2)+\log_D(2/(1+\epsilon))}{q+b}.\quad}   \tag{6}
+\]
+右边恒正。任意符号下 $r$ 仅指矩形数。共享指标乘积及无符号有限阿贝尔子群码张量的切割正好给出这种分块，且此时 $r$ 等于切割秩。
+
+\sect{在一个单位块上做体积比较}
+从每个矩形独立均匀地选一行一列。连同非对角位置，每个可选矩阵元入选概率为 $1/(hk)$。因 $\F Y^2=rhk$，存在一次选择，经行符号调整得到 $I=B+E_0$，$B=Z_0+G_0$，$\F{E_0}^2\le\epsilon^2 r$。
+
+令 $s=\operatorname{rank}B$，$P$ 是行空间的正交投影。把 $B$ 与一个等距嵌入一同补齐，
+\[
+ T=\binom{B}{2(I-P)},\qquad J=\binom{P}{I-P},\qquad J^*J=I .
+\]
+因为 $B=BP$，有 $\F{T-J}^2=\F{B-P}^2+r-s=\F{B-I}^2$。特别地 $r-s\le\epsilon^2r$。在行空间与核上分别求体积，由 Cauchy--Binet 公式及列长的均方界，
+\[
+ 2^{r-s}\left(\sum_{|I'|=|J'|=s}\det(B_{I'J'})^2\right)^{1/2}
+   =\sqrt{\det(T^*T)}\le(\F T/\sqrt r)^r\le(1+\epsilon)^r .
+\]
+非零 $s$ 阶子式按列展开，每个非零项至多有 $R$ 列取自 $Z_0$，故属于 $D^{qs-(q+b)R}\Z$。代入上式，用 $q\ge\log_D2$ 得 (6)。
+
+\note{为什么补成二}{核上的零映射到单位映射相距一，改为二倍单位映射后距离不变，却为每个缺失方向补回因子二。$D=2,q=1$ 时，正下界正是 $\log_2(2/(1+\epsilon))/(1+b)$。}
+\law{码的矩形从哪里来}{把子群 $C\subseteq L\times K$ 的两侧投影分别模掉 $C\cap L$ 和 $C\cap K$（自然嵌入）。同一左陪集对应唯一右陪集，且每对对应陪集的直积都在 $C$ 中。故所有矩形一样大。任意改符号后仍能抽到带符号的单位块，但矩形内部的秩可以上升。}
+\where{\as{457}{520}{A 近似切割秩}\sep\as{7023}{7055}{码的切割}\sep\goto{11}{多层与整数情形}}
+
+\start{11}{五\quad / \quad A01、F03}{多层整除共用一个子式}
+在上一页选定的单位块上，设 $B=\sum_i A_i$，其中 $A_i\in a_i\Z$ 逐坐标成立，$a_i$ 为正有理数，$r_i$ 为相应整块矩阵的秩上界。取包含全部分母素因子的有限素数集 $\mathcal S$，记 $q_{pi}=v_p(a_i)$。任取实阈值 $\tau_p$，令
+\[
+ U=\sum_{p\in\mathcal S}\tau_p\ln p,\qquad
+ C_i=\sum_{p\in\mathcal S}(\tau_p-q_{pi})_+\ln p .
+\]
+逐素数考察同一个非零 $s$ 阶子式 $m$。按列展开，每个非零项用第 $i$ 层至多 $r_i$ 次。由赋值的非阿基米德性，
+\[
+ v_p(m)\ge s\tau_p-\sum_i r_i(\tau_p-q_{pi})_+,\qquad
+ \ln|m|\ge sU-\sum_i r_i C_i .
+\]
+第二式只需集合外的赋值非负。各素数不必有同一个最小赋值项。将此式代入第 10 页的体积界，按 $U-\ln2$ 的符号选取缺失维数的端点即得
+\[
+ \boxed{\ \sum_i (r_i/r)C_i\ge U-\ln(1+\epsilon)
+                                 -\epsilon^2(U-\ln2)_+.\ }           \tag{7}
+\]
+取 $p\mid D$，$\tau_p=qv_p(D)$，两层 $D^{-b},D^q$ 就回到 (6)。
+
+\law{格稀疏时的补充}{在 (6) 中每个非零误差绝对值至少 $D^{-b}$。删去单位块中含误差的行及相应的列，至多删 $D^{2b}\epsilon^2r$ 个指标。余下 $Z_0=I-G_0$ 为整数矩阵，模任意 $p\mid D$ 是单位阵。故另有 $R\ge r(1-D^{2b}\epsilon^2)$。对 $b=0$ 此界取上整后可达，例为单位阵中恰删掉 $\lfloor\epsilon^2r\rfloor$ 个对角元，取 $G=0$。}
+
+\sect{多项修正的熵端点也能直接代入}
+回到以比特计的分块估计。令 $p$ 为频率向量，$\bit$ 为二进制熵。主项占比 $p_0$，修正项满足 $p_i\le u_i$，$u_0=1-\sum_{i>0}u_i>0$。若宽度 $W$ 和超额费用 $K_i$ 非负，则
+\[
+ \frac{W\bit(p)+\sum_{i>0}p_i K_i}{p_0}
+ \le W\log_2\frac1{u_0}+\sum_{i>0}\frac{p_i}{p_0}
+       \left(K_i+W\log_2\frac1{u_i}\right)
+ \le\frac{W\bit(u)+\sum_{i>0}u_i K_i}{u_0}.
+\]
+先删去零预算项。第一步是相对熵非负，第二步只用 $p_0\ge u_0$。同时得到任意有限层的结论，无须分别对各比例求导。
+\where{\as{490}{519}{A 子式}\sep\as{2313}{2336}{A 熵端点}\sep\rr{tensor-transfer}{10}{前稿中的三项情形}}
+
+\start{12}{六\quad / \quad A03}{把两次展开合成一个截断公式}
+本页局部采用 A 的记号。整数张量 $Z=A+N$，$D^h$ 同时清掉 $A,N$ 的分母。固定原幂长 $n$、重复次数 $b$ 及整除目标 $D^m$，$m=\lceil Mnb\rceil$。原文在一条分支上留下 $D^d U\otimes N^{\otimes l}$，$U$ 为整数张量。困难在于 $d$ 很大时，$N$ 的小范数已不足以抵消费用。
+
+\sect{一个恒等式同时给出进度与重数}
+置 $F(t)=(N+tA)^{\otimes l}$，用 $[t^j]$ 表示取系数。若 $r\ge1$ 且 $d\ge m+h(r-1)$，则逐坐标有
+\[
+ D^d U\otimes N^{\otimes l}
+ \equiv (-1)^r D^d U\otimes
+       \sum_{j=r}^l\binom{j-1}{r-1}[t^j]F(t)\pmod {D^m\Z}.          \tag{8}
+\]
+这是有理数模加法子群的同余。对 $F(1+z)=(Z+zA)^{\otimes l}$，次数 $i<r$ 的系数乘上 $D^d$ 后均在目标格内。在 $z=-1$ 处只需保留高次部分。回到 $F(t)$，每个 $j\ge r$ 的系数得到的整数倍数恰为
+\[
+                \sum_{i=r}^j(-1)^i\binom ji=(-1)^r\binom{j-1}{r-1}.
+\]
+例如 $r=2$ 时，一次保留所有至少两个 $A$ 的位置集，大小 $j$ 的集合出现 $j-1$ 次。$l<r$ 时右边为空，整支已经落入目标格。
+
+\sect{不再记录反复经过中间张量的路径}
+按原文取 $R=\lceil4+4h/n+4/\delta\rceil$，$r=\lceil b/R\rceil$，在 $d>(M+2)nb$ 的高分支上，$h(r-1)\le nb/4$，足以使用 (8)。每次至少 $r$ 个新位置转为 $A$，送入原有的成批比较，故至多返回 $R$ 次。
+
+固定最初的数位及 $A,N$ 选择。给每个尚未处理的位置记录它在哪一次转为 $A$，或永不转。把整数倍数作为重复项保留，一次转入 $j$ 个位置只需至多 $2^j$ 种标记。因而仅就返回步骤，含重数的终止记录至多 $(1+2R)^b$ 种。另记停止轮次至多再乘 $\min(R,b)+1\le 2^b$。每位置费用至多 $\log_2(2+h)+O_\delta(1)$，且不放大单项的映射高度。
+
+\note{保留的损失}{系数截断替换的是高分支的两次展开及其计数。初始数位、成批比较、范数分支和舍入仍用 A。没有消除原文的对数分母损失。}
+\where{\as{1483}{1511}{A 损失与反例}\sep\as{1623}{1665}{参数和分支}\sep\as{1666}{1694}{原重复展开及舍入}}
+
+\start{13}{对照\quad / \quad 依赖与核验}{哪些估计已经消去？}
+\law{G04 与 X02}{第 2 页的共同增量不依赖一般谱的齐次性。第 3 页把刚性问题归为同一半空间判别。第 4 页用平方权的零集替换无三项等差集构造，依赖 E 的复制命题及谱测地凸性。第 6 页绕开逐凸体选择支撑测度的论证，保留 A 的外代数代入、剪切与logistic 分布的高斯混合构造。第 7 页按原文的阈值多面体提升到高秩。}
+\law{有限长度}{第 5 页的 (2)、(3) 与第 8 页的随机覆盖不依赖第 7 页的期望公式。只需第 7 页末的凸性论证就能使用全部次梯度。也可直接沿最优次数取子列极限，得到某个 $p$ 的界。有限 $n$ 下可将 (3)、(4) 取小。}
+
+\sect{半系数为何不能统一降低}
+取距离 $a>0$、同分的两个非零秩一列，评分归零。此时 $d=1$、$\Delta=a$，且
+\[
+   nF-M_n=a\ln\frac{2^n}{\binom n{\lfloor n/2\rfloor}}
+          =\frac a2\ln n+\frac a2\ln(\pi/2)+o(1).
+\]
+首个等号来自补集配对，第二个来自 Stirling 公式。取 $d$ 个这样的独立对，每对都用相同的两个位置，列分别为标准基的两份副本。基多面体是 $d$ 个线段之积，宽度仍为 $a$，固定次数的分量按独立对分解，最大值相加。因此每个正整数 $d$ 的首项都可达。回到 $d=1$ 的两列例，(4) 中 $q$ 唯一，链式法则给 $\E\ln\binom nK+\mathsf H(K)=n\ln2$，$K\sim\mathrm{Bin}(n,1/2)$。
+
+\law{边缘与联合}{即使所有列仍在相同的两个位置，当 $d>1$ 时 (4) 中的联合分布也未必唯一。每对的次数都可取 $(K,n-K)$。各对既可以共用一个 $K$，也可以独立抽取。边缘条件本身不规定相关性。}
+\law{N04}{第 9 页把远处射线的极限与二进分点迭代换成一个平方恒等式。仍依赖原文的谱扩张与扇形刚性。中心对称配置的延拓只针对已知全部两两距离的点集。}
+\law{A01、F03、A03}{第 10--11 页的一次体积比较给出单切割的实秩下界，无法直接推出一般张量上的相容谱下界。第 11 页的交叉熵只处理分量上限。第 12 页只替换高整除分支。}
+
+\note{核验范围}{配套 \texttt{check\_identities.py} 用整数与有理数检查平方权、二项峰值、两素数的子式体积和截断系数。脚本不证明极限定理。本文为研读推导，未作首创性判断或形式化认证。}
+\where{\href{https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15}{OpenAI Math @ 0364b3e06d1c}\sep\rr{theory-map}{1}{原清单}\sep\goto{1}{目录}}
+
+\end{document}
