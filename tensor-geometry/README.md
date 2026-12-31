@@ -1,6 +1,6 @@
 # 张量几何｜从共享指标到算术逼近
 
-两篇文章共用一个问题。若同一个指标要在几个位置同时出现，局部线性操作需要多少线长？第二篇允许实范数误差和整除误差同时出现。
+本科导论与原综述合读 E、A 两篇文章。它们共用一个问题。若同一个指标要在几个位置同时出现，局部线性操作需要多少线长？第二篇允许实范数误差和整除误差同时出现。
 
 ## 本科生从这里开始
 
@@ -16,7 +16,24 @@
 
 第四题可在阅读原综述第 3 页的阿贝尔码公式之后完成。题册和逐题详解仍独立存放。导论的插图使用 TikZ。
 
-## 研读版本
+## 算术张量几何的结论与证明路线
+
+[算术张量几何概述](lecture/atg.pdf) · [XeLaTeX 源稿](lecture/atg.tex) · [续读记录与原文索引](raw/atg.md)
+
+这份 12 页概述可以单独阅读。先看第 1 页的依赖图，再根据所关心的应用选择路线。第 12 页可按篇名回查原文。各页的「原文定位」链接指向 [OpenAI Math 的固定版本](https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15)。
+
+| 页码 | 要回答的问题 | 原文入口 |
+| --- | --- | --- |
+| 2–3 | 共享一个指标的代价如何确定？双误差下界与维数归纳如何配合？ | [E](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)、[A](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) |
+| 4 | 如何用域迹合并不同赋值下的近似？怎样用于调节子秩？ | [A §16](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5931-L5957)、[L](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf) |
+| 5–7 | 怎样同时比较一组测试？周期关系何以沿群轨道传播？ | [H](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)、[M](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf) 及超越性应用 |
+| 8 | 位置测试怎样约束 abc 三元组？怎样由素数和估计排除零点？ | [D](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/paper.pdf)、[V](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf)、[R](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf) |
+| 9–10 | 数域和尺度变化时如何共用局部分布？窗口公式怎样导出高度限制？ | [S](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)、[W](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf)、[F](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf)、[B](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf) |
+| 11–12 | 哪些工具可单独使用？哪些结论列入了 Lean 目标？ | [发布方的范围说明](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs)及 20 篇原文索引 |
+
+概述按预印本陈述结论，区分直接调用的定理与沿用的证明思路。续读记录列出版本、定理定位和算例，保留[初读讨论](raw/discussion.md)以及原有导论、综述和教学材料。
+
+## 本科导论与原综述的研读版本
 
 | 记号 | OpenAI Math Release 预印本 | 版本 | 源码入口 |
 | --- | --- | --- | --- |
@@ -39,4 +56,4 @@
 
 [讲义源稿](lecture/guide.tex) · [题册源稿](teaching/problems.tex) · [解答源稿](teaching/solutions.tex)
 
-在各自目录用 XeLaTeX 编译对应源稿两次。中文字体为 Noto Serif CJK SC，可将导言区字体名替换为本机已安装的中文字体。
+在各自目录用 XeLaTeX 编译对应源稿两次。中文字体为 Noto Serif CJK SC，ATG 概述还使用 Noto Sans CJK SC、Latin Modern Sans 和 Latin Modern Mono。可将导言区字体名替换为本机已安装的对应字体。

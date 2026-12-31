@@ -1,0 +1,468 @@
+% !TeX program = xelatex
+% 在 lecture 目录中执行两次 xelatex atg.tex。插图由 TikZ 绘制。
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,graphicx,booktabs,tabularx}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=30pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\definecolor{ink}{HTML}{172E3A}
+\definecolor{sea}{HTML}{086A69}
+\definecolor{accent}{HTML}{A44526}
+\definecolor{muted}{HTML}{50646F}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{light}{HTML}{F2F5F6}
+\definecolor{linecol}{HTML}{BED0CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={算术张量几何：从共享指标到跨赋值比较},
+  pdfsubject={OpenAI Math 预印本的结论、依赖关系与证明策略},
+  pdfauthor={Reading · 张量几何},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\folio}{\ifnum\value{page}<10 0\fi\thepage}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\textbf{READING}\quad / \quad 张量几何}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\hyperlink{pg1}{总图}\quad / \quad\hyperlink{pg12}{原文索引}}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}算术张量几何\quad · \quad OpenAI Math 研读}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\folio}\enspace{\color{linecol}/}\enspace 12}
+\renewcommand{\headrule}{{\color{linecol}\hrule height .45pt width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.26}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\txt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\sect}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{sea}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\smalltext}{\sffamily\fontsize{9.5}{14.8}\selectfont}
+\newcommand{\goto}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\start}[3]{\ifnum#1>1\clearpage\fi
+  \hypertarget{pg#1}{}\bookmark[dest=pg#1,level=0]{#3}%
+  {\sffamily\bfseries\color{accent}\fontsize{10}{14}\selectfont #2\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{21}{28}\selectfont #3\par}\nobreak\vspace{1pt}}
+\newcommand{\note}[2]{\par\addvspace{8pt}\begingroup
+  \setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.4}{16.5}\selectfont\key{#1}\enspace #2}}\par\endgroup}
+\newcommand{\where}[1]{\par\vfill\begingroup\color{linecol}\hrule height .5pt
+ \vspace{4pt}{\smalltext\color{muted}\textbf{原文定位}\enspace #1\par}\endgroup}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}\newcommand{\PP}{\mathcal P}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rev}{0364b3e06d1c3b91010358658966a9ae79491f15}
+\newcommand{\base}{https://github.com/openai/math/blob/\rev}
+\def\pathE{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+\def\pathA{preprints/Arithmetic-tensor-geometry-December-11-2026}
+\def\pathH{preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}
+\def\pathM{preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}
+\def\pathC{preprints/Schanuels-conjecture-December-11-2026}
+\def\pathZ{preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026}
+\def\pathT{preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026}
+\def\pathL{preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026}
+\def\pathP{preprints/The-p-adic-Schanuel-conjecture-December-11-2026}
+\def\pathD{preprints/The-abc-conjecture-December-11-2026}
+\def\pathV{preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}
+\def\pathI{preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026}
+\def\pathR{preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}
+\def\pathS{preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}
+\def\pathW{preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}
+\def\pathF{preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}
+\def\pathB{preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}
+\def\pathX{preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}
+\def\pathU{preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026}
+\def\pathY{preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026}
+\newcommand{\paperpath}[1]{\csname path#1\endcsname}
+\newcommand{\source}[4]{\href{\base/\paperpath{#1}/build/main.tex\#L#2-L#3}{#4}}
+\newcommand{\euclid}[1]{\href{\base/\pathE/build/intro.tex\#L25-L63}{#1}}
+\newcommand{\pdfref}[2]{\href{\base/\paperpath{#1}/paper.pdf}{#2}}
+\newcommand{\lean}[1]{\href{\base/lean/docs/#1.md}{#1}}
+\newcommand{\sep}{\enspace{\color{linecol}\textbar}\enspace}
+\tikzset{flow/.style={-{Stealth[length=2.0mm,width=1.55mm]},line width=.78pt,draw=sea},
+  aux/.style={draw=muted,line width=.7pt,densely dashed,-{Stealth[length=1.8mm]}},
+  box/.style={rectangle,rounded corners=1.2mm,fill=mist,align=center,
+  font=\sffamily\fontsize{10}{14}\selectfont,minimum height=14mm,inner sep=1.5mm},
+  major/.style={box,fill=sea,text=white},
+  smallbox/.style={box,fill=light,font=\sffamily\fontsize{9.4}{13}\selectfont}}
+\begin{document}
+\color{ink}
+
+\start{1}{专题概述\quad / \quad ARITHMETIC TENSOR GEOMETRY}{算术张量几何}
+{\sffamily\fontsize{15}{20}\selectfont 从共享指标到跨赋值比较\par}
+\vspace{3pt}
+把同一个比特交给单位正三角形的两个顶点，几何代价为 $1$。再让第三个顶点也读到它，代价变成 $3/2$。如果某个代数张量在一个嵌入下实现了三方共享，在许多其他地方却只需两方传递，这半个单位的差额能否一直保留？
+
+ATG 给出两种比较办法。第一种把不同地方的近似合进一次域迹，用双误差下界排除过大的差额。第二种给每个地方构造局部泛函，用张量的高度控制所有地方的期望损失。后一种办法还能同时比较一组测试。
+
+\sect{结论之间怎样衔接}
+\centered{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box,minimum width=68mm] (e) at (36,0) {\textbf{E 1.1、5.3}\quad 欧氏谱几何\\共享代价由平均宽度决定};
+  \node[box,minimum width=68mm] (a) at (123,0) {\textbf{A 5.8}\quad 模谱平坦空间\\允许两种误差后仍能实现欧氏距离};
+  \draw[aux] (e)--node[above,font=\sffamily\scriptsize,ink]{方法} (a);
+  \node[major,minimum width=68mm] (b) at (36,-25) {\textbf{A 8.1、1.1}\quad 双误差下界\\限制共享指标能节省的代价};
+  \node[major,minimum width=68mm] (h) at (123,-25) {\textbf{H A.1}\quad 阿代尔比较\\局部损失之和受全局高度控制};
+  \draw[flow] (e)--(b); \draw[flow](a.south)--(h.north);
+  \draw[flow] (a.south west) -- (b.north east);
+  \node[smallbox,minimum width=68mm] (l) at (36,-51) {\textbf{A §16}\quad 域迹与转移\\\textbf{L} 用双误差界研究代数数的 $p$ 进对数};
+  \draw[flow](b)--(l);
+  \node[smallbox,minimum width=68mm] (hh) at (123,-51) {\textbf{H H.1、M §5--7}\quad 过滤与周期\\轨道、消失阶与超越次数};
+  \draw[flow](h)--(hh);
+  \node[smallbox,minimum width=68mm] (d) at (36,-77) {\textbf{D、V、R}\quad 由局部比较导出的估计\\丢番图高度与素数和估计};
+  \node[smallbox,minimum width=68mm] (s) at (123,-77) {\textbf{S 1.3}\quad 跨数域、跨尺度的比较\\频率窗口与绝对谱高度};
+  \draw[flow] (h.west)--(79.5,-25) |- (d.east);
+  \draw[flow] (h.east)--(159,-25) |- (s.east);
+\end{tikzpicture}}
+{\smalltext\color{muted}实线表示下游论证使用的输入，沿线省略了中间引理。虚线表示方法的延伸。字母是篇名代号，数字或字母编号沿用原文。\goto{3}{第 3 页}单列维数归纳内部的逻辑次序。\par}
+\vspace{3pt}
+\key{按问题选读}\quad \goto{2}{共享与误差 2--3}\sep\goto{4}{域迹 4}\sep\goto{5}{阿代尔比较 5}\sep\goto{6}{周期 6--7}\par
+\hspace*{5.8em}\goto{8}{高度与素数 8}\sep\goto{9}{同时比较 9--10}\sep\goto{11}{后续与核验 11}\sep\goto{12}{文献 12}
+\note{两条路径在何处交会？}{对 $p$ 进 Schanuel 问题，若指数值全都代数，L 的域迹论证已足够。一般情形下，P 还用 H 的局部泛函比较不同标记下的长度。见\goto{4}{第 4 页}和\goto{7}{第 7 页}。}
+\vfill
+{\smalltext\color{muted}本文按 OpenAI Math 预印本重排论证。定理归于相应稿件，依赖图与算例说明由本文整理。各稿的形式化范围不同，本文未独立复核所有证明。\par}
+
+\start{2}{几何起点\quad / \quad E 1.1、5.3 \quad A 1.1、推论 1.2}{共享一个指标，为什么要看凸包？}
+在有限点集 $S$ 上，给每个点分配一个向量空间。同一点的指标可以合并并一起做线性变换，各点分别变换称为\txt{张量限制}。对非空 $I\subseteq S$，让各点记录同一个 $d$ 元标记，得到对角张量
+\[
+ D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j^{(x)},\qquad
+ Y=\bigotimes_\nu D_{I_\nu}(d_\nu).
+\]
+其余点补一维因子。$Y$ 中各标记独立，支撑可以重叠。两点共享的标记称为一条线。第 2--4 页采用二进对数，代价单位与一条单位长的二元线相同。
+
+\sect{欧氏距离决定了所有共享标记的代价}
+谱点沿限制不增，对张量积乘法，对每个点都分块的直和加法。E 构造相容的谱点，对直径为正的 $S$ 取 $H=W(S)\log_2\varphi_S$，其中 $\varphi_S$ 是该点集的谱点。只要在整个欧氏空间上相容，且每条二元线的值等于其长度，共享标记的值就被确定为
+\[
+ H(Y)=w(Y)=\sum_\nu W(I_\nu)\log_2 d_\nu,\qquad
+ W(I)=\sqrt{2\pi}\,\EE_g\max_{x\in I}\langle g,x\rangle .
+\]
+$g$ 是标准高斯向量。平面上 $W$ 等于凸包半周长，线段取长度，单点取零。
+\centered{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+ \draw[sea,line width=1.4pt] (10,0)--(40,0);
+ \fill[mist] (69,0)--(99,0)--(84,25.98)--cycle;
+ \draw[sea,line width=1pt] (69,0)--(99,0)--(84,25.98)--cycle;
+ \foreach \x in {10,40,69,99}{\fill[ink](\x,0) circle (.95);}
+ \fill[accent](84,25.98) circle (1.1);
+ \node[muted] at (25,6) {同一个比特};
+ \node[ink] at (25,-6) {两点共享\quad $1$};
+ \node[ink] at (84,-6) {三点共享\quad $3/2$};
+ \node[accent,align=center] at (132,12) {每份多出 $1/2$\\[2pt]$n$ 份多出 $n/2$};
+ \draw[flow] (47,8) -- (62,8);
+\end{tikzpicture}}
+
+\sect{普通和为什么也能估计}
+在整张平面上，记 $\PP$ 为满足上述定价规则的所有普通复谱系统 $H$ 的逐点上确界。对 $Y$ 它们取值相同，对一般张量未必如此。把 $m$ 项先放在各点互不相交的块里，再把同一点的块映回共同输出空间，便得到
+\[
+ \PP\Big(\sum_{j=1}^m T_j\Big)\le\max_j\PP(T_j)+W(S)\log_2m .
+\]
+\note{对后文的作用}{独立复制 $n$ 次，目标代价乘 $n$。若用 $2^{o(n)}$ 个线网的限制相加，求和只多付 $o(n)$。要把这个比较用于域迹，还须证明两类近似误差造成的损失小于这一线性差额。}
+\where{\euclid{E 定理 1.1}\sep\source{A}{151}{217}{A §1.1 的共享模型}\sep\source{A}{234}{305}{A 定理 1.1、推论 1.2 与求和估计}}
+
+\start{3}{核心下界\quad / \quad A §5--15}{双误差下界如何避开循环论证？}
+令 $Y$ 为第 2 页的共享标记之积。逐项写成
+\[
+ Y=Z+G+L,\qquad Z\in 2^{-b}\Z,\quad G\in 2^q\Z,\qquad b\ge0,\quad q\ge1,
+\]
+其中 $b,q$ 为整数。$G$ 的实范数可以极大，$L$ 只要求相对 Frobenius 范数小。设 $D_Y$ 为全部坐标数，含零项。记
+\[
+ \alpha=\log_2(1+3\|L\|_F/\|Y\|_F),\qquad
+ \beta=\frac b{b+q},\qquad \eta=\alpha+\beta .
+\]
+\key{A 1.1 的平面估计}\quad 当 $\eta<1$ 时，
+\[
+ (1-\eta)\bigl(w(Y)-\PP(Z)\bigr)
+   \le \eta\,\diam(S)\log_2 D_Y+W(S)\log_2 3 .
+\]
+用 $Y^{\otimes n}$ 代替 $Y$，若相对误差及 $b_n/q_n$ 都趋零，右端为 $o(n)$。结合前页的求和估计，单位正三角形上的 $n$ 个共享比特迫使至少一个线网的加权总长达到 $3n/2-o(n)$。这里仍要求项数为 $2^{o(n)}$。
+
+\key{为什么单看矩阵秩不够？} A §1 另举一个三点张量 $U$。它由三条线相加得到，每条线让余下的一点固定取 $e_1$，另两点共享 $j=2,\ldots,d$。它与三方共享张量 $D_S(d)$ 在每种切割下的矩阵秩都等于 $d$。然而前页的求和估计给出 $\PP(U)\le\log_2(d-1)+\tfrac32\log_2 3$，与 $\tfrac32\log_2 d$ 的差可以任意大。
+
+\sect{先固定已经能实现的维数}
+\key{1\quad 定义比较。} A §5 定义 $X\preceq_{\rm M}Y$。对任意 $\epsilon>0$ 和正整数 $c$，在所有充分大的 $n$ 上，用至多 $2^{\epsilon n}$ 份 $Y^{\otimes n}$ 的直和经限制逼近 $X^{\otimes n}$。逐项允许 $2^{cn}$ 的整倍数与至多 $2^{-cn}$ 的小量，限制映射的二进有理系数高度为 $O(n)$。尊重这一比较、又按欧氏距离给线定价的相容谱系统，给出一个\txt{模谱平坦空间}。
+
+\key{2\quad 在 $k$ 维内证下界。} 假定已有 $k$ 维模谱平坦空间。A §§6--8 在格盒内重复放置张量，先合并 $Z+G=Y-L$ 处理小范数尾项，再展开余项检查整除性。精度随体积增长，外露标记只按表面积增长。沿各方向用足以恢复其余标记的边界输入计算通量，积分后找回平均宽度。这给出条件定理 8.1。
+
+\key{3\quad 用下界迫使维数上升。} 若 $(k+1)$ 维不存在，立方体顶点距离就有统一偏差。A §§9--15 利用偏差压缩网络并重排线路，在原来的 $k$ 维构造出代价节省固定比例的恒等传输，违反推论 8.5 对同一组线的下界。具体说，$E$ 条连接 $-e_i$ 与 $e_i$ 的二元线原价 $2E$。逐项误差允许 $2^{4E}$ 的整倍数加上至多 $2^{-4E}$ 的小量。当分母指数 $B\le E^{1+o(1)}$ 时，下界仍是 $2E-o(E)$，压缩却会给出 $2E-\delta E$ 的上界，其中 $\delta>0$ 固定。
+
+\note{归纳的次序}{从一维出发，先用 $k$ 维的 8.1 推出 8.5，再排除下一维缺失，得到任意维存在性 5.8。最后取 $k=2$，把 8.1 的熵项放宽为 $\log_2 3$，才得到 1.1。}
+\where{\source{A}{309}{334}{A 同秩例}\sep\source{A}{938}{957}{A 模比较定义}\sep\source{A}{1275}{1294}{5.8}\sep\source{A}{2030}{2066}{8.1}\sep\source{A}{2461}{2484}{从 8.1 到 1.1}\sep\source{A}{2500}{2573}{8.5 与归纳步骤}}
+
+\start{4}{第一条路径\quad / \quad A §16--17 \quad L §3--11}{域迹怎样把不同地方的近似放在一起？}
+给定数域 $K$ 上的张量 $T$。在一个指定嵌入 $\iota$ 下，$T$ 很接近共享张量 $Y$。另一些地方的 $T$ 可以有很大的系数，却能用代价低于 $w(Y)$ 的模型逼近。要让这两件事发生冲突，须把各处的信息放进第 3 页的\txt{同一个分解}。
+
+\sect{先放大代价差，再取迹}
+若单份差额为 $g>0$，取 $t$ 份后差额为 $tg$，可抵消求和与近似的损失。选乘子 $\xi\in K$，逐坐标取迹。先看选定的其他地方都是无穷处的情形。把指定处的主项、选定处的模型之和 $U$ 和其余误差 $R$ 分开，得到
+\[
+ G=\Tr_{K/\Q}(\xi T^{\otimes t})=Y^{\otimes t}+U+R,\qquad
+ Y^{\otimes t}=Z+G+\underbrace{(-U-Z-R)}_{L}.
+\]
+乘子要在有限处保证 $G$ 被 $2^q$ 整除，在无穷处压低多余贡献。若指定处是复处，一对共轭嵌入的乘子各接近 $1/2$。取迹本身只保证结果是有理数。
+
+\sect{为什么要把代价界写成多项式证书}
+把 $-U$ 近似成分母受控的 $Z$ 时，逐项舍入可能提高矩阵秩。A 定义 16.1 写模型为整系数多项式张量 $\Phi(z)$，要求对\txt{每个}复参数赋值 $z'$ 都有 $\PP(\Phi(z'))\le u$，另控次数、系数和指定参数的大小。这样可在参数层面舍入、插值，仍保留低代价。§17 用重复的矩阵块产生这种证书，某些指标可以直接从输入传至输出。
+
+\key{A 16.4}\quad 在原文的增长、各共轭证书和特殊处精度条件下，若选定的其他无穷处总权重为 $\rho$，精度为 $Q$ 比特，模型上界为 $w(Y)-g$，则当大小参数 $H_{\rm size}$ 满足 $\rho Q\ge H_{\rm size}/g^4$ 时，排除这样的序列。
+
+\key{A 16.7}\quad 选定处在 $p$ 上方时，先提升局部多项式的系数乘子并扣除校正项，使修正后的迹满足整除条件。再用复分支上的插值恢复低代价描述。这一步另有参数空间、正测度和精度条件。
+
+\note{实际应用的引理}{L 直接调用 A 1.1。它用特征标把同一数据分别写成复制模型和重复分块模型，先排除复嵌入下的异常接近，再处理 $p$ 处的多项式关系。两次都用域迹把不断增大的代价差与双误差界给出的有界损失对照。}
+
+\sect{从代数无关到调节子}
+L 1.1 对 $\log_p p=0$ 的归一化断言，非零代数数的 $p$ 进对数若在 $\Q$ 上线性无关，就在 $\qb$ 上代数无关。L §2 将调节子矩阵的子式看成这些对数的多项式，得到 Leopoldt 的单位秩 $r_1+r_2-1$ 与 Gross--Kuz'min 的局部范数对数秩 $\#\{v\mid p\}-1$。其中 $(r_1,r_2)$ 是数域的符号。
+\where{\source{A}{5693}{5742}{A 16.1--2}\sep\source{A}{5931}{5957}{16.4}\sep\source{A}{6207}{6247}{16.7}\sep\source{A}{6448}{6485}{§17 的矩阵积}\sep\source{L}{838}{920}{L 的两次比较}\sep\source{L}{360}{382}{调节子}}
+
+\start{5}{第二条路径\quad / \quad H 定理 A.1}{乘积公式怎样推广到张量？}
+从本页起用自然对数。固定全虚数域 $K$，即没有实嵌入的数域。对每个地方 $v$，令 $n_v=[K_v:\Q_{v_0}]/[K:\Q]$，其中 $v_0$ 为 $v$ 在 $\Q$ 上的限制。$F_v(T)$ 在无穷处为系数的 Frobenius 范数，在有限处为最大绝对值。令 $h(T)=\sum_v n_v\log F_v(T)$。
+
+\sect{同一个全局泛函，一族局部概率分布}
+文献 H 选定一个几何泛函 $H$。对每个 $\lambda>0$，在各处给出局部泛函 $P_v$ 的分布，使每个系数在 $K$ 中的非零平面张量 $T$ 同时满足
+\[
+ P_v(T)\le H(T)+\lambda\log F_v(T),\qquad
+ \sum_v n_v\bigl(\EE P_v(T)-H(T)\bigr)\ge0 .
+\]
+第一式在分布的整个支撑上成立。定义局部损失
+$\delta_v(T)=H(T)+\lambda\log F_v(T)-P_v(T)$，两式合起来就是
+\[
+ \boxed{\quad\delta_v(T)\ge 0,\qquad
+ \sum_v n_v\,\EE\delta_v(T)\le\lambda h(T).\quad}
+\]
+对非零标量 $c$，$H(c)=0$，$P_v(c)=\lambda\log|c|_v$。加权和为零，回到通常的乘积公式。这里选取的 $H$ 对张量积可加。第 2 页对所有普通系统取的上确界 $\PP$ 没有这一自动保证。
+
+\sect{矩阵例子\quad 模 $p$ 秩看不见的重数}
+在相距一单位的两点放 $T_m=\operatorname{diag}(1,p^m)$，$m\ge1$。其秩恒为 $2$，模 $p$ 秩恒为 $1$。在 $v\mid p$ 处，$F_v=1$，局部直和规则给出
+\[
+ H(T_m)=\log 2,\quad P_v(T_m)=\log(1+p^{-m\lambda}),\quad
+ \delta_v(T_m)=\log\frac{2}{1+p^{-m\lambda}} .
+\]
+取 $p=2$、$\lambda=1$，当 $m=1,2,3$ 时，损失依次为 $\log(4/3)$、$\log(8/5)$、$\log(16/9)$。它随重数严格增大，趋近 $\log 2$。
+
+\sect{证明中真正要统一的是什么}
+作者由 A 5.8 的有理模谱平面出发，扩到 $K$，选取极小的齐次泛函。对 $m$ 次张量幂，在各处分别减去代价至少低 $m\delta$ 的项，$\delta>0$ 固定。若余项的对数范数至多为 $m a_v$ 且 $\sum_v n_v a_v<0$，引理 A.6 用方格放大和扩域取迹，对充分大的 $m$ 导出矛盾。随后对分解取下确界、对张量幂取极限。此时最优局部泛函仍可能随 $T$ 改变。把有限组测试按权重做张量积，再用凸分离和紧性，才得到同时适用的分布。
+\note{后续分流}{若关心指定嵌入处的同一批测试，就把非负损失的平均界转为选取好嵌入的依据（第 6 页）。若数域和尺度也在变化，就要把概率分布连同泛函一起取极限（第 9 页）。}
+\where{\source{H}{386}{440}{H A.1}\sep\source{H}{448}{464}{矩阵例}\sep\source{H}{750}{769}{A.5 与 A 5.8}\sep\source{H}{836}{860}{A.6}\sep\source{H}{1786}{1812}{A8 的同时选择}}
+
+\start{6}{从高度到周期\quad / \quad H A.1、H.1 \quad M 5.5、6.1、7.3}{为什么能把一个周期关系推广到整条轨道？}
+在数域点取一个相容的上同调系统，令 $c$ 是从 Betti 到 de Rham 的比较矩阵。其逆矩阵的条目是周期。M 定理 7.3 的结论是，在 Betti 坐标中，$2$ 进 Galois 像的 Zariski 闭包的单位连通分支可下降为 $\Q$ 上的群 $G$，而且
+\[
+ f(c^{-1})=0\quad\Longrightarrow\quad
+ f(gc^{-1})=0\quad(g\in G(\C)),\qquad f\in\qb[X_{ij}].
+\]
+因此周期矩阵的代数轨迹包含 $G(\C)c^{-1}$，有
+$\trdeg_{\qb}\qb(c)\ge\dim G$。适用系统包括光滑拟射影簇及相对光滑除子的上同调、Tate 直线及其相容的和、张量积和子商。映射须与三种实现相容。
+
+\sect{第一步\quad 使同一对嵌入适用于全部测试}
+复向量空间带有 Hodge 过滤，不同嵌入之间却只能直接比较格的有限商。怎样把过滤的差异变成一个可比较的数？
+
+H §B 从向量的两种表示讲起。把 $(a_j)$ 写成 $\sum a_j e_j$ 或 $\sum a_j e_j\otimes e_j$，再用一个额外的指标标记行号，前者变成一条线，后者变成三方共享。改变两种表示的相对尺度，考察合并时归一化对数体积的变化，可以得到类似于对数奇异值分布的概率律。其二阶矩的平方根给出表示之间的距离。
+
+H §C 用传输能量控制对数体积的增长。§§D--G 在格坐标的有限段二进位上编码过滤，先处理椭圆曲线的两条 Hodge 直线，再构造能量可控的过滤模型。
+
+\key{H 定理 H.1}\quad 对穿孔直线上的权零极化整变分，在 H1a--c 的高度、嵌入集大小和测试相容性等条件下，每个尺度可从两组嵌入各选一个，使有界个测试的归一化平方位移在指定超滤子下逐项有相同极限。这个极限还从上方控制新读数相对旧读数的归一化条件熵。A.1 控制平均损失，取坏事件的并就能为所有测试保留同一对选择。
+
+\sect{第二步\quad 让共轭后的取值也能约束消失阶}
+消失阶过滤与 Hodge 过滤都满足微分使指标至多下降一阶的横截条件。M 5.5 经构造与特化把比较推广到横截过滤。M 6.1 控制算术轨道张成空间的有理性与格指数。M 7.1 再把若干共轭取值放回同一嵌入，控制截断平均消失阶，上界与截断深度无关。
+
+\key{第三步\quad 从一条关系到群作用。} 设整 Betti 行 $e$ 在定义域的任意有限扩张后，其 Galois 共轭仍张成 $\Q_2$ 上的整个对偶空间。若 $ec^{-1}$ 的核中有非零代数向量，就能给这条直线任意高的过滤指标，违反平均界（M 7.2）。一般情形先处理所有共轭行的公共核。把多项式的单项式分别放入张量幂的直和，同一个 $g$ 作用于每一项，便得到开头的轨道结论。
+
+\note{能读出多少个独立数？}{若数域上的椭圆曲线没有几何复乘，由 Serre 开像定理有 $G=\mathrm{GL}_2$，维数为 $4$。矩阵只有四个条目，故两个周期和两个拟周期代数无关。}
+\where{\source{H}{237}{272}{H 路线}\sep\source{H}{2011}{2033}{表示距离}\sep\source{H}{13925}{13975}{H.1}\sep\source{M}{2633}{2658}{M 5.5}\sep\source{M}{2730}{2743}{6.1}\sep\source{M}{2972}{2986}{7.1 思路}\sep\source{M}{3176}{3227}{7.2--3}\sep\source{M}{198}{214}{椭圆曲线}}
+
+\start{7}{周期与超越性\quad / \quad C、Z、T、P}{四个应用各自还缺哪一步？}
+两篇 Schanuel 稿件有共同的下界。记 $r(z)=\dim_{\Q}\langle z_1,\dots,z_n\rangle_{\Q}$，则
+\[
+ \trdeg_{\Q}\Q(z_1,\ldots,z_n,E(z_1),\ldots,E(z_n))\ge r(z).
+\]
+复情形取 $E=\exp$。在 $\C_p$ 上取 $E=\exp_p$，仅限 $v_p(z_i)>1/(p-1)$，约定 $v_p(p)=1$。两种情形制造足够多独立取值的办法不同。
+
+\sect{复 Schanuel \quad C 1.1 用到 M 6.1、7.1、7.2}
+把 $z_i$ 写成沿给定路径从 $1$ 到 $e^{z_i}$ 的积分 $\int du/u$，并加入环路周期 $2\pi i$。端点代数时，Kummer 作用提供足够多的路径平移，可用 M 7.2。端点超越时，先在代数轨迹上移动端点，选择带指定共轭的代数近似。若局部像未包含所需的群芽，限制到交集的多项式将有过大的平均消失阶，违反 M 7.1。因而一般情形需要移动点的定量估计。
+
+\sect{\texorpdfstring{$p$}{p} 进 Schanuel \quad P 定理 A 另需有限处比较}
+指数在收敛圆盘内单射，不能靠改变环路获得平移。L 1.1 先解决所有指数值代数的情形。对剩余的最小反例，P 用辅助素数 $\ell\ne p$ 的 $\ell^m$ 次根选择产生平移。每次平移后的常数项都是原多项式的一个取值，合起来可插值恢复系数。另一方面，对数图像上的高阶 Taylor 条件压缩这些常数项的可能范围。P 5.1、8.1 借助 H 的 A.1 比较不同标记下的长度估计，由此排除反例。
+
+\sect{奇数点的 zeta 值 \quad Z 用到 M 7.3}
+先将穿孔直线上的截断迭代积分放进适用的上同调系统，再证算术群在所需的动机群中稠密。轨道界由此给出周期取值映射的单射性。结合动机多重 zeta 值的结构，Z 得到 $\pi,\zeta(3),\zeta(5),\ldots$ 共同代数无关，以及由 $2,3$ 组成的词给出的基。权 $w$ 的维数为 $[t^w](1-t^2-t^3)^{-1}$。
+
+\sect{Mumford--Tate \quad T 1.1 先用 M 6.1}
+对数域上的阿贝尔簇，T 先下降共轭算子 $u\mapsto gug^{-1}$ 的张成空间。再用正规化子判据与 Faltings 的交换子结论识别 $2$ 进连通群，经 Larsen--Pink 推至每个素数。识别群之后才把 M 7.3 的下界与 Deligne 给出的上界合并，得到 $H^1$ 周期矩阵的超越次数等于 Mumford--Tate 群的维数。
+\note{移动代数轨迹的另一个用途}{I 将 A、H、M 的方法扩到变动的伴随表示系数和代数轨迹，控制 Hodge 张量的高度。在固定复混合 Shimura 簇及射影嵌入下，I 给出最优子簇次数之和关于原簇次数的递归上界。这里另用最优性与有效化论证。}
+\where{\source{C}{155}{215}{C §1}\sep\source{P}{212}{250}{P 定理 A}\sep\source{P}{523}{651}{平移与插值}\sep\source{P}{4129}{4151}{P 引用 H}\sep\source{Z}{269}{306}{Z 轨道与稠密性}\sep\source{T}{181}{235}{T 群的识别}\sep\source{I}{482}{511}{I 引言}}
+
+\start{8}{高度与素数\quad / \quad D、V、R}{怎样用局部比较排除一个假想反例？}
+这三篇都从 H 的 A.1 出发。共同办法是先由假想反例构造一个张量，再对同一个量给出不相容的上下界。关键区别在于，D、V 要检测一个隐藏的位置，R 要估计额外读出的素数信息。
+
+\sect{直接的 abc 路线\quad 为什么要同时测试所有位置}
+设 $a,b,c$ 为互素正整数，$a+b=c$，$\rad(abc)$ 只将每个素因子计入一次。D 从高度相距很远的一串异常三元组构造线性映射。在 $m$ 个因子里插入一个特殊块，位置 $k$ 起初只记在一点。每个地方可以选用不同的低范数近似。D §9 的逐处选择估计把这些近似合并，对插入造成的代价增量给出与 $m$ 无关的上界。
+
+在剩余域上另给两点一个共同猜测 $j$，让它们检查第 $j$ 个因子。理想输出只保留 $j=k$，于是三点共享了位置。扣除给出猜测和复制的代价，几何增量仍至少有 $c_0\log m$，其中 $c_0>0$。这与上界冲突。若最初逐个位置求和，就会多付恰好同阶的 $\log m$，矛盾便消失了。
+
+\sect{有效的 abc 路线\quad 异常区间有几个，最远在哪里}
+\key{D 定理 D}\quad 对固定 $\eta\in(0,1)$，满足 $\rad(abc)\le c^{1-\eta}$ 的三元组，其 $\log_2 c$ 只落在有界多个二进区间 $[2^j,2^{j+1})$ 内。该结论限制区间数量，尚未定位最后一个区间。
+
+\key{V 定理 A}\quad V 使用 D 已独立建立的算术引理，用许多素数上的模拟取代整串三元组。对数域上的光滑固有整簇、几何正规交叉约化边界 $D_0$、大线丛 $A_0$ 和次数有界的点，给定有理数 $\epsilon>0$，在可计算的例外集之外得到
+\[
+ h_{K_X+D_0}(x)\le d(K(x))+N^{(1)}_S(D_0,x)+\epsilon h_{A_0}(x)+C .
+\]
+截断项只计每个接触素处一次，$d$ 为对数根判别式。D 定理 A 用到 V 附录 A 的数值估计来确定显式常数。D 与 V 的交叉引用在不同层次发生。
+
+\note{特例\quad 在射影直线上读出 abc}{在 $\mathbb P^1_\Q$ 上取 $D_0=[0]+[1]+[\infty]$、$A_0=\mathcal O(1)$ 和 $x=[a:c]$。$K_X+D_0$ 的次数为 $1$，左边是 $\log c+O(1)$。点为有理点，判别式项消失。模 $p$ 落到三个标记点，恰好对应 $p$ 整除 $a,b,c$ 之一，于是截断项为 $\log\rad(abc)+O(1)$。对有理 $\delta>0$ 取 $\epsilon=\delta/(1+\delta)$，把有限多个例外点并入常数，得 $c\le K_\delta\rad(abc)^{1+\delta}$。}
+
+\sect{Dedekind zeta 路线\quad 同一增量的两端}
+R §3 将临界带内偏离中线的零点转为某个 Frobenius 类上持续的加权素数超额。R §§4--5 用跨域的局部上确界比较，迫使每个可容许构造的归一化增量 $e(T)\le o(1)$。几何构造却给出 $e(T)\ge c_1 A-o(A)$，其中 $c_1>0$ 且 $A\to\infty$。两端共用同一对泛函。R 由此得到任意数域的 Dedekind zeta 函数在开临界带内的零点实部均为 $1/2$。
+\where{\source{D}{590}{665}{D 位置测试}\sep\source{D}{252}{274}{定理 D}\sep\source{D}{4969}{4999}{显式估计}\sep\source{V}{253}{267}{V 定理 A}\sep\source{V}{355}{369}{交叉引用}\sep\source{R}{1533}{1553}{R §3}\sep\source{R}{2971}{3009}{R §5 两界}}
+
+\start{9}{同时比较\quad / \quad S 1.3、10.3、13.7}{数域与尺度都变化时，怎样共用一次抽样？}
+R §4.3 在 $\qb$ 上固定几何泛函，却允许各个张量用不同的局部泛函逼近上确界。若要计算第二次观察同一输入的额外代价，就得在同一样本上求值。S 把\term{整族概率分布}传到代数闭包。
+
+\sect{从 H 的 A.1 到 S 的 1.3}
+用递增的全虚数域穷尽 $\qb$，先在尺度 $1$ 同时取几何泛函和局部分布的相容极限。每个素数 $p$ 给出一对随机对象 $(v,P_1)$，其中 $v\mid p$ 在任一数域上的边缘分布为局部权重 $n_v$。靠缩放位置 $\mathbf x$ 恢复所有尺度，
+\[
+ P_\lambda(T;\mathbf x)=\lambda P_1(T;\mathbf x/\lambda).
+\]
+对所有非零代数整数系数张量 $T$ 和所有 $\lambda>0$，同一个几何泛函 $H$ 与每个素数的同一分布都适用。令 $K$ 包含各系数，则
+\[
+ 0\le H(T)-P_\lambda(T),\qquad
+ \sum_p\EE_p[H(T)-P_\lambda(T)]\le
+ \frac{\lambda}{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}\log\|\sigma T\|_F .
+\]
+左边的逐点不等式在分布支撑上成立，右边控制的是期望之和。对整系数张量，有限处范数至多为 $1$，所以只剩无穷处的范数项出现在右端。
+
+\sect{从共享指标到频率窗口}
+S 先通过远处的辅助副本选定方向扇区 $I$，再把幂次读数的代价按频率 $r>0$ 分解。取竖直单位向量 $e$，在 $n\cdot e>0$ 的半圆内用 $d\omega(n)=(n\cdot e)\,d\theta/2$ 加权。窗口 $F(n,r)$ 指定方向 $n$、频率 $r$ 上要读取的深度。对同一输入，合并读数时逐点取最大值，已有读数覆盖的部分无需重复计算。
+
+S 13.7 假定各变量独立遍历整个有限环、初始只在零高度记录，扇区相同，并按原文顺序取极限。若多项式的非恒定项系数中最小的重标度赋值为 $\beta$，其窗口增量为
+\[
+ C(F)=\int_I\!\!\int_0^\infty \bigl(F(n,r)-\beta/r\bigr)_+
+                     \,\frac{dr}{r}\,d\omega(n).
+\]
+\begin{minipage}[c]{.43\linewidth}
+\centering
+\begin{tikzpicture}[x=24mm,y=20mm,font=\sffamily\scriptsize]
+ \fill[mist] (0,0) rectangle (2,1);
+ \fill[sea!37] (0,1) -- (2,1) -- (2,.25) -- plot[domain=2:0,samples=48] (\x,{2^(-\x)}) --cycle;
+ \draw[accent,thick] plot[domain=0:2,samples=48] (\x,{2^(-\x)});
+ \draw[sea] (0,1)--(2,1)--(2,0);
+ \draw[->,muted](0,0)--(2.22,0)node[right]{$r$};
+ \draw[->,muted](0,0)--(0,1.24)node[above]{深度};
+ \foreach \x/\k in {0/1,1/2,2/4}{\draw[muted](\x,0)--(\x,-.05)node[below]{$\k$};}
+ \node[left]at(0,1){$1$}; \node[accent] at (.6,.31){$1/r$};
+ \node[ink] at (1.46,.75){新增读数};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+\smalltext\key{算例\quad 横轴取对数刻度}\\[3pt]
+令 $\beta=1$，窗口在 $[1,4]$ 上高为 $1$，区间外为零。除以扇区权重 $\omega(I)$，增量为
+\[
+ \int_1^4 (1-1/r)\,\frac{dr}{r}=\log 4-\tfrac34 .
+\]
+固定有限域中频率可能重合，须按 S 10.12 折叠。
+\end{minipage}
+\where{\source{R}{2361}{2394}{R §4.3}\sep\source{S}{215}{255}{S 1.3}\sep\source{S}{704}{763}{相容极限}\sep\source{S}{7243}{7276}{10.3}\sep\source{S}{9823}{9845}{13.7}\sep\source{S}{7650}{7668}{10.12}}
+
+\start{10}{从窗口到整除性\quad / \quad S、W、F、B}{局部重数怎样变成高度限制？}
+$\rad(N)$ 中每个素因子只计一次。若要区分一个素数恰好出现三次还是至少四次，就要测量更深的同余信息，还要扣除同一输入在多个频率上重复提供的信息。
+
+\centered{\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[box,minimum width=45mm] (s) at (23,0) {\textbf{S 1.3、2.11}\\同时比较与多项式逼近};
+ \node[box,minimum width=45mm] (w) at (80,0) {\textbf{W 6.6}\\窗口的乘积公式};
+ \node[smallbox,minimum width=45mm] (f) at (137,0) {\textbf{F 8.4、2.1、3.3}\\绝对谱高度不等式};
+ \node[smallbox,minimum width=45mm] (a) at (80,-24) {\textbf{W 3.5、§§15--16}\\强数等差数列};
+ \node[box,minimum width=45mm] (b) at (137,-24) {\textbf{B 1.1、1.2}\\三重素因子与 Beal};
+ \draw[flow] (s)--(w); \draw[flow] (w)--(f); \draw[flow](w)--(a); \draw[flow](f)--(b);
+ \draw[flow](s.north) -- ++(0,4) -| (f.north);
+ \node[align=left,font=\sffamily\fontsize{9}{13}\selectfont,muted] at (23,-24){箭头标出所用结果\\同一篇内可分为两支};
+\end{tikzpicture}}
+
+\sect{共同输入\quad 在同一窗口内比较局部与全局}
+S 2.11 允许各地按指数的线性条件舍去不同的多项式项，再以同时逼近把改动合进一个张量。S 15.5 在非分歧情形构造高阶读数。W 6.6 用无穷处的大小约束有限处的期望损失，给出矩形窗口的乘积公式。W 还把相关的局部计算扩到分歧情形。这里通往 F 的关键是 W 的窗口公式，强数的最终枚举在另一支上。
+
+\sect{分支一\quad 强数三项等差数列}
+强数指每个素因子的指数都至少为 $2$ 的正整数。W 把三个数的整除条件转成射影逼近，用 3.5 的谱不等式限制中心的高度。若 $n>d>0$ 且 $n-d,n,n+d$ 都是强数，则 W 1.2 给出
+\[
+ d>n^{1-3/\sqrt{10}}/52 .
+\]
+要彻底排除 $d=1,2$，还需要 W 15.4 的专门高度界及 §16 的理想格枚举。对每一对候选强数 $n,n+d$，找出在 $n-d$ 中恰出现一次的素数。
+
+\sect{分支二\quad 从绝对谱高度到 Beal}
+F 把同一素数下相差 $p$ 倍的频率放在同一输入上。每加一道条件，只在先前读数的核上测量。过滤体积比较 F 8.4 导向 2.1，给出与定义域次数无关的射影高度界。它要求每条直线上的质量至多占一半。若所有标记点都非有理，F 3.3 通过调整目标高度允许任意有限支撑的非负权重。
+
+B 在次数为 $6$ 和 $12$ 的覆盖上把整除转成接近六个目标的条件，使用 F 3.3 分离出恰好三次的素因子。设三个两两互素的非零整数和为零，每个素因子的重数均至少为 $3$。若其中至少两项的所有异于 $3$ 的素因子重数均至少为 $4$，B 1.2 给出最大绝对值小于 $2^{57}$。再做有限检查并另论两个立方项，得 $x^i+y^j=z^k$ 的正整数解在 $i,j,k\ge3$ 时三底数有公共素因子。
+\where{\source{S}{1402}{1422}{S 2.11}\sep\source{S}{10596}{10625}{15.5}\sep\source{W}{3704}{3730}{W 6.6}\sep\source{W}{13042}{13055}{15.4}\sep\source{F}{558}{575}{F 引用 W}\sep\source{F}{844}{865}{2.1}\sep\source{F}{1580}{1598}{3.3}\sep\source{B}{148}{165}{B 1.2}\sep\source{B}{271}{309}{两覆盖}}
+
+\start{11}{补充与核验\quad / \quad 结果的适用范围}{哪些结论可以单独使用？}
+\sect{ATG 主定理之外的三个工具}
+\key{A 8.3、8.4\quad 只知道相关性。} 若 $X$ 与共享张量 $Y$ 的 Frobenius 夹角余弦绝对值为 $\gamma>0$，则以比特计有
+\[
+  \PP(X)+W(S)\log_2(\gamma^{-2})\ge w(Y).
+\]
+保留一个 $d$ 元共享标记的 $r$ 个对角项（$1\le r\le d$）时，$\gamma^2=r/d$，上式恰取等号。8.4 进一步给出对所有此类测试通用的平均泛函。H 在构造局部分布时沿用了将多项测试合并再做凸分离的办法。
+
+\key{A 附录 A\quad 何时可用切割秩算谱值。} 对有限阿贝尔群乘积中的子群码及其陪集，A 的定理 A.1 把谱值写成各高斯方向上切割秩对数的积分。其关键是一个切割只需记录有限个陪集状态。一般张量没有这个公式。H 用它处理共享标签，P 在更换数字进制时也调用它。
+
+\key{A 附录 B\quad 外幂如何读出过滤。} 定理 B.1 把带权外幂的极限值化为一次随机扰动后最大权列基的期望，并给出有限长度误差。H 的表示度量和 Hodge 直线论证用它估计行列式型张量。
+
+\sect{沿这条线再读两组后续稿件}
+\key{X \quad 2026 年 12 月 19 日。} 椭圆曲线及其对称幂稿件构造限制核，明确引用 A 5.8 的任意维存在性，借用 H B.12 的张量积度量。S 1.3 给出平面情形，X 还要处理更高维度。它在辅助数域上的插值另用 R 的零点结论。
+
+\key{U 与 Y \quad 2026 年 12 月 25 日。} 合成算术上同调第一篇 U 比较截面长度、局部界和高阶消失条件时继续使用 ATG。第四篇 Y 在研究首项系数的代数关系时，将特定扭曲的商化为周期比，再用 M 7.3。后一应用依赖的是周期轨道界。
+
+\sect{形式化范围按仓库说明分开读}
+{\smalltext
+\key{\lean{382}}\quad 说明列出复与 $p$ 进 Schanuel、奇数点 zeta 值、两类调节子秩等目标，同时明确 Comparator 陈述未覆盖一般张量界、Hodge 过滤比较、周期单值群定理与阿贝尔簇的 Mumford--Tate 猜想。\par
+\key{\lean{383}、\lean{384}}\quad 分别列出 abc、截断 Vojta 等目标和 Dedekind zeta 零点目标。具体假设见各自的 Scope。\par
+\key{\lean{385}}\quad Beal 的 Lean 证明与 B 的论文证明不同。该说明明确其余三篇即 S、F、W 的主要结果不在此项形式化范围内。\par
+\key{\lean{386}、\lean{387}}\quad 386 覆盖有理数域上椭圆曲线的零点目标，未覆盖 X 的高阶对称幂推广。387 中 Artin 扭曲的 Comparator 陈述给出消失阶，扭曲首项系数需另查原稿。\par}
+{\smalltext\color{muted}此处按发布方对 Lean 目标的说明标注范围，未重新运行 Lean，也未逐条审计各预印本的证明。\par}
+\where{\source{A}{2381}{2428}{A 8.3--4}\sep\source{A}{7023}{7043}{附录 A}\sep\source{A}{7462}{7482}{附录 B}\sep\source{X}{1431}{1444}{X}\sep\source{U}{9568}{9586}{U}\sep\source{Y}{18432}{18452}{Y}\sep\href{\base/lean/README.md}{Lean 说明}}
+
+\start{12}{原文索引\quad / \quad OPENAI MATH}{沿结论回到原文}
+\smalltext
+题名链接到预印本 PDF，右栏页码返回本概述。各页下方的定位链接指向同一版本的 TeX 源码。日期按预印本目录的发布版本列出。全部文献均署名 OpenAI。
+\newcommand{\bibrow}[3]{\par\noindent\makebox[7mm][l]{\textbf{#1}}%
+\parbox[t]{135mm}{\raggedright\fontspec{Latin Modern Sans}[Scale=1.08]\pdfref{#1}{#2}}\hfill\makebox[16mm][r]{#3}\par}
+\newcommand{\bibgroup}[1]{\par\addvspace{7pt}{\color{linecol}\hrule height .5pt}\vspace{2pt}
+  {\color{accent}\bfseries #1\par}\nobreak}
+\setlength{\parskip}{2.2pt}
+\bibgroup{欧氏几何与两篇基础稿\qquad E · 2026-11-24\quad A、H · 2026-12-11}
+\bibrow{E}{Euclidean geometry in the asymptotic spectrum of tensors}{\goto{2}{2}}
+\bibrow{A}{Arithmetic tensor geometry}{\goto{2}{2--4}、\goto{11}{11}}
+\bibrow{H}{Adelic comparison for tensors and Hodge filtrations}{\goto{5}{5--6}}
+\bibgroup{周期、超越性与调节子\qquad 2026-12-11}
+\bibrow{M}{Monodromy and algebraic relations among periods}{\goto{6}{6--7}}
+\bibrow{C}{Schanuel's conjecture}{\goto{7}{7}}
+\bibrow{Z}{Algebraic independence of odd zeta values}{\goto{7}{7}}
+\bibrow{T}{The Mumford--Tate conjecture for abelian varieties}{\goto{7}{7}}
+\bibrow{L}{The conjectures of Leopoldt and Gross--Kuz'min}{\goto{4}{4}、\goto{7}{7}}
+\bibrow{P}{The $p$-adic Schanuel conjecture}{\goto{7}{7}}
+\bibgroup{丢番图问题与零点\qquad 2026-12-11}
+\bibrow{D}{The $abc$ conjecture}{\goto{8}{8}}
+\bibrow{V}{Vojta's conjecture and strong Bombieri--Lang}{\goto{8}{8}}
+\bibrow{I}{Effective Zilber--Pink for mixed Shimura varieties}{\goto{7}{7}}
+\bibrow{R}{The extended Riemann hypothesis for Dedekind zeta functions}{\goto{8}{8--9}}
+\bibgroup{同时比较、窗口与绝对高度\qquad 2026-12-14}
+\bibrow{S}{Simultaneous adelic comparison and arithmetic tensor geometry}{\goto{9}{9--10}}
+\bibrow{W}{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}{\goto{10}{10}}
+\bibrow{F}{Absolute spectral height inequalities on the projective line}{\goto{10}{10}}
+\bibrow{B}{Beal's conjecture and primes of order three}{\goto{10}{10}}
+\bibgroup{后续使用举例\qquad X · 2026-12-19\quad U、Y · 2026-12-25}
+\bibrow{X}{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}{\goto{11}{11}}
+\bibrow{U}{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}{\goto{11}{11}}
+\bibrow{Y}{Synthetic arithmetic cohomology IV. $L$-functions of abelian varieties}{\goto{11}{11}}
+\vfill
+{\color{linecol}\hrule height .5pt}
+\vspace{4pt}
+\href{\base/README.md}{仓库说明}\sep\href{\base/overview.tex}{总览}\sep\href{\base/history.md}{发布记录}\sep
+形式化范围\enspace\lean{382}、\lean{383}、\lean{384}、\lean{385}、\lean{386}、\lean{387}\par
+{\color{muted}研读版本\quad\href{https://github.com/openai/math/commit/\rev}{\texttt{openai/math@\rev}}\hfill 2026-12-31\par}
+
+\end{document}
