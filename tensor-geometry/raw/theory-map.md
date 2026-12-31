@@ -7,27 +7,27 @@
 ## 按状态查找
 
 - **已初步简化**　能在研读稿中找到可替代某一步的短证、统一估计或可复用的分解。上游定理可能仍沿用原文。
-- **待简化**　该步仍按原文处理。已有结果转述、图示或算例，仍须给出替代论证才能改标。
+- **待简化**　主步骤仍依赖原论证。若只有部分环节已替换，在条目中注明，保留整体状态。
 - 原文链接定位所用输入或最接近的原论证。多线递推、系数分块、误差比例及等宽支撑等延伸见相应研读稿。原文未必有这些推广。状态不代表原论文的审查结论，条目数量也不能衡量证明完成比例。
 
 点击编号查看原文行号、讲义页码和保留条件。组内每个编号对应一个步骤。下表的页码指本次总览，条目内的页码指各篇研读稿。
 
 | 主题 | 已初步简化 | 待简化 | 总览页 |
 | --- | --- | --- | ---: |
-| G　欧氏谱与共享指标 | [G02](#g02) · [G03](#g03) | [G01](#g01) · [G04](#g04) | [3](../lecture/theory-map.pdf#page=3) |
-| N　网络与曲率 | [N01](#n01) · [N02](#n02) · [N03](#n03) | [N04](#n04) | [4](../lecture/theory-map.pdf#page=4) |
-| C　交叉与秩指数 | [C02](#c02) · [C03](#c03) · [C04](#c04) | [C01](#c01) | [5](../lecture/theory-map.pdf#page=5) |
+| G　欧氏谱与共享指标 | [G02](#g02) · [G03](#g03) · [G04](#g04) | [G01](#g01) | [3](../lecture/theory-map.pdf#page=3) |
+| N　网络与曲率 | [N01](#n01) · [N02](#n02) · [N03](#n03) · [N04](#n04) | — | [4](../lecture/theory-map.pdf#page=4) |
+| C　交叉与秩指数 | [C01](#c01) · [C02](#c02) · [C03](#c03) · [C04](#c04) | — | [5](../lecture/theory-map.pdf#page=5) |
 | E　欧氏谱的高维存在性 | — | [E01](#e01) · [E02](#e02) · [E03](#e03) · [E04](#e04) | [6](../lecture/theory-map.pdf#page=6) |
-| A　模比较与边界通量 | — | [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) | [7](../lecture/theory-map.pdf#page=7) |
-| B　格盒与误差传递 | [B02](#b02) · [B03](#b03) · [B04](#b04) | [B01](#b01) | [8](../lecture/theory-map.pdf#page=8) |
+| A　模比较与边界通量 | [A01](#a01) · [A04](#a04) | [A02](#a02) · [A03](#a03) | [7](../lecture/theory-map.pdf#page=7) |
+| B　格盒与误差传递 | [B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) | — | [8](../lecture/theory-map.pdf#page=8) |
 | T　分块与条件熵 | [T01](#t01) · [T02](#t02) · [T03](#t03) · [T04](#t04) | — | [9](../lecture/theory-map.pdf#page=9) |
 | F　截断与相关性 | [F01](#f01) · [F02](#f02) · [F03](#f03) · [F04](#f04) | — | [10](../lecture/theory-map.pdf#page=10) |
 | L　固定比例误差下界 | [L01](#l01) · [L02](#l02) · [L03](#l03) · [L04](#l04) | — | [11](../lecture/theory-map.pdf#page=11) |
 | R　升维与线路替换 | [R02](#r02) | [R01](#r01) · [R03](#r03) · [R04](#r04) | [12](../lecture/theory-map.pdf#page=12) |
 | D　域迹与跨赋值比较 | [D02](#d02) | [D01](#d01) · [D03](#d03) · [D04](#d04) | [13](../lecture/theory-map.pdf#page=13) |
 | V　长度、消元与窗口 | [V01](#v01) · [V02](#v02) · [V03](#v03) · [V04](#v04) | — | [14](../lecture/theory-map.pdf#page=14) |
-| X　结构化张量与应用 | — | [X01](#x01) · [X02](#x02) · [X03](#x03) · [X04](#x04) | [15](../lecture/theory-map.pdf#page=15) |
-| **共 52 项** | **29 项** | **23 项** | |
+| X　结构化张量与应用 | [X01](#x01) · [X02](#x02) | [X03](#x03) · [X04](#x04) | [15](../lecture/theory-map.pdf#page=15) |
+| **共 52 项** | **37 项** | **15 项** | |
 
 ## 依赖关系
 
@@ -49,6 +49,8 @@ $$
 | 路径系数与算术误差 | [T01](#t01) 与 [T02](#t02) 控制分段数和段内选择。[B02](#b02) 至 [B04](#b04) 使 [T03](#t03) 能合并各段。[F01](#f01) 至 [F03](#f03) 把截断问题化为频率约束。 | 系数按副本顺序展平。它的秩与沿物理位置算出的切割秩要分开控制。 |
 | 固定比例误差 | [F04](#f04) 提供格上抽样。[L01](#l01) 处理增长精度。[L02](#l02) 和 [L03](#l03) 各有几何前提。[L04](#l04) 可从 A 定理 8.1 单独核对亏损的阶。 | 有下极限估计时仍须另查上界。 |
 | 从局部读数到应用 | [D01](#d01) 用域迹。[D02](#d02) 至 [D04](#d04) 处理同步选取和算术传输。[V01](#v01) 至 [V04](#v04) 只替换其中若干长度计算。 | [X04](#x04) 仍需窗口实现、提取及相应高度估计。 |
+| 局部读数与有限阿贝尔码 | [A04](#a04) 给编码下界，[X01](#x01) 确定最优读数。[B01](#b01) 的对偶校验再将局部条件传到有限区域的边界。 | 下界需要相应的精度假设。投影读码本身不会控制舍入误差。 |
+| 带评分外幂 | [G04](#g04) 和 [X02](#x02) 共用线段增量。[外幂稿第 8 页](../lecture/tensor-identities.pdf#page=8)的有限误差界可以独立于随机扰动公式阅读。 | 单列二项边缘不保证联合分布唯一。 |
 
 ### 三个检验例
 
@@ -94,13 +96,13 @@ $$
 
 ### G04
 
-**从线长推出共享指标的平均宽度**　待简化
+**从线长推出共享指标的平均宽度**　已初步简化
 
-在整片欧氏平坦空间上，$d$ 个字母的共享指标价格为 $\Delta(I)\log_2 d$。原文先处理凸包内加点与三角形，再用支撑函数逼近一般多面体。
+三层平移的凸性与次模性迫使线段增量恒定。整数平方的零集给出三角形上界。差体补齐反向，再用支撑函数的半空间判别推得每比特价格等于平均宽度。
 
-**简化目标**　平面半周长公式只负责计算。简化刚性证明还须解释为何所有相容谱都给出该宽度，并保留高维逼近的误差控制。
+**适用边界**　用整片欧氏平坦空间及复制命题。全球面仅靠线段不能识别一般的奇部。省掉齐次化不意味着所有张量的价格都齐次。
 
-原文输入　[E 平均宽度][src-G04-1] · [A 平坦空间][src-G04-2]　｜　研读稿　[综述 2 页](../lecture/guide.pdf#page=2) · [本科导论 5–6 页](../lecture/intro.pdf#page=5)
+原文输入　[E 复制][src-G04-1] · [E 三角形][src-G04-2] · [E 平均宽度][src-G04-3]　｜　研读稿　[恒等式 2–4 页](../lecture/tensor-identities.pdf#page=2) · [综述 2 页](../lecture/guide.pdf#page=2)
 
 [返回状态表](#按状态查找)
 
@@ -140,13 +142,13 @@ $$
 
 ### N04
 
-**从局部刚性到非正曲率**　待简化
+**从局部刚性到非正曲率**　已初步简化
 
-沿两条测地线作缩放极限，以线性分离的扇形得到平方中点不等式。原文另需把谱空间扩张成完备测地空间，并在扩张时保留原价格。
+在任意测地分点处取切向射线。加权平方恒等式把距离余项分成一个非负一次项和两个径向缺口。内分点取等给出欧氏扇形，再成对加入中点以延拓中心对称配置。
 
-**简化目标**　将插点、测地延拓和扇形极限分别写成可复用命题。仅有范数刚性或一般凸性都不足以得到完整延拓。
+**适用边界**　仍用测地谱扩张和欧氏扇形引理。端点处取等不推出扇形刚性。延拓假设有限点集的全部两两距离已知。
 
-原文输入　[E 联合凸性][src-N04-1] · [E 曲率][src-N04-2]　｜　研读稿　[综述 3 页](../lecture/guide.pdf#page=3) · [凸对偶 6 页](../lecture/tensor-duality.pdf#page=6)　｜　相关条目　[N03](#n03)
+原文输入　[E 联合凸性][src-N04-1] · [E 曲率与填充][src-N04-2]　｜　研读稿　[恒等式 9 页](../lecture/tensor-identities.pdf#page=9) · [凸对偶 6 页](../lecture/tensor-duality.pdf#page=6)　｜　相关条目　[N03](#n03)
 
 [返回状态表](#按状态查找)
 
@@ -156,13 +158,13 @@ $$
 
 ### C01
 
-**带偏移的两线整数分解**　待简化
+**带偏移的两线整数分解**　已初步简化
 
 给定两线的比特增长率 $t,u>0$，令 $s=t^2+u^2$。对 $|\delta|<s$，E 选取维数，把恒等线之积精确写成两项，各自沿指定切割的秩指数至多为 $\sqrt{s\pm\delta}$。
 
-**简化目标**　压缩两种乘积次序和幺模矩阵的构造。须同时保留整数恒等式、两项的整数因子分解与偏移范围。状态计数和坐标截取都在这一步之后。
+**适用边界**　两端外代数变量直接给出单位配对，再取系数得到整数分解。保留原态数渐近，中间态不能照搬输入能量截断。
 
-原文输入　[E 两线定理][src-C01-1] · [E 整数分解][src-C01-2]　｜　研读稿　[凸对偶 9 页](../lecture/tensor-duality.pdf#page=9)
+原文输入　[E 两线定理][src-C01-1] · [E 整数分解][src-C01-2]　｜　研读稿　[对偶校验 11–13 页](../lecture/tensor-reciprocity.pdf#page=11) · [对偶校验 16 页](../lecture/tensor-reciprocity.pdf#page=16) · [凸对偶 9 页](../lecture/tensor-duality.pdf#page=9)
 
 ### C02
 
@@ -208,7 +210,7 @@ $$
 
 **简化目标**　找出从有限距离偏差到整片平坦空间所需的最少紧性输入。另须分清无界维数与选出等距不变齐次系统两步。
 
-原文输入　[E 存在路线][src-E01-1] · [E 不变化][src-E01-2]　｜　研读稿　[综述 3 页](../lecture/guide.pdf#page=3) · [凸对偶 2 页](../lecture/tensor-duality.pdf#page=2)　｜　相关条目　[N04](#n04)
+原文输入　[E 存在路线][src-E01-1] · [E 不变化][src-E01-2]　｜　研读稿　[综述 3 页](../lecture/guide.pdf#page=3) · [凸对偶 2 页](../lecture/tensor-duality.pdf#page=2) · [恒等式 9 页](../lecture/tensor-identities.pdf#page=9)　｜　相关条目　[N04](#n04)
 
 ### E02
 
@@ -248,13 +250,13 @@ $$
 
 ### A01
 
-**双误差下的单次矩阵秩**　待简化
+**双误差下的单次矩阵秩**　已初步简化
 
-把共享指标乘积沿一次切割展平，比较近似矩阵的秩与目标秩。整除项在实范数中可以很大，普通低秩逼近的奇异值估计无法独自处理它。
+抽取一个相对误差受控的单位块。向核上补二倍恒等映射，保持到等距嵌入的平方距离不变。一次体积比较同时计入缺失的维数、分母和各素数处的整除性。
 
-**简化目标**　找出同时保留分母指数、整除指数及相对误差的短证。即使对切割积分，仍不能代替一般张量的相容谱。
+**适用边界**　固定分母和精度时，每个相对误差小于一的固定比例都保住正的秩比例。带符号的块按支撑矩形数归一化。只给单切割下界。
 
-原文输入　[A 单次切割][src-A01-1] · [A 积分局限][src-A01-2]　｜　研读稿　[综述 4 页](../lecture/guide.pdf#page=4) · [本科导论 8–9 页](../lecture/intro.pdf#page=8)
+原文输入　[A 单次切割][src-A01-1] · [A 积分局限][src-A01-2]　｜　研读稿　[恒等式 10–11 页](../lecture/tensor-identities.pdf#page=10) · [本科导论 8–9 页](../lecture/intro.pdf#page=8)
 
 ### A02
 
@@ -272,19 +274,19 @@ $$
 
 由精度远超总比特数的逼近返回模比较。若小误差用 $D^h$ 清分母，下界要扣除与 $\Delta(S)\log_2(2+h)$ 同阶的代价。
 
-**简化目标**　压缩从子列到全幂次的提升。须检验原文秩一矩阵例，清分母指数过大时，对数损失本身可吞掉整个主项。
+**简化目标**　高整除分支已用一次系数截断替代反复展开。仍需压缩从子列到全幂次的成批比较及舍入。对数损失不可无条件删除。
 
-原文输入　[A 高精度与反例][src-A03-1] · [A 子列提升][src-A03-2]　｜　研读稿　[算术概述 3 页](../lecture/atg.pdf#page=3) · [条件熵 7 页](../lecture/tensor-transfer.pdf#page=7)　｜　相关条目　[A02](#a02)
+原文输入　[A 反例][src-A03-1] · [A 提升][src-A03-2] · [A 高分支][src-A03-3]　｜　研读稿　[算术概述 3 页](../lecture/atg.pdf#page=3) · [恒等式 12 页](../lecture/tensor-identities.pdf#page=12)　｜　相关条目　[A02](#a02)
 
 ### A04
 
-**由方向输入恢复边界下界**　待简化
+**由方向输入恢复边界下界**　已初步简化
 
-符号边界张量的支撑投影到每个方向室的输入字都为双射。原文搬运和复制输入，在远端解码，把方向积分转化为任何近似都须承担的通量。
+把能将支撑双射到直积的各组局部读数写成凸包。对有限方向网最大化支撑函数，远端解码得到宽度下界，允许只读一个字母的部分数位。
 
-**简化目标**　保留随方向变化的输入腿、全部非扩张像上的统一上界和两种精度。仅能计算理想通量还不足以证明近似下界。
+**适用边界**　固定空间维数，仍需高精度定理、整数插值与可读标记复制。要求在所有完备普通谱空间的非扩张像上给出统一谱上界。
 
-原文输入　[A 通量引理][src-A04-1] · [A 远端解码][src-A04-2]　｜　研读稿　[算术概述 3 页](../lecture/atg.pdf#page=3) · [条件熵 6–7 页](../lecture/tensor-transfer.pdf#page=6)　｜　相关条目　[A03](#a03) · [N04](#n04)
+原文输入　[A 通量引理][src-A04-1] · [A 远端解码][src-A04-2]　｜　研读稿　[对偶校验 2–3 页](../lecture/tensor-reciprocity.pdf#page=2) · [条件熵 6–7 页](../lecture/tensor-transfer.pdf#page=6)　｜　相关条目　[A03](#a03) · [N04](#n04)
 
 [返回状态表](#按状态查找)
 
@@ -294,13 +296,13 @@ $$
 
 ### B01
 
-**格点校验与方向扫描**　待简化
+**格点校验与方向扫描**　已初步简化
 
-把每个位置设成一个形式格轴。共享字母在各校验点的循环群和为零，最大投影的端口可由其余端口解出。按投影递减扫描，边界输入唯一确定内部赋值。
+把循环群求和校验换成有限阿贝尔码的对偶码。按素幂分量反接数位，按方向次序扫描，边界自由位唯一确定全局解。内部端口成对消去，任意有限区域都有通量恒等式。
 
-**简化目标**　第 6 页给出短说明，构造本身仍沿用原文。若改用其他区域，须保留每个方向的唯一延拓以及边界比特数估计。
+**适用边界**　同位直接相接可能丢失自由位。使用渐近下界时仍须控制边界规模、区域直径与记录开销。
 
-原文输入　[A 格盒构造][src-B01-1] · [A 通量计算][src-B01-2]　｜　研读稿　[条件熵 6 页](../lecture/tensor-transfer.pdf#page=6)　｜　相关条目　[A04](#a04)
+原文输入　[A 格盒构造][src-B01-1] · [A 通量计算][src-B01-2]　｜　研读稿　[对偶校验 5–6 页](../lecture/tensor-reciprocity.pdf#page=5) · [对偶校验 16 页](../lecture/tensor-reciprocity.pdf#page=16) · [条件熵 6 页](../lecture/tensor-transfer.pdf#page=6)　｜　相关条目　[A04](#a04)
 
 ### B02
 
@@ -366,7 +368,7 @@ $$
 
 **适用边界**　谱上确界与求和不可随意交换。相对范数误差须指数衰减。若另有整除项，其指数须至少线性增长，且小误差的清分母指数 $h_n$ 满足 $\log(2+h_n)=o(n)$。
 
-原文输入　[A 测试原理][src-B02-1] · [A 网格][src-T03-2]　｜　研读稿　[条件熵 3 页](../lecture/tensor-transfer.pdf#page=3) · [条件熵 5–7 页](../lecture/tensor-transfer.pdf#page=5)　｜　相关条目　[B04](#b04) · [T02](#t02)
+原文输入　[A 测试原理][src-B02-1] · [A 网格][src-T03-2]　｜　研读稿　[条件熵 3 页](../lecture/tensor-transfer.pdf#page=3) · [条件熵 5–7 页](../lecture/tensor-transfer.pdf#page=5) · [对偶校验 7–8 页](../lecture/tensor-reciprocity.pdf#page=7)　｜　相关条目　[B04](#b04) · [T02](#t02)
 
 ### T04
 
@@ -408,11 +410,11 @@ $$
 
 **由计数约束恢复熵系数**　已初步简化
 
-将两项预算分别乘非负乘子，得到带权对数和。对三项分解，把亏损除以保留项频率，再用熵与该频率之比的单调性取端点。
+两项预算可取非负乘子，合成带权对数和。若各修正项有单独的频率上限，用交叉熵在预算端点一次代入，即可同时处理任意有限多项。
 
 **适用边界**　用 $\alpha$ 限制小误差频率，$\beta=B/(B+Q)$ 限制整除项频率。须有 $\theta=1-\alpha-\beta>0$。粗取熵上界 $\log_2 3$ 会丢掉零误差角点。
 
-原文输入　[A 双误差][src-F03-1] · [A 端点][src-F03-2]　｜　研读稿　[简化方法 7 页](../lecture/atg-methods.pdf#page=7) · [条件熵 10 页](../lecture/tensor-transfer.pdf#page=10)　｜　相关条目　[F02](#f02) · [T04](#t04)
+原文输入　[A 双误差][src-F03-1] · [A 端点][src-F03-2]　｜　研读稿　[恒等式 11 页](../lecture/tensor-identities.pdf#page=11) · [对偶校验 8 页](../lecture/tensor-reciprocity.pdf#page=8) · [条件熵 10 页](../lecture/tensor-transfer.pdf#page=10)　｜　相关条目　[F02](#f02) · [T04](#t04)
 
 ### F04
 
@@ -422,7 +424,7 @@ $$
 
 **适用边界**　需非零相关性。先固定抽样块长，应用带权估计后再放大块长。直接除以样本数可能在分母中引入其他素因子。
 
-原文输入　[A 投影平均][src-F04-1]　｜　研读稿　[简化方法 8–9 页](../lecture/atg-methods.pdf#page=8) · [条件熵 11 页](../lecture/tensor-transfer.pdf#page=11)　｜　相关条目　[F03](#f03)
+原文输入　[A 投影平均][src-F04-1]　｜　研读稿　[简化方法 8–9 页](../lecture/atg-methods.pdf#page=8) · [条件熵 11 页](../lecture/tensor-transfer.pdf#page=11) · [对偶校验 9 页](../lecture/tensor-reciprocity.pdf#page=9)　｜　相关条目　[F03](#f03)
 
 [返回状态表](#按状态查找)
 
@@ -449,7 +451,7 @@ $$
 
 **适用边界**　上界本身是前提。对置端点满足它，故允许固定误差和固定精度仍保持多线指数。实线上两段不相交的线可重接出更高价格。
 
-原文输入　[A 几何上界][src-L02-1] · [A 对置端点][src-L02-2]　｜　研读稿　[凸对偶 11–15 页](../lecture/tensor-duality.pdf#page=11)　｜　相关条目　[F04](#f04) · [C02](#c02)
+原文输入　[A 几何上界][src-L02-1] · [A 对置端点][src-L02-2]　｜　研读稿　[凸对偶 11–15 页](../lecture/tensor-duality.pdf#page=11) · [对偶校验 10 页](../lecture/tensor-reciprocity.pdf#page=10)　｜　相关条目　[F04](#f04) · [C02](#c02)
 
 ### L03
 
@@ -503,9 +505,9 @@ $$
 
 六点替换降低宽度能量，恢复度数时还要控制误差和开放区间。分任务验证、路由及较短调用必须与同一组位移和容量预算相容。
 
-**简化目标**　把每轮工作量、线宽、例外位置及两端精度做成可核算的递推。不能用单次坐标传播公式代替路由存在性。
+**简化目标**　局部整数供给和固定端点的串联估价已有短证。多轮压缩、路由存在性与两端精度仍要同时核算。
 
-原文输入　[A 能量][src-R03-1] · [A 路由][src-R03-2] · [A 递降][src-R03-3]　｜　研读稿　[算术概述 3 页](../lecture/atg.pdf#page=3) · [简化方法 11 页](../lecture/atg-methods.pdf#page=11)　｜　相关条目　[R01](#r01) · [R02](#r02)
+原文输入　[A 能量][src-R03-1] · [A 路由][src-R03-2] · [A 递降][src-R03-3]　｜　研读稿　[对偶校验 14–15 页](../lecture/tensor-reciprocity.pdf#page=14) · [简化方法 11 页](../lecture/atg-methods.pdf#page=11)　｜　相关条目　[R01](#r01) · [R02](#r02)
 
 ### R04
 
@@ -613,27 +615,27 @@ H 的算术传输在两组嵌入上同时选择热数据、格点和相位。M �
 
 ## X　结构化张量与外部应用
 
-以下是理论边界上的四项核对任务。原文有相应结论，仓库已有导读或例子。要标为已初步简化，还需要能替代原证明中具体步骤的论证。
+码张量与带评分外幂各有具体的替代论证。矩阵乘法和算术窗口的应用还需原文中的几何、传输与高度控制。
 
 ### X01
 
-**阿贝尔码的高斯切割公式**　待简化
+**阿贝尔码的高斯切割公式**　已初步简化
 
 对有限阿贝尔群乘积的子群 $C$，切割秩为 $\lvert\pi_J C\rvert\,\lvert\pi_{J^c}C\rvert/\lvert C\rvert$。原文通过按投影次序读码和沿线复制，证明对数切割秩的积分给出谱价。
 
-**简化目标**　统一投影次序变化与商群状态空间的计算。普通张量上平均切割秩可能破坏直和加法，不能声称普遍成立。
+**适用边界**　按方向次序逐个读取投影商群，得到局部编码的最优支撑函数。上界仍沿用沿线复制。不能将切割积分推广到任意张量。
 
-原文输入　[A 码张量][src-X01-1] · [A 投影读码][src-X01-2]　｜　研读稿　[综述 3 页](../lecture/guide.pdf#page=3) · [算术概述 11 页](../lecture/atg.pdf#page=11)　｜　相关条目　[G03](#g03) · [G04](#g04)
+原文输入　[A 码张量][src-X01-1] · [A 投影读码][src-X01-2]　｜　研读稿　[对偶校验 2–4 页](../lecture/tensor-reciprocity.pdf#page=2) · [算术概述 11 页](../lecture/atg.pdf#page=11)　｜　相关条目　[G03](#g03) · [G04](#g04)
 
 ### X02
 
-**带评分外幂的有限长度误差**　待简化
+**带评分外幂的有限长度误差**　已初步简化
 
-极限价格由随机线性扰动后的最大权列基的期望给出。原文还把有限长度最大评分与线性主项之差控制在对数级。
+共同线段增量与上半球比较给出秩一公式。记列基多面体的仿射维数为 $d$，位置宽度为 $W$。分块投影给出 $0\le nF-M_n\le (dW/2)\ln n+O(1)$，每个正维数都有达到首项的例子。
 
-**简化目标**　分开处理一维 logistic 投影、列独立性的组合约束及有限长度误差。已有次模工具不能自动给出随机向量的分布。
+**适用边界**　用自然对数及同一个随机线性函数。覆盖先筛单行，再按联合频率计数。允许同址列，不假设各列入选相互独立。
 
-原文输入　[A 外幂公式][src-X02-1] · [A 一维模型][src-X02-2]　｜　研读稿　[算术概述 11 页](../lecture/atg.pdf#page=11)　｜　相关条目　[G04](#g04)
+原文输入　[A 外幂][src-X02-1] · [A 分块][src-X02-2] · [A 秩一][src-X02-3]　｜　研读稿　[恒等式 2–3 页](../lecture/tensor-identities.pdf#page=2) · [恒等式 5–8 页](../lecture/tensor-identities.pdf#page=5) · [恒等式 13 页](../lecture/tensor-identities.pdf#page=13)　｜　相关条目　[G04](#g04)
 
 ### X03
 
@@ -663,9 +665,9 @@ S 的同时比较先固定跨地方的抽样，再通过有限域上的窗口、
 
 | 先处理哪一步 | 可尝试的做法 | 替代论证须保留什么 |
 | --- | --- | --- |
-| 1　[A04](#a04) 和 [B01](#b01) | 抽出每个方向上的输入投影双射。换用非立方形区域，核对方向积分是否保持。 | 输入比特量、方向分室、边界精度、所有非扩张像上的统一上界。可沿用 [B03](#b03) 的整体均方估计。 |
-| 2　[C01](#c01) | 针对一个四腿恒等张量，直接构造两个和项，各自沿指定切割分解。 | 整数恒等式、正负偏移及两项的因子维数。用 [C03](#c03) 核对换域、零增长和偏移端点。 |
-| 3　[R03](#r03) 和 [R04](#r04) | 写出一轮压缩、路由和恢复，把每个阶段的尺寸、坐标精度、借用线路和输出误差填入同一张表。 | 必须有实际路由，不能只用 [R02](#r02) 的坐标传播。复合后须对所有程序保留严格节省。 |
+| 1　[A02](#a02) 和 [A03](#a03) | 把成批比较的正指数界、分数位与舍入次数放在同一个计算中。高整除分支已有[系数截断](../lecture/tensor-identities.pdf#page=12)。 | 先给精度、再选幂次的顺序及大分母反例，分别控制选择比特和映射高度。 |
+| 2　[E01](#e01) 和 [E02](#e02) | 从有限角点的近似距离出发，逐一检查进入高维极限与排除后的能量替换。 | [中心对称延拓](../lecture/tensor-identities.pdf#page=9)只处理精确距离。原谱保留、恢复成本、开放端口仍需另证。 |
+| 3　[R03](#r03) 和 [R04](#r04) | 写出一轮压缩、路由和恢复。已有[局部整数供给与串联估价](../lecture/tensor-reciprocity.pdf#page=14)。 | 必须有实际路由，不能只用 [R02](#r02) 的坐标传播。复合后须对所有程序保留严格节省。 |
 
 ## 研究问题
 
@@ -676,7 +678,7 @@ S 的同时比较先固定跨地方的抽样，再通过有限域上的窗口、
 
 ## 版本与记录
 
-本次按 [OpenAI Math 的 0364b3e06d1c](https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15) 和 [Reading 的 92ff2d0a5435](https://github.com/iH-3/Reading/commit/92ff2d0a54351edfb3be9637986cfd0dd05d17d9) 编目。以下单独的字母是文献代号。加两位数字的是本清单的步骤编号。
+本次按 [OpenAI Math 的 0364b3e06d1c](https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15) 和 [Reading 的 a8c38acc0249](https://github.com/iH-3/Reading/commit/a8c38acc024917488f664f0502014796b43c4f4b) 编目。以下单独的字母是文献代号。加两位数字的是本清单的步骤编号。
 
 | 代号 | 原文 |
 | --- | --- |
@@ -695,24 +697,29 @@ S 的同时比较先固定跨地方的抽样，再通过有限域上的窗口、
 - [三种简化方法](atg-methods.md)记录固定比例误差、平均泛函和长度运算的输入。
 - [凸对偶审查](tensor-duality.md)记录多线递推、固定整除精度和几何反例。
 - [分块与条件熵审查](tensor-transfer.md)记录系数秩、尾项、计数和正方形例。[核验脚本](tensor-transfer-check.py)仅检查有限例。
+- [局部编码与对偶校验](tensor-reciprocity.md)记录方向通量、对偶群、两线构造与反接及过早截断的反例。
+- [支撑函数与精确恒等式](tensor-identities.md)记录线段增量、带评分外幂的二项熵界和多素数体积界。
 
 **更新办法**　保留已分配的编号。改标时写明原步骤、可核对的替代证明、仍沿用的输入和适用边界，附上页码或行号，保留相应讨论记录。若发现推导缺口，恢复为待简化并写明更正。同步更新本页、专题首页、总览源稿与 PDF 的状态和计数。
 
 **2026-12-31**　首次按单步建表，覆盖 13 组 52 项。本次核对的是论证对应关系和条件，未重新证明全部上游定理，也未对原论文作形式化认证。
+
+**2026-12-31 续记**　[初表](https://github.com/iH-3/Reading/blob/ef8fb895edc5a8260553849800b5c7e1e345dc38/tensor-geometry/raw/theory-map.md)为 29 项已初步简化、23 项待简化。本次将 G04、N04、C01、A01、A04、B01、X01、X02 八项改标，现为 37 项与 15 项。A03 的高整除分支与 R03 的两段局部论证已有替代写法，整体仍列待简化。
 
 [src-G01-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L167-L239
 [src-G02-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L12-L24
 [src-G02-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L792-L817
 [src-G03-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L87-L131
 [src-G03-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L739-L761
-[src-G04-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L140-L251
-[src-G04-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L819-L842
+[src-G04-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L47-L59
+[src-G04-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L120-L138
+[src-G04-3]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L161-L296
 [src-N01-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L36-L79
 [src-N02-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L38-L65
 [src-N02-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L99-L127
 [src-N03-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L87-L169
 [src-N04-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L502-L608
-[src-N04-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L170-L231
+[src-N04-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L184-L241
 [src-C01-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38
 [src-C01-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/crossing-appendix.tex#L97-L141
 [src-C02-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L146-L184
@@ -732,6 +739,7 @@ S 的同时比较先固定跨地方的抽样，再通过有限域上的窗口、
 [src-A02-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1101-L1149
 [src-A03-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1483-L1511
 [src-A03-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1571-L1612
+[src-A03-3]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1623-L1694
 [src-A04-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1712-L1767
 [src-A04-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1908-L1948
 [src-B01-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2140-L2177
@@ -781,7 +789,8 @@ S 的同时比较先固定跨地方的抽样，再通过有限域上的窗口、
 [src-X01-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7023-L7043
 [src-X01-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7183-L7248
 [src-X02-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7462-L7482
-[src-X02-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7692-L7722
+[src-X02-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7537-L7571
+[src-X02-3]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7692-L7808
 [src-X03-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex#L12-L35
 [src-X03-2]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex#L131-L156
 [src-X04-1]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L7243-L7276
