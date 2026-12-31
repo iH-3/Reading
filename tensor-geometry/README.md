@@ -2,7 +2,7 @@
 
 本科导论与原综述合读 E、A 两篇文章。它们共用一个问题。若同一个指标要在几个位置同时出现，局部线性操作需要多少线长？第二篇允许实范数误差和整除误差同时出现。
 
-**专题合读**　[从有限切割秩读出椭圆方程的上同调](../synthetic-arithmetic-cohomology/lecture/torsion-cuts.pdf) · [问题与核验](../synthetic-arithmetic-cohomology/raw/torsion-cuts.md)。由 X01 的有限码公式出发，考察哪些子矩阵数据能由切割秩恢复。此应用不计入简化清单。
+**专题合读**　[从有限切割秩读出椭圆方程的上同调](../synthetic-arithmetic-cohomology/lecture/torsion-cuts.pdf) · [问题与核验](../synthetic-arithmetic-cohomology/raw/torsion-cuts.md)。由 X01 的有限码公式出发，考察哪些子矩阵数据能由切割秩恢复。[续篇](../synthetic-arithmetic-cohomology/lecture/translated-fibers.pdf) 用增广矩阵测量平移障碍及最小表示数。这两项应用不计入简化清单。
 
 ## 理论脉络与简化进度
 

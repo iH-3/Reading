@@ -1,0 +1,198 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={平移纤维的最小检测层级与障碍群},pdfsubject={张量几何、合成算术上同调研读与广义空间}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 平移纤维与障碍群}
+\fancyhead[R]{\small\sffamily\color{accent}复乘椭圆曲线\quad / \quad 有限阿贝尔码}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}平移纤维与障碍群}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\readsrc}[2]{\href{https://github.com/iH-3/Reading/blob/969cd3c108455862afca918db7b00246dd04b1fd/#1}{#2}}
+\newcommand{\gsrc}[2]{\href{https://github.com/iH-3/General-Space/blob/6790a5462347e46be53480e206d5ea693f952ffc/raw/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\Ga}{\gamma}
+\newcommand{\Be}{\beta}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ob}{\mathcal O_D}
+\newcommand{\xiop}[1]{\href{https://github.com/iH-3/X-I-Operator/blob/bbf656d13aac906ae7b4c898357795dcd6a4e05d/XI.tex\#L111-L127}{#1}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 平移纤维的最小检测层级与障碍群\par}
+{\sffamily\color{accent}专题合读 02\quad 2027 年 1 月 1 日\quad 有限码、椭圆方程与 X–I 表示数}
+
+\section[平移后，切割秩看不见什么？]{\sffamily\color{ink}平移后，切割秩看不见什么？}
+在复椭圆曲线 $E=\C/\Z[i]$ 上，取 $B:x\mapsto (x,0)$ 和非零二扭点 $p$。两组方程
+\[
+                   Bx=(0,0),\qquad Bx=(0,p)
+\]
+分别有唯一解和无解。把右端移到左边，在任一含 $p$ 的有限扭点群上看函数图，两张图只差第二个输出字母表的一次置换。于是每个切割秩都相同，加上\readsrc{synthetic-arithmetic-cohomology/lecture/torsion-cuts.tex\#L106-L134}{前篇的输入副本}也一样。
+
+\focus{若要检验一个目标，须让观测能识别它。若要检验一族目标，可把目标当作新输入，再用切割秩测量障碍群。后一种方法还能回答：把所有可解目标写成若干个线性方程的公共零点，最少需要几条方程？}
+
+\key{约定} 令 $R=\Z[i]$，$\Nm z=z\bar z$。给定 $B\in R^{a\times b}$，$a,b\ge1$，写 $H=B(E^b)$，秩 $s=\rk_{\Q(i)} B$。对非零 $\alpha\in R$，
+\[
+             E[\alpha]=\alpha^{-1}R/R\simeq R/(\alpha),
+                   \qquad |E[\alpha]|=\Nm\alpha .
+\]
+目标满足 $c\in E[\Be]^a$，$\Be\ne0$。先选非零 $\Ga$ 使 $\Be\mid\Ga$，置 $G=E[\Ga]$。这里的整除在 $R$ 内，最小层级均按整除关系、相差单位视为相同。
+
+\key{一次指定输出} 用标准基把函数图写为 $\sum_{x\in G^b}e_x\otimes e_{Bx}$。在输出上取对偶基向量 $e_c^*$，剩下
+\[
+                           \sum_{x\in G^b:\ Bx=c} e_x .        \tag{1}
+\]
+不同输入仍是不同坐标，故在任意系数域上，向量非零恰好表示有限层有解。不能改为把分量相加；在特征二下，四个解的系数和已是零。也不能未经检查就把有限层无解当成整体无解。
+
+\where{出发点为\readsrc{synthetic-arithmetic-cohomology/lecture/guide.tex\#L211-L239}{椭圆模型的非齐次纤维}，以及\gsrc{39-derived-equations/derived-equations.tex\#L61}{广义空间 E02} 中保留环境映射与只保留不变量的区别。此处直接计算函数图，未调用一般表示恢复定理。}
+
+\topic{有限层需要放大多少？}
+取 $UBV=\operatorname{diag}(d_1,\ldots,d_s,0,\ldots)$，其中 $U,V$ 可逆，非零 Smith 因子满足 $d_1\mid\cdots\mid d_s$。设 $t=d_s$，秩零时约定 $t=1$。记
+\[
+       t_{(\Be)}=\prod_{\pi\mid\Be}\pi^{v_\pi(t)}
+\]
+为只保留 $\Be$ 的素因子得到的部分，每类相伴素元取一个代表。
+
+\focus{\textbf{定理 1（两个最小层级）}\quad 对所有 $c\in E[\Be]^a$，要求有限层与整体的可解性一致，即
+\[
+                  B(G^b)\cap E[\Be]^a=H\cap E[\Be]^a .        \tag{2}
+\]
+在 $\Be\mid\Ga$ 下，最小层级是 $\Be t_{(\Be)}$。若还要求留住全部有限核因子 $\prod_{i=1}^s E[d_i]$，最小层级改为 $\Be t$。}
+
+\key{证明} 换坐标在所有扭点群上都可逆。写 $c'=Uc$。整体有解当且仅当最后 $a-s$ 个坐标为零，因为每个非零 $[d_i]$ 在 $E$ 上都满射。在有限层上，利用 $G\simeq R/(\Ga)$，对 $g_i=\gcd(\Ga,d_i)$ 有
+\[
+                       [d_i]G=E[\Ga/g_i] .                    \tag{3}
+\]
+事实上，余数环中 $d_i$ 生成的理想等于 $g_i$ 生成的理想，再除以 $\Ga$ 就是右端。由格的包含关系，$E[u]\subseteq E[v]$ 当且仅当 $u\mid v$。
+
+故每个非零行必须满足 $\Be\mid\Ga/g_i$，且这些条件充分。只看末个非零因子即可。对 $\pi\mid\Be$，条件为
+\[
+       v_\pi(\Ga)\ge v_\pi(\Be)+v_\pi(t).
+\]
+其余素元没有约束。保留全部有限核另需 $t\mid\Ga$，给出第二个答案。零秩只需容纳目标。若某行不满足 $\Be\mid\Ga/g_i$，把该行目标取成 $1/\Be\bmod R$，其余行置零，再乘 $U^{-1}$，就有一个被漏掉的整体可解目标。\done
+
+\key{两个检验} $[2]x=p\ne0$，$p\in E[2]$，在 $E[2]$ 上无解，在 $E[4]$ 上可解。改为 $[6]x=p$ 时，检测全部二扭目标仍只需 $E[4]$，若还要保留 $E[6]$ 则要到 $E[12]$。这里所说的最小是针对式 (1) 的直接搜索，不限制先做代数消元的算法。
+
+\topic{用秩比检验层级，测量整族目标}
+对任何有 $b'$ 列的高斯整数矩阵 $A$，记 $I_\alpha(A)=|A(E[\alpha]^{b'})|$。这就是图张量把输入与输出分开时的秩：各非空输出纤维的指示向量支撑不交。若 $\alpha$ 是单位，像大小计为 $1$。
+
+\key{推论 2（无需先求最大 Smith 因子）} 已知 $s$ 时，式 (2) 等价于
+\[
+          \frac{I_\Ga(B)}{I_{\Ga/\Be}(B)}=(\Nm\Be)^s .         \tag{4}
+\]
+原因是乘 $\Be$ 将 $E[\Ga]$ 满射到 $E[\Ga/\Be]$，在有限像上诱导满射，其核恰为式 (2) 的左端。右端由 Smith 坐标知有 $(\Nm\Be)^s$ 个点。左端始终包含于右端，等势就够了。式 (4) 右端除以左端还给出检出子群的指数，即全部整体可解目标数除以本层检出的目标数。
+
+\key{一次添加若干列} 设 $D=\sum_{j=1}^h R c_j\subseteq E[\Be]^a$。定义障碍群为有限 $R$-模
+\[
+                \Ob=D/(D\cap H)\ \subseteq E^a/H .
+\]
+在层级 $\Ga$ 选代表 $c_j=w_j/\Ga\bmod R^a$，把列 $w_j$ 并成矩阵 $W$。$[B\mid W]$ 的新输入是 $h$ 个独立的扭点变量；不是把原图的输出平移。
+
+\focus{\textbf{定理 3（增广秩比）}\quad 若式 (2) 成立，对每个 $z\in R$，
+\[
+             \frac{I_\Ga([B\mid zW])}{I_\Ga(B)}=|z\Ob|.       \tag{5}
+\]
+只检测给定的 $D$ 时，条件可放宽为 $D\cap B(G^b)=D\cap H$。}
+
+\key{证明} 令 $J=B(G^b)$。新列生成的像为 $zD$：变量取 $u/\Ga$ 时，第 $j$ 列贡献 $zu c_j$，与代表选择无关。因此左侧是
+$|(J+zD)/J|=|zD/(zD\cap J)|$。由假设，交集可换成 $zD\cap H$，正得右侧。\done
+
+特别地，$z=1$ 的比值是 $1$ 当且仅当所有指定目标均可解。若取全部系数向量 $\lambda\in (R/(\Be))^h$，则 $\sum_j\lambda_jc_j$ 可解的比例恰为 $1/|\Ob|$，因为这些系数向量满射到障碍群且各纤维等势。
+\topic{从张量切割得到 X–I 最小表示数}
+在 \xiop{X–I 的分离与覆盖问题} 中，点集取 $D$，测试取高斯整数行向量 $u$，零点关系为 $uc=0$。令 $Y=D\cap H$，问使
+\[
+               Y=\{c\in D:u_1c=\cdots=u_kc=0\}
+\]
+成立的最小 $k$，记为 $\mu_D(Y)$。允许空测试族。若只取在整个 $H$ 上消失的行向量，答案是否会变大？
+
+\focus{\textbf{定理 4（表示数公式）}\quad 答案不变。在定理 3 的条件下，令 $\kappa_\pi=R/(\pi)$，有
+\[
+ \begin{aligned}
+  \mu_D(Y)&=\max_{\pi\mid\Be}\dim_{\kappa_\pi} \Ob[\pi]\\
+          &=\max_{\pi\mid\Be}
+            \log_{\Nm\pi}\frac{I_\Ga([B\mid W])}
+                              {I_\Ga([B\mid \pi W])}.
+ \end{aligned}                                                \tag{6}
+\]
+空最大值计 $0$。在全部目标 $D=E[\Be]^a$、$\Be$ 非单位时，答案就是 $a-s$。}
+
+\key{下界} 任意 $k$ 条合格测试在 $D$ 上给出核为 $Y$ 的同态。因此 $\Ob$ 嵌入 $E[\Be]^k$。取被 $\pi$ 消掉的子模，右端变为 $E[\pi]^k\simeq\kappa_\pi^k$，得到所有下界。再由 $|\Ob[\pi]|=|\Ob|/|\pi\Ob|$ 与式 (5) 得第二个等式。
+
+\key{构造达到下界的测试} 取 $U$ 的最后 $e=a-s$ 行组成 $L$。因 $H=\ker L$，可将 $\Ob$ 识别为 $L(D)\subseteq E[\Be]^e$。在 $E[\Be]\simeq R/(\Be)$ 下，取这个子模在 $R^e$ 中的逆像 $\Lambda$，它包含 $\Be R^e$。对格的包含取 Smith 形，存在 $P\in{\rm GL}_e(R)$ 使
+\[
+                P\Lambda=\bigoplus_{i=1}^e h_iR,\qquad
+                 h_1\mid\cdots\mid h_e\mid\Be .
+\]
+故 $PL(D)$ 的坐标子模同构于 $R/(\Be/h_i)$。设非零项有 $k$ 个，恰为前 $k$ 项。若 $k>0$，取 $\pi\mid\Be/h_k$，该素元整除全部前 $k$ 个商，故 $\dim_{\kappa_\pi}\Ob[\pi]=k$。取 $PL$ 的前 $k$ 行即达下界，且这些行在 $H$ 上为零。$k=0$ 或 $e=0$ 时无需测试。\done
+
+\topic{同样多的障碍，可能需要不同数目的方程}
+\key{例 5（一个群阶不够）} 取 $B:x\mapsto(x,0,0)$，$\Be=\Ga=4$。在末两坐标中分别放
+\[
+ D_1=0\times E[4]\times0,\qquad D_2=0\times E[2]\times E[2].
+\]
+两组都与 $H$ 只交于零，因此障碍群的大小都是 $16$。在 $R$ 中 $4$ 与 $(1+i)^4$ 相伴。取 $\pi=1+i$，第 3 页的增广测试给出
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+目标族 & $I_4(B)$ & $I_4([B\mid W])$ & $I_4([B\mid\pi W])$ & 最少测试数\\
+\midrule
+$D_1$ & 16 & 256 & 128 & 1\\
+$D_2$ & 16 & 256 & 64  & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+两族的可解比例均为 $1/16$，但第二族不存在一条线性方程能在 $D_2$ 内单独选出零点。相反，在 $0\times E[2]\times E[3]$ 中，直接检查两个坐标虽不可删去任一条，却能改用一条和式，因为 $E[2]\cap E[3]=0$。这是极小表示与最小表示的差别。
+
+\key{例 6（层级不足会把可解目标误计为障碍）} 取 $B:x\mapsto(2x,0)$ 和 $D=E[2]^2$。在二扭层 $J=0$，增广秩比为 $16$，但其中包括第一坐标的假障碍。在四扭层 $J=E[2]\times0$，秩比为 $4$，恰与全局障碍群 $E[2]$ 相符。由式 (4)，相应的层级检验值为 $1$ 与 $4$，只有后者达标。
+
+\key{回到导出纤维} 一旦判明 $Bx=c$ 有解，任选解平移源，并平移目标，就把给定纤维识别为齐次零纤维。由\readsrc{synthetic-arithmetic-cohomology/lecture/torsion-cuts.tex\#L72-L96}{前篇引理 1} 得
+\[
+ P_{B,c}(v)=
+ \begin{cases}
+ \displaystyle\left(\prod_{i=1}^s\Nm d_i\right)
+       (1+v)^{b-s}(1+v^{-1})^{a-s},&c\in H,\\[2pt]
+ 0,& c\notin H.
+ \end{cases}
+\]
+空纤维时拉回复形的支撑为空。仅为判定目标而选的最小层级未必留住所有有限核，故不能无条件用它计算式中的乘积。
+
+\topic{哪些读数需要改变张量？}
+\key{局部操作可以省去副本} 给定 $M\in R^{r\times n}$ 和指定的 $B=M_{U,S}$。不增加输入副本，仍然可以得到 $B$ 的函数图，代价是允许依所问子矩阵分别作局部收缩：
+\[
+ \sum_{x\in G^n} e_x\otimes e_{Mx}
+ \quad\longmapsto\quad
+ \sum_{x_S\in G^{|S|}} e_{x_S}\otimes e_{Bx_S}.
+\]
+具体地，在 $j\notin S$ 的每个输入位置用 $e_0^*$，在 $i\notin U$ 的每个输出位置用 $\sum_{g\in G} e_g^*$。第一步强迫 $x_{S^c}=0$，第二步忘掉多余输出。保留的输入标签相异，每项系数仍为 $1$，在正特征中也成立。切开剩下的输入、输出即可得到 $I_\Ga(B)$；再指定输出可做式 (1) 的检验。
+
+\focus{前篇的任务是在同一个未改动的张量上只问切割秩。本篇允许按目标作收缩，或者把目标写成增广列后再作一次新的切割。这两种观测都严格超出了仅询问原图码切割秩的范围，因而不与逆转置反例冲突。}
+
+\key{如何选用} 已知一个目标且有输出标记时，用式 (4) 确证层级，再用式 (1) 判断有无解。若只知道如何测量不同矩阵的切割秩，可把该目标作一列，在有效层级用式 (5) 比较。若目标成族，式 (6) 还给出最少测试数；构造具体测试行需有子模的坐标，不能从这个数本身读出行向量。
+
+\key{范围与出处} 全篇使用 $\C/\Z[i]$，检验对象为有限扭点族。有限图张量的系数域与椭圆曲线的底域分开。一般非扭目标、任意导出零点和原论文的算术闭路不在结论内。
+\where{几何背景：\href{https://math.mit.edu/classes/18.783/2022/LectureNotes16.pdf}{MIT 18.783，Lecture 16}。研读来源：\readsrc{synthetic-arithmetic-cohomology/lecture/guide.tex\#L211-L239}{问题 D}、\readsrc{tensor-geometry/lecture/tensor-reciprocity.tex\#L181-L213}{有限阿贝尔码}、\xiop{X–I 分离与表示数}。第 2–4 页的公式是在上述具体模型中的推导，不主张文献优先权。}
+\end{document}

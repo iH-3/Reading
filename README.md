@@ -12,6 +12,8 @@
 
 [从有限切割秩读出椭圆方程的上同调](synthetic-arithmetic-cohomology/lecture/torsion-cuts.pdf) · [问题与核验](synthetic-arithmetic-cohomology/raw/torsion-cuts.md) · [TeX](synthetic-arithmetic-cohomology/lecture/torsion-cuts.tex)。把张量几何的有限码切割用于合成算术上同调研读稿的椭圆曲线模型，区分整矩阵与全部坐标子矩阵的恢复。
 
+[平移纤维的最小检测层级与障碍群](synthetic-arithmetic-cohomology/lecture/translated-fibers.pdf) · [问题与核验](synthetic-arithmetic-cohomology/raw/translated-fibers.md) · [TeX](synthetic-arithmetic-cohomology/lecture/translated-fibers.tex)。以增广图码的切割秩计算可解目标的比例和 X–I 最小表示数。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。

@@ -29,12 +29,14 @@
 
 [六页讲义](lecture/torsion-cuts.pdf) · [TeX](lecture/torsion-cuts.tex) · [讨论记录](raw/torsion-cuts.md) · [算例核验](raw/check_torsion_cuts.py)。从问题 D 的五行算例出发，用两级充分扭点的函数图恢复上同调维数。第 4 页给出普通图码的逆转置反例，第 5 页给出逐素恢复判据。
 
+[续篇：平移纤维的最小检测层级与障碍群](lecture/translated-fibers.pdf) · [TeX](lecture/translated-fibers.tex) · [讨论记录](raw/translated-fibers.md) · [算例核验](raw/check_translated_fibers.py)。区分只检测整体可解性与同时保留有限核；再用增广秩比计算最少需要多少条线性方程。
+
 ## 编译
 
 安装 XeLaTeX、Noto Serif CJK SC、Noto Sans CJK SC 和 DejaVu Sans。在专题根目录执行以下命令，输出保存在各源稿旁。
 
 ```sh
-for f in lecture/guide lecture/torsion-cuts teaching/problems teaching/solutions; do
+for f in lecture/guide lecture/torsion-cuts lecture/translated-fibers teaching/problems teaching/solutions; do
   (cd "$(dirname "$f")" && latexmk -xelatex -halt-on-error "$(basename "$f").tex") || exit 1
 done
 ```
