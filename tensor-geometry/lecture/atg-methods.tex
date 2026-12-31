@@ -1,0 +1,660 @@
+% !TeX program = xelatex
+% 需安装 Noto Serif CJK SC、Noto Sans CJK SC、Latin Modern 与 TeX Live。
+% 在此目录中执行两次 xelatex atg-methods.tex。
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,graphicx,booktabs,tabularx}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=30pt}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\definecolor{ink}{HTML}{172E3A}
+\definecolor{sea}{HTML}{105B70}
+\definecolor{accent}{HTML}{A54821}
+\definecolor{muted}{HTML}{50646F}
+\definecolor{mist}{HTML}{ECF4F6}
+\definecolor{light}{HTML}{F2F5F6}
+\definecolor{linecol}{HTML}{BED0CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={算术张量几何的三种简化方法},
+  pdfsubject={带权配分函数、带长度的模格与次模函数的凸延拓},
+  pdfauthor={ATG 研读笔记},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\folio}{\ifnum\value{page}<10 0\fi\thepage}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\textbf{ATG}\quad / \quad 研究笔记修订稿}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{muted}\hyperlink{pg1}{导读}\quad / \quad\hyperlink{pg17}{索引}}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{muted}算术张量几何\quad / \quad 理论方法}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\folio}\enspace{\color{linecol}/}\enspace 17}
+\renewcommand{\headrule}{{\color{linecol}\hrule height .45pt width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{4.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.21}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\txt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\sect}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{sea}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\smalltext}{\sffamily\fontsize{9.5}{14.8}\selectfont}
+\newcommand{\goto}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\start}[3]{\ifnum#1>1\clearpage\fi
+  \hypertarget{pg#1}{}\bookmark[dest=pg#1,level=0]{#3}%
+  {\sffamily\bfseries\color{accent}\fontsize{10}{14}\selectfont #2\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{21}{28}\selectfont #3\par}\nobreak\vspace{1pt}}
+\newcommand{\note}[2]{\par\addvspace{8pt}\begingroup
+  \setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.4}{16.5}\selectfont\key{#1}\enspace #2}}\par\endgroup}
+\newcommand{\where}[1]{\par\vfill\begingroup\color{linecol}\hrule height .5pt
+ \vspace{4pt}{\smalltext\color{muted}\textbf{原文定位}\enspace #1\par}\endgroup}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}\newcommand{\PP}{\mathcal P}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rev}{0364b3e06d1c3b91010358658966a9ae79491f15}
+\newcommand{\base}{https://github.com/openai/math/blob/\rev}
+\def\pathA{preprints/Arithmetic-tensor-geometry-December-11-2026}
+\def\pathH{preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}
+\def\pathM{preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}
+\def\pathP{preprints/The-p-adic-Schanuel-conjecture-December-11-2026}
+\def\pathS{preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}
+\newcommand{\paperpath}[1]{\csname path#1\endcsname}
+\newcommand{\source}[4]{\href{\base/\paperpath{#1}/build/main.tex\#L#2-L#3}{#4}}
+\newcommand{\pdfref}[2]{\href{\base/\paperpath{#1}/paper.pdf}{#2}}
+\newcommand{\sep}{\enspace{\color{linecol}\textbar}\enspace}
+\tikzset{flow/.style={-{Stealth[length=2.0mm,width=1.55mm]},line width=.78pt,draw=sea},
+  aux/.style={draw=muted,line width=.7pt,densely dashed,-{Stealth[length=1.8mm]}},
+  box/.style={rectangle,rounded corners=1.2mm,fill=mist,align=center,
+  font=\sffamily\fontsize{10}{14}\selectfont,minimum height=14mm,inner sep=1.5mm},
+  major/.style={box,fill=sea,text=white},
+  smallbox/.style={box,fill=light,font=\sffamily\fontsize{9.4}{13}\selectfont}}
+\newcommand{\HH}{\mathsf h}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\capD}{\mathcal D}
+\newcommand{\meet}{\mathbin{\wedge}}
+\newcommand{\join}{\mathbin{\vee}}
+\newcommand{\Frob}[1]{\lVert #1\rVert_F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ps}{\mathop{\rm LSE}\nolimits}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\law}[2]{\par\addvspace{7pt}\noindent\key{#1}\enspace #2\par}
+\newcommand{\ra}{\longrightarrow}
+\begin{document}
+\color{ink}
+
+\start{1}{研读修订稿\quad / \quad 2026 年 12 月 31 日}{算术张量几何的三种简化方法}
+{\sffamily\fontsize{14}{19}\selectfont 带权配分函数、带长度的模格与次模函数的凸延拓\par}
+\vspace{4pt}
+共享指标的代价下界能否容忍固定比例的范数误差？若整除精度逐渐提高，答案是肯定的。最短的证明只需在原来的张量上做一次平均。关键在于先指定平均系数所用的分母，再决定需要多少个样本。
+
+\note{固定比例误差下的渐近下界\quad 本文推论}{固定第 2 页的共享指标张量 $Y$ 及偶数 $D\ge2$。假设存在模谱 $k$ 维平坦空间。设 $Y^{\otimes n}=Z_n+G_n+L_n$，逐坐标满足
+\[
+ Z_n\in D^{-B_n}\Z,\qquad G_n\in D^{Q_n}\Z,\qquad B_n\ge0,\quad Q_n\ge1
+\]
+指数均为整数。若 $Q_n\to\infty$、$B_n=o(Q_n)$，且存在固定 $\epsilon_*<1$ 使 $\Frob{L_n}\le\epsilon_*\Frob{Y^{\otimes n}}$，则
+\[
+             \liminf_{n\to\infty}\frac{\cost(Z_n)}{n}\ \ge\ w(Y).
+\]
+这里 $w(Y)$ 是共享指标的几何代价，$\cost$ 是普通谱值的上确界。}
+
+\sect{两条证明路线}
+\centered{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,text width=3.3cm] (a) at (1.85,2.02) {A 定理 8.1\\双误差估计};
+\node[box,text width=3.3cm] (b) at (1.85,0) {A 引理 7.1、8.2\\边界通量与辅助线};
+\node[box,text width=4.4cm] (c) at (6.76,2.02) {带符号置换平均\\同时控制两种精度};
+\node[box,text width=4.4cm] (e) at (6.76,0) {带权估计 W 与相关性 C\\优化后得到有限估计 (3)};
+\node[major,text width=3.15cm] (f) at (11.58,1.01) {固定误差下的\\每份代价下界};
+\draw[flow] (a)--(c);\draw[flow] (b)--(e);
+\draw[flow] (c.east)--++(.38,0)|-([yshift=3mm]f.west);
+\draw[flow] (e.east)--++(.38,0)|-([yshift=-3mm]f.west);
+\end{tikzpicture}}
+\goto{2}{第 2--3 页}给出短证。\goto{4}{第 4--10 页}用另一条路线推导有限估计和同时选择。两条路线都用到原文的投影思想，短证不调用 W、C 或 (3)。
+
+\sect{其余技术段落}
+\goto{11}{第 11 页}把三处线路替换的精度计算放到同一公式下。\goto{12}{第 12--14 页}用有向距离重写消元、探针转移与窗口测试。\goto{15}{第 15--16 页}用次模凸性处理平方距离。\goto{17}{第 17 页}列出五篇原文和引用范围。
+\sect{结论的边界}
+原文 A 推论 1.2 允许整除精度有界，要求相对误差趋零。上面的推论允许相对误差保持在 $1/2$，但要求整除精度趋于无穷。第 9 页的有限估计给出兼容这两种情形的条件。
+\vfill
+{\smalltext\color{muted}本文以所引预印本的结果为前提。标作「本文」的推导不作首创性声明。页脚链接指向固定版本的源码。\par}
+
+\start{2}{一\quad / \quad A §§3、5、8}{固定目标与原文的双误差估计}
+取非空有限点集 $S\subset\R^k$，同点因子合并。允许共享指标重复、支撑相交。记
+\[
+ Y=\bigotimes_{\nu=1}^h D_{I_\nu}(d_\nu),\qquad
+ D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j^{(x)},\qquad
+ w(Y)=\sum_{\nu=1}^h\Delta(I_\nu)\log_2 d_\nu .
+\]
+这里 $\varnothing\ne I_\nu\subseteq S$，$d_\nu$ 是正整数。令 $g$ 为标准高斯向量，取
+\[
+ \Delta(I)=\sqrt{2\pi}\,\EE\max_{x\in I}\langle g,x\rangle,\qquad \Delta=\Delta(S).
+\]
+平面上取凸包半周长，线段取长度，单点取零。对数默认以二为底。
+
+\sect{哪些性质可以对上确界使用？}
+取 $F=\R$ 或 $\C$。令 $H$ 遍历整个 $\R^k$ 上的普通相容谱泛函，二元线按欧氏长度计。A 定理 4.2 给出 $H(Y)=w(Y)$。置 $\cost(T)=\sup_H H(T)$，零张量取 $-\infty$。非零张量谱值非负。每个 $H$ 在张量积下可加，对逐点线性限制单调，故
+\[
+ \cost(U\otimes V)\le\cost(U)+\cost(V),\qquad
+ \cost\Big(\sum_{j=1}^m T_j\Big)\le\max_j\cost(T_j)+\Delta\log_2m .
+\]
+第二式因同一输出格式上的和是直和的限制。非零数乘及逐点可逆变换不改谱值。把所有指标移到同一点，得到固定格式 $Y^{\otimes n}$ 上对任意 $T$ 的界 $\cost(T)\le C_Y n$。例如可取 $C_Y=\sum_\nu(\log_2 d_\nu)\sum_{x\in I_\nu}\|x-o\|$，其中 $o$ 是任一固定点。
+
+\sect{短证所用的原文输入}
+假设存在模谱 $k$ 维平坦空间。A 定理 5.8 对每个正整数 $k$ 给出这一存在性。设 $Y=Z+G+L$，逐坐标有 $Z\in D^{-B}\Z,\ G\in D^Q\Z$，其中 $D\ge2$ 固定且为偶数，$B\ge0,Q\ge1$ 为整数。写 $\epsilon=\Frob L/\Frob Y$，其中范数为 Frobenius 范数。令
+\[
+ \alpha=\log_2(1+3\epsilon),\quad \beta=B/(B+Q),\quad
+ \theta=1-\alpha-\beta,\quad K_T=(\cost(T)-w(Y))_+,\quad K_0=0.
+\]
+\note{A 定理 8.1}{若 $\theta>0$，则
+\[
+ \theta(w(Y)-\cost(Z))
+ \le\alpha K_L+\beta K_G+\Delta\HH(\theta,\alpha,\beta).
+ \tag{A}
+\]
+$\HH(p)=-\sum_i p_i\log_2 p_i$，约定 $0\log_2 0=0$。应用到 $Y^{\otimes n}$ 时 $w$ 变成 $nw(Y)$，$\Delta$ 不变，两项 $K$ 均为 $O_Y(n)$。}
+
+平面上 $D=2$ 时，A 推论 1.2 取 $\epsilon_n\to0$ 且 $B_n/Q_n\to0$，允许 $Q_n$ 有界。固定误差时 $\alpha_n$ 可能大于一，须先改变分解才能调用 (A)。
+\where{\source{A}{658}{691}{A 谱与直和}\sep\source{A}{819}{842}{对角律}\sep\source{A}{1275}{1294}{5.8}\sep\source{A}{2030}{2066}{8.1}\sep\source{A}{276}{305}{1.2}}
+
+\start{3}{一\quad / \quad 本文推导}{固定比例误差的直接证明}
+记 $T=Y^{\otimes n}$，$X=Z_n+G_n=T-L_n$，$\epsilon=\Frob{L_n}/\Frob T<1$。逐坐标的分母条件保证 $X$ 为实张量。写
+\[
+ a=\frac{\langle X,T\rangle}{\Frob T^2},\qquad
+ t=\frac{\Frob X^2}{\Frob T^2}.
+\]
+由 Cauchy 不等式和范数展开，$1-\epsilon\le a\le1+\epsilon$，$t=2a-1+\epsilon^2<2a$，且 $t\le4$。特别地 $a>0$。又 $Z_n\ne0$，否则 $T$ 的每个单位坐标距 $G_n$ 的对应坐标至少为一。
+
+\sect{先定分母，再定样本量}
+沿用 A 定理 8.3 的随机作用。对 $T$ 的每个共享指标，前 $|I|-1$ 条腿逐字母独立取均匀符号，最后一条腿取其逐字母乘积。再对这些腿使用同一均匀字母置换。各指标独立。字母不一致的坐标平均为零，一致的坐标被均匀化，故 $\EE UX=aT$。单点指标只需置换。每个 $U$ 都是逐点正交的带符号置换，保持两种坐标格。
+
+取 $c=\lfloor\sqrt{\min(n,Q_n)}\rfloor$，$m=\lceil D^c/a\rceil$，$\delta=m-D^c/a\in[0,1)$。对独立样本 $U_j$ 记 $\mathcal A(V)=D^{-c}\sum_{j=1}^{m}U_jV$。方差可加，舍入偏差与中心化部分正交，故
+\[
+ \begin{aligned}
+ \frac{\EE\Frob{\mathcal A(X)-T}^2}{\Frob T^2}
+ &=D^{-2c}\big[m(t-a^2)+\delta^2a^2\big]\\
+ &\le D^{-c}(t/a-a)+D^{-2c}t\le 2D^{-c}+4D^{-2c}.
+ \end{aligned}
+\]
+因为 $\delta^2\le\delta<1$，第一行的舍入贡献至多为 $D^{-2c}t$。固定一组使平方误差不超过期望的样本。令 $Z'=\mathcal A(Z_n),G'=\mathcal A(G_n),L'=T-Z'-G'$，则 $\Frob{L'}/\Frob T\to0$。
+
+\sect{把两种精度逐一代回}
+由 $c\to\infty$、$c=o(Q_n)$ 和 $c=o(n)$，对充分大的 $n$ 有
+\[
+ B'=B_n+c,\quad Q'=Q_n-c\ge1,\qquad
+ \beta'=\frac{B_n+c}{B_n+Q_n}\to0,\qquad \log_2 m=o(n).
+\]
+前两式给出 $Z',G'$ 的合法指数。最后一式由 $a\ge1-\epsilon_*$ 得到。此时 $\alpha'\to0$，故 (A) 的 $\theta'\to1$。右端为 $o(n)$，于是
+\[
+ nw(Y)-o(n)\le\cost(Z')\le\cost(Z_n)+\Delta\log_2m=\cost(Z_n)+o(n).
+\]
+这就证明了首页结论。若只假定 $\epsilon_n<1$ 且 $-\log_2(1-\epsilon_n^2)=o(n)$，仍有 $-\log_2 a\le1-\log_2(1-\epsilon_n^2)$，同一证明成立。这里仍要求 $Q_n\to\infty$ 和 $B_n=o(Q_n)$。
+\note{只要求每次误差小于一会怎样？}{取两点相距一，$Y=I_2$，$Z_n$ 只保留 $I_{2^n}$ 的首个对角元，$G_n=0$，$B_n=0,\ Q_n=n$。此时 $\epsilon_n^2=1-2^{-n}<1$，而 $\cost(Z_n)=0$，每份目标代价为一。}
+\where{\source{A}{2392}{2410}{A 随机投影}\sep\source{A}{2030}{2066}{8.1}\sep\goto{9}{有限估计与三角形例子}\sep\goto{17}{依赖范围}}
+
+\start{4}{一\quad / \quad 多种整除精度}{用两个乘子代替逐类计数}
+现在从 A 的边界通量引理重新出发，给出能保留有限误差项的第二种证明。沿用第 2 页的 $F,k,D,Y$ 及模谱平坦空间假设。第 4--10 页的推导先假定 $S$ 是各支撑之并，$|I_\nu|,d_\nu\ge2$，故 $\Delta>0$。退化因子的处理见第 7、9 页。
+
+\sect{保留直和的精确加法}
+在任一普通谱空间内，设输出点上的二元共享标记值为 $d'$。若 $d'>0$，则 $2^{H/d'}$ 对这些点上的直和可加。将每个直和块映到同一输出格式，得到
+\[
+ H\Big(\sum_{j=1}^M T_j\Big)\le\ps_{d'}\big((H(T_j))_j\big),\qquad
+ \ps_d(x)=d\log_2\sum_j2^{x_j/d},\quad \ps_0(x)=\max_j x_j .
+\]
+若输出点合并为一点，用 $d'=0$ 的约定。零项可略去。这里 $\ps$ 表示先取指数、求和、再取对数。对实向量 $x$ 有
+\[
+ \ps_d(x)=\max_{a_i\ge0,\,\sum_i a_i=1}\Big(\sum_i a_i x_i+d\HH(a)\Big).
+\]
+当 $d>0$ 时，差额是 $d$ 乘以 $a$ 相对归一化权重 $2^{x_i/d}$ 的相对熵。因此
+$\ps_{d'}(x)-\ps_d(x)\le(d'-d)_+\log_2 M$。此处保留一般的 $d'$，因为非扩张像上的标记值尚未由 $\Delta$ 控制。
+
+\sect{赋予每一项一个合法的整除指数}
+设 $Y=L+\sum_{i=1}^{m}X_i$，写 $X_0=L$。给定整数 $q_i$ 满足 $X_i\in D^{q_i}\Z$，包括 $i=0$。负数表示分母。仅用这些整除关系，不对合数 $D$ 假定赋值律。略去零项，置 $p_i=\cost(X_i)$、$e_i=\one_{\{i=0\}}$。沿用第 2 页的 $\epsilon,\alpha$。若 $L=0$ 就无第零项。
+\note{带权估计 W\quad 本文推导}{对任意 $s,\tau\ge0$，有
+\[
+ w(Y)\ \le\ s\alpha+\Delta\log_2
+      \sum_{i\ge0}2^{(p_i-s e_i-\tau q_i)/\Delta}.
+ \tag{W}
+\]
+其中 $s$ 对应小范数修正次数，$\tau$ 对应总整除指数。两者只用于估价，不参与张量运算。}
+当 $L=0$ 时，记右端为
+\[
+ \Psi_\tau((X_i,q_i)_{i\ge1})=\Delta\log_2\sum_{i\ge1}2^{(p_i-\tau q_i)/\Delta}.
+\]
+第 5 页把 (W) 所需的两个约束转化为两种足够小的边界误差。第 6 页说明怎样在保留的项里合并同类项而无需记录每个 $i$ 的重复次数。
+\where{\source{A}{668}{691}{A 直和与普通和}\sep\source{A}{1738}{1759}{7.1}\sep\source{A}{2068}{2110}{8.2}\sep\goto{7}{凸对偶}\sep\goto{8}{近似版本}}
+
+\start{5}{一\quad / \quad 带权估计的证明 · 上}{让两种误差分别满足边界条件}
+固定分解及 $s,\tau\ge0$、$\rho,\eta>0$。A 引理 8.2 给出两组辅助线 $P,P_0$，在它们与 $S$ 的公共有限扩张的任意非扩张像上，所有 $i$ 同时满足
+\[
+ H(X_i)+H(P)\le p_i+w(P)+\rho,\qquad
+ d'+H(P_0)\le\Delta+w(P_0)+\rho .
+\]
+第二式用二元共享标记作测试。每份附一组 $P$ 与 $c=\lceil\log_2(m+1)\rceil$ 组 $P_0$，总线价记为 $w_P=w(P)+cw(P_0)$。在非扩张像上每条辅助线的值都不超过原长。
+
+\sect{沿用 A §8 的格盒、扫描与通量}
+给扩张后的每个位置 $x$ 一个格轴 $e_x$，总数为 $r$，令 $\pi(e_x)=x$。在 $o\in\{1,\dots,R\}^r$ 放 $t=R^3$ 份附线的 $Y$。标记的 $x$ 端放在 $\pi(o+e_x)/R$，同一格点同一标记的校验要求各字母在对应循环群中的和为零。缺少相邻副本的端口形成边界。写 $N=tR^{r-1},\ n=tR^r=RN$。本页的 $n$ 只表示盒中副本数。
+
+沿一般方向，按中心投影从大到小扫描。每个标记的最大投影端由校验的其余端唯一确定。带符号置换不改变唯一性。故理想边界的非零系数为 $\pm1$，支撑到每个方向室的输入字投影均为双射。边界共有 $O(N)$ 比特。每份对方向积分的贡献为 $(w(Y)+w_P)/R$，因为除各标记的最大投影外，线性项积分均为零。总通量为 $N(w(Y)+w_P)$。
+
+\sect{只在控制完范数之后展开整除项}
+先只展开 $L$ 与 $Y-L$。固定一个扫描方向，逐腿独立取均匀带符号置换，同一位置的不同展开项共享这些置换。对每步矩阵 $V$，若输入有 $d_{\rm in}$ 种，则 $\EE\widetilde V^*\widetilde V=\Frob V^2 I/d_{\rm in}$。理想副本与校验的比值是一，换成 $L$ 与 $Y-L$ 后分别至多是 $\epsilon^2,(1+\epsilon)^2$。逐步取条件期望，再用均方根三角不等式，出现超过 $(\alpha+\eta)n$ 次 $L$ 的项之和的均方根范数至多为
+\[
+ 2^{O(N)}\!\!\sum_{j>(\alpha+\eta)n}\binom nj\epsilon^j(1+\epsilon)^{n-j}
+ \le2^{O(N)}(1+3\epsilon)^n2^{-(\alpha+\eta)n}=2^{O(N)-\eta n}.
+\]
+固定一组达到此上界的置换。被丢弃的和可用 $D^{h_N}$ 清分母，其中 $h_N=n\max_i(0,-q_i)$。再将其余项完全展开，丢弃总指数 $\sum q_i>\eta n$ 的字，求和按位置并计入所有已选的 $L$。每个这样的字收缩后仍是 $D^{\lceil\eta n\rceil}$ 的整数倍，因为其余操作只使用整数。
+
+\note{两种精度要使用同一个尺度}{由 $n/N=R\to\infty$，取 $\lambda_N=\eta R/(3\log_2D)$。当 $R$ 足够大时，范数误差逐项至多 $D^{-\lambda_N N}$，整除指数至少 $\lceil\lambda_N N\rceil$。又 $h_N=O(n)$，所以 $\log_2(2+h_N)=o(N)$。这正是 A 引理 7.1 所需的精度。若先展开整除项，估计 $\|Y-L\|_F$ 的那一步将无法逐项使用。}
+\where{\source{A}{2074}{2110}{A 辅助线}\sep\source{A}{2112}{2177}{格盒与扫描}\sep\source{A}{2197}{2226}{通量}\sep\source{A}{2227}{2287}{两次截断}}
+
+\start{6}{一\quad / \quad 带权估计的证明 · 下}{每个中心只需记录两个整数}
+在一个中心，对字 $v=(i_1,\ldots,i_t)$ 记 $j(v)=\sum_h e_{i_h}$、$q(v)=\sum_h q_{i_h}$。先固定各中心的这两个整数。两条截断只依赖它们的全局和，故可在收缩之前按中心分别求和。所有字使用相同的辅助线及其置换，辅助线可整体提出。
+
+\sect{用辅助线抵消选择代价的变化}
+先用未缩放的距离。令 $\mathcal V$ 是该中心的一个非空 $(j,q)$ 类，$M=|\mathcal V|\le2^{ct}$。记 $x_v=\sum_h p_{i_h}$。由上页的第一条测试及直和不等式，局部和连同全部辅助线的值至多为
+\[
+ t(w(P)+\rho)+ctH(P_0)+\ps_{d'}((x_v)_{v\in\mathcal V}).
+\]
+上式已将 $tH(P)$ 抵消。由第 4 页的斜率界和第二条测试，
+\[
+ \ps_{d'}(x)-\ps_\Delta(x)
+ \le ct(d'-\Delta)_+\le ct\big(w(P_0)-H(P_0)+\rho\big).
+\]
+因而总上界为 $tw_P+(1+c)t\rho+\ps_\Delta(x)$。对每个字提出同一个 $sj+\tau q$，再把正项之和扩大到全部字，得到
+\[
+ \begin{aligned}
+ \ps_\Delta(x)
+ &=sj+\tau q+\Delta\log_2\sum_{v\in\mathcal V}
+       \prod_{h=1}^t2^{(p_{i_h}-s e_{i_h}-\tau q_{i_h})/\Delta}\\
+ &\le sj+\tau q+t\Delta\log_2\sum_i2^{(p_i-s e_i-\tau q_i)/\Delta}.
+ \end{aligned}
+\]
+
+\sect{回到边界上的统一上界}
+按 A §7 开头的延拓论证，可先把终端的非扩张映射延拓到内部，再在同点收缩。将像空间的距离和谱值一起乘 $R$ 可使用未缩放的测试，故总估计再除以 $R$。这不要求给定泛函对点的伸缩齐次。保留的表满足 $\sum j\le(\alpha+\eta)n$、$\sum q\le\eta n$。记 W 右端为 $K$，则每个表的上界为 $N[K+w_P+(s+\tau)\eta+(1+c)\rho]$。
+
+将终端移到固定细网格，使统一上界与通量各改变至多 $\rho N$。方向室和输入腿保留原标号。每中心的 $q$ 在 $t\min_i q_i$ 与 $t\max_i q_i$ 之间，故整数对仅 $O(t^2)$ 种。网格上用生成树控制选择代价，合并全部表只增加 $O(R^r\log(t+1))=o(N)$。
+
+第 5 页的两个误差分别为 $2^{-\omega(N)}$ 的小量与 $D^{\omega(N)}$ 的倍数，且 $\log(2+h_N)=o(N)$。保留的和非零，否则单位系数不能复原。A 引理 7.1 给出
+\[
+ w(Y)\le K+(s+\tau)\eta+(3+c)\rho+o(1).
+\]
+先令 $R\to\infty$，再令 $\rho,\eta\downarrow0$ 即得 W。此处固定了分解，无需对以后的张量幂一致。
+\where{\source{A}{1712}{1729}{A 统一上界与延拓}\sep\source{A}{1738}{1759}{7.1}\sep\source{A}{2289}{2320}{逐中心选择}\sep\source{A}{2338}{2353}{网格}}
+
+\start{7}{一\quad / \quad 凸对偶}{从带权估计恢复双误差下界}
+把频率向量放在概率单纯形中。带权估计 W 与下式等价，$a_0$ 在没有小误差项时解释为零。
+\[
+ w(Y)\le
+ \max_{\substack{a_i\ge0,\ \sum a_i=1\\ a_0\le\alpha,\ \sum a_iq_i\le0}}
+  \left\{\sum_i a_i p_i+\Delta\HH(a)\right\}.
+ \tag{1}
+\]
+充分性来自第 4 页的熵公式。反过来，在 W 的右端对 $s,\tau\ge0$ 取下确界。对固定乘子，最大化减去线性罚项后的熵表达式恰好给出对数配分函数。极小极大定理允许交换次序，因为概率单纯形紧凸，目标对频率凹连续、对乘子仿射。也可先在 $[0,M]^2$ 交换次序，所得罚项为 $M[(a_0-\alpha)_++(\sum a_iq_i)_+]$。由 W，最大值至少为 $w(Y)$，故最优点的违约量为 $O(1/M)$。取收敛子列即得 (1)。
+
+\sect{三项分解只需代入一次}
+沿用 (A) 的 $Y=Z+L+G$。零项取零频率。令 $q_Z=q_L=-B$、$q_G=Q$。$L$ 的分母条件自动成立。写 $a_L=l,a_G=g,a_Z=z$，则频率满足
+\[
+    0\le l\le\alpha,\qquad 0\le g\le\beta=\frac B{B+Q},\qquad z=1-l-g.
+\]
+设 $\theta=1-\alpha-\beta>0$，写 $w=w(Y)$。此时 $z\ge\theta$，对 (1) 的最优解有
+\[
+ w-\cost(Z)\le \frac{l K_L+g K_G+\Delta\HH(z,l,g)}{z}.
+\]
+右端关于 $l,g$ 分别不减。令 $u=l/z$、$v=g/z$，则
+\[
+ \frac{\HH(z,l,g)}{z}
+ =(1+u+v)\log_2(1+u+v)-u\log_2u-v\log_2v .
+\]
+对 $u$ 求导得到 $\log_2((1+u+v)/u)>0$，$v$ 同理，边界用连续性。以 $\alpha,\beta$ 代入上界便得到 A 8.1 的原系数
+\[
+ \boxed{\ \theta(w-\cost(Z))
+ \le\alpha K_L+\beta K_G+\Delta\HH(\theta,\alpha,\beta).\ }
+\]
+\sect{同一计算还能处理更多整除层}
+将 $G$ 拆为 $G_i\in D^{Q_i}\Z$，只需把第二条约束改为 $\sum_i(B+Q_i)a_{G_i}\le B$。保留各 $Q_i$ 可限制高整除精度的项所占的比例。
+\note{边界核对}{若 $L=0$ 且 $B=0$，所有正整除指数项都被迫取零频率，直接有 $\cost(Z)\ge w$。若 $G=0$，可省去整除截断，用 A 引理 7.1 的纯范数版本，此时 $\beta=0$，允许实或复系数。}
+若有单点支撑，联合固定这些指标，按平方误差平均选取相对误差不增的切片。谱值、点集宽度不会增大，用上面的单调性即可返回原式。字母数为一的因子直接删除。若无因子留下，$w=0$，由 $\epsilon<1$ 知 $Z\ne0$ 即可。
+\where{\source{A}{2030}{2066}{A 定理 8.1}\sep\source{A}{2315}{2337}{原文中的熵比值}\sep\source{A}{2461}{2484}{放宽为引言中的估计}}
+
+\start{8}{一\quad / \quad 从近似到相关性}{怎样平均才能保留整除信息？}
+固定第 4 页的非退化目标。设 $X=\sum_i X_i$ 为非零项的有限和，$X_i\in D^{q_i}\Z$，$\langle X,Y\rangle\ne0$。变更全体符号使内积为正。记
+\[
+ a=\frac{\langle X,Y\rangle}{\Frob{Y}^2},\qquad
+ \gamma=\frac{\langle X,Y\rangle}{\Frob{X}\Frob{Y}},\qquad
+ \kappa=\log_D(a\gamma^{-2})=\log_D\frac{\Frob{X}^2}{\langle X,Y\rangle}.
+\]
+\note{带整除条件的相关性估计 C\quad 本文推导}{对每个 $\tau\ge0$ 有
+\[
+   w(Y)\ \le\ \Delta\log_2\gamma^{-2}+\tau\kappa+
+      \Delta\log_2\sum_i 2^{(\cost(X_i)-\tau q_i)/\Delta}.
+   \tag{C}
+\]
+第一项是共享选择标记的代价，第二项是使整除指数与平均系数相容的修正。$\kappa$ 可以为负。}
+
+\sect{第一步\quad 近似张量可以用 W 估价}
+设 $T_b=\sum_j T_{bj}$ 对 $Y^b=Y^{\otimes b}$ 的相对误差趋零，且所有分母整除某个 $D^{h_b}$，$0\le h_b=O(b)$。给各项指定合法整数指数 $q_{bj}$。对固定的 $\tau\ge0$，
+\[
+ w(Y)\le\liminf_{b\to\infty}\frac1b\Psi_\tau((T_{bj},q_{bj})_j).  \tag{2}
+\]
+事实上令 $L_b=Y^b-T_b$，取 $q_L=-h_b$。把各指标集中到一个点给出 $\cost(L_b)\le C_0 b$，因为格式固定后每条腿的对数维数随 $b$ 线性增长。对每个 $b$ 分别应用 W，取 $s=(C_0+1)b+\tau h_b$，小误差项在配分函数中至多为 $2^{-b/\Delta}$，同时 $s\alpha_b=o(b)$。简记 $\Psi_b=\Psi_\tau((T_{bj},q_{bj})_j)$，则
+\[
+ b w(Y)-o(b)\le\Delta\log_2(2^{\Psi_b/\Delta}+2^{-b/\Delta})
+ \le\max(\Psi_b,-b)+\Delta .
+\]
+因 $w(Y)\ge0$，充分大时最大项必为 $\Psi_b$，故有 (2)。对每个 $b$ 先完成 W 的格盒极限，无需限制项数的增长率。
+
+\sect{第二步\quad 改变样本数来实现所需倍数}
+用第 3 页的随机置换，在 $b$ 份上独立作用于 $X^{\otimes b}$，得到均值 $a^bY^b$。取
+\[
+ c_b=\lceil b\kappa+\sqrt b\rceil,\qquad
+ m_b=\lceil D^{c_b}a^{-b}\rceil,\qquad
+ T_b=D^{-c_b}\sum_{j=1}^{m_b}U_j X^{\otimes b}.
+\]
+$U_j$ 是上述乘积作用的独立样本。令 $r_b=D^{c_b}a^{-b}$，则 $r_b\ge D^{\sqrt b}\gamma^{-2b}$。偏差和方差分开计算给出
+\[
+ \frac{\EE\Frob{T_b-Y^b}^2}{\Frob{Y^b}^2}
+ \le (m_b/r_b-1)^2+\frac{m_b}{r_b^2}\gamma^{-2b}=o(1).
+\]
+因此可以固定一组相对误差趋零的样本。即使 $c_b<0$，样本权重仍是 $D$ 的整数次幂，分母指数不超过 $\max(0,c_b-b\min_iq_i)=O(b)$。若直接除以样本数，分母可能含 $D$ 以外的素因子。
+\where{\source{A}{2381}{2419}{A 的相关性及随机投影}\sep\source{A}{2450}{2460}{退化支撑}\sep\goto{4}{带权估计 W}\sep\goto{9}{估计 C 的结论}}
+
+\start{9}{一\quad / \quad 一项应用}{有限估计与渐近条件的边界}
+在第 8 页选定的 $T_b$ 中，把各个 $X^{\otimes b}$ 展开。对字 $i_1\ldots i_b$，可用的整除指数为 $\sum_jq_{i_j}-c_b$。非零数乘和局部带符号置换不改普通谱值，故该项的谱值至多为 $\sum_j\cost(X_{i_j})$。配分函数的乘法给出
+\[
+ \Psi_\tau(T_b\text{ 的上述展开})
+ \le\Delta\log_2 m_b+\tau c_b+b\,\Psi_\tau((X_i,q_i)_i).
+\]
+除以 $b$，代入 (2)。由于 $c_b/b\to\kappa$、$(\log_2m_b)/b\to\log_2\gamma^{-2}$，得到 C。取单项、$\tau=0$，恢复 A 8.3 在格系数情形的相关性界。
+
+\sect{直接消去小误差项的谱值}
+只保留第 2 页的坐标条件，设 $\epsilon=\Frob L/\Frob Y<1$，不要求 $\theta>0$。取 $X=Z+G=Y-L$，于是 $a\in[1-\epsilon,1+\epsilon]$。投影到 $\R X$ 的误差至多为 $\epsilon\Frob Y$，并且
+\[
+ \gamma^2\ge1-\epsilon^2,\qquad
+ D^\kappa=2-\frac{1-\epsilon^2}{a}\le1+\epsilon .
+\]
+因为 $Y$ 的非零坐标都是 $1$，单用 $D^Q$ 的倍数误差至少是 $1$，故 $Z\ne0$。记 $c_\epsilon=\log_D(1+\epsilon)$。若 $B=0$，可改用更小的 $c_\epsilon=\log_D(1+2\epsilon^2/(1+\epsilon^2))$，因 $L$ 逐项为整数，$|\langle L,Y\rangle|\le\sum |L_j|\le\Frob L^2$，即 $a\le1+\epsilon^2$。
+
+\note{混合误差的有限估计}{令 $\eta=(B+c_\epsilon)/(B+Q)$，$h_2(g)=\HH(1-g,g)$。有
+\[
+ \begin{aligned}
+ w(Y)-\cost(Z)\le\ &
+ \Delta\left(\log_2\frac1{1-\epsilon^2}+h_2\big(\min\{\eta,1/2\}\big)\right)\\
+ &+\eta\big(\cost(G)-\cost(Z)\big)_+ .
+ \end{aligned}\tag{3}
+\]
+若 $G=0$，可删去熵项及第二行。}
+
+若 $G\ne0$，用 $c_\epsilon$ 代替 $\kappa$。按第 7 页对偶，$G$ 占比为 $g$ 时 $\tau$ 的系数为 $B+c_\epsilon-(B+Q)g$，故只需在 $0\le g\le\eta$ 上最大化 $g(\cost(G)-\cost(Z))+\Delta h_2(g)$。逐项估计给出 (3)。
+
+\sect{单位正三角形上的例子}
+令 $Y$ 为三方共享一比特，目标为 $Y^{\otimes n}$，取 $D=2$、$B_n=0$、$Q_n=\lceil\sqrt n\rceil$、$\epsilon_n\le1/2$。把指标移到一个顶点得 $\cost(G_n)\le 2n$。由 $\eta_n\le\log_2(7/5)/\sqrt n$，
+\[
+ \cost(Z_n)\ge \tfrac32 n-2\log_2(7/5)\sqrt n-\tfrac32(1+\log_2(4/3)).
+\]
+对一般固定 $Y$，因 $\cost(G_n)\le C_Y n$，只需 $\eta_n\to0$、$\epsilon_n<1$ 且 $-\log_2(1-\epsilon_n^2)=o(n)$，就有首页下界。单点因子先按第 7 页切片。若 $Z_n$ 是 $2^{o(n)}$ 个线网限制之和，则第 2 页的求和界给出至少一个线网的加权长度达到 $nw(Y)-o(n)$。
+\where{\source{A}{234}{305}{与 A 1.1、推论 1.2 对照}\sep\source{A}{2461}{2476}{格式上界}\sep\goto{8}{回到相关性估计}}
+
+\start{10}{一\quad / \quad 从单次测试到同时选择}{不同点集能共用一个谱测度吗？}
+把第 8 页的一组非退化数据记作一次测试 $i$，其目标、宽度、分解分别写作 $Y_i,\Delta_i,(X_{ij},q_{ij})_j$。采用该页的非零相关性假设。固定维数、标量域、偶数 $D$ 和乘子 $\tau\ge0$。令
+\[
+ C_i(H)=\Delta_i\log_2\gamma_i^{-2}+\tau\kappa_i+
+       \Delta_i\log_2\sum_j 2^{(H(X_{ij})-\tau q_{ij})/\Delta_i}.
+\]
+\note{本文推论\quad 同时选择}{存在普通谱泛函空间上的一个概率测度 $\mu_\tau$，使每次测试都满足
+\[
+                  w(Y_i)\le\int C_i(H)\,\dd\mu_\tau(H).
+\]
+每项测试保留自己的 $\Delta_i$。先算对数和再积分。若先对 $H$ 积分，凸性表明所要求的结论更强。这里也没有要求不同 $\tau$ 共用同一测度。}
+
+\sect{先在自己的点集上合并}
+固定有限组测试。分别取第 8 页构造的 $T_{ib}$，其样本数与指数记作 $m_{ib},c_{ib}$。在每个 $T_{ib}$ 内，把总指数 $q=\sum_{h=1}^b q_{ij_h}-c_{ib}$ 相同的所有字和所有样本求和为 $V_{iq}$。它仍属于 $D^q\Z$，只可能有 $O_i(b)$ 个 $q$。略去零项。在任意固定 $H$ 下，第 4 页的直和不等式给出
+\[
+ \begin{aligned}
+ H(V_{iq})-\tau q
+ &\le \Delta_i\log_2 m_{ib}+\tau c_{ib}
+    +b\Delta_i\log_2\sum_j 2^{(H(X_{ij})-\tau q_{ij})/\Delta_i}\\
+ &\le b C_i(H)+o(b).
+ \end{aligned}
+\]
+第一行把同指数的字扩大到所有字，正项之和分解成幂。第二行的余项与 $H$ 无关。
+
+\sect{再把测试相乘}
+取固定非负整数 $n_i$，不全为零。对 $T_b=\bigotimes_i T_{ib}^{\otimes n_i}$ 用式 (2)。确实，有限个相对误差为 $o(1)$ 的因子相乘仍有相对误差 $o(1)$，且分母指数为 $O(b)$。按各因子的 $q$ 展开后只有多项式个组合，故点集之并的宽度只乘上 $O(\log b)$。对每个非零组合 $V=\bigotimes V_{iq}$，指数相加为 $q(V)$。先用同一个 $H$，再取上确界，得到
+\[
+ \cost(V)-\tau q(V)\le b\sup_H\sum_i n_i C_i(H)+o(b).
+\]
+代回 (2)，其固定目标是 $\bigotimes_i Y_i^{\otimes n_i}$。除以 $b$ 得
+\[
+                 \sum_i n_i w(Y_i)\ \le\ \sup_H\sum_i n_i C_i(H).
+\]
+齐次性与连续性将此式推广到非负实权重。由 A 推论 8.4 证明中的紧性，各 $H$ 给出的向量 $(C_i(H)-w(Y_i))_i$ 构成紧集。若其凸包与非负正交锥不交，严格分离便产生违反上式的非负权重。故任意有限组测试都有解。概率测度空间弱星紧，用闭集的有限交性质完成证明。
+\where{\source{A}{2420}{2448}{A 推论 8.4}\sep\source{H}{1786}{1812}{H 同时选择}\sep\goto{8}{式 (2)}\sep\goto{4}{直和的精确上界}}
+
+\start{11}{一\quad / \quad A §§9、13--15}{三次精度计算可以共用一条规则}
+第 4 页控制谱值。进入线路替换后，需要控制每个坐标。设一项误差可写为
+\[
+     E_p=G_p+L_p,\qquad G_p\in 2^{h_p}\Z,\qquad |L_p|\le2^{-s_p}.
+\]
+一次替换后，某个输出的误差为 $\sum_p a_p 2^{j_p} E_p$。这里 $a_p$ 是非零整数路径权重，$h_p,j_p$ 是整数。切开待替换的整个子网，将其差作为一个输入，便处于这种线性情形。
+
+\note{精度传播}{整数部分在求和时取最小整除指数，实数部分按绝对值求和。可保证的两种输出精度为
+\[
+ h'=\min_p\big(h_p+j_p+v_2(a_p)\big),\qquad
+ s'=-\log_2\sum_p |a_p|2^{j_p-s_p}.
+\]
+$v_2$ 表示整数中因子 $2$ 的重数。若切口外另有分母，必须先并入 $j_p$。}
+
+\sect{由目标精度反推截断区间}
+假定各输出的 $\sum_p |a_p|\le2^A$，未替换的输入为绝对值不超过一的整数，或已将各项展成带整数权重的单位路径并计入 $A$。目标精度为 $z$，取余量 $\sigma>0$。只保留
+\[
+                   -z-A-\sigma\le j_p<z .
+\]
+上方各项都被 $2^z$ 整除，下方总量至多 $2^{-z-\sigma}$。在区间内同时取 $h_p,s_p\ge 2z+A+\sigma$，代入上式即得整除指数至少为 $z$、绝对误差至多为 $2^{-z-\sigma}$。两次绝对误差合并只需 $\sigma\ge1$。更精细时分别代入两个端点。
+
+\law{A 引理 9.2 与 §13。}{取 $A=bU,\ \sigma=2U,\ z\le bU$，得到原窗口。用模板先合并 $Z_i+G_i$ 估计绝对误差，再展开整除项。记模板常数为 $c_L,c_H,M$，修正权重上界为 $q_*$，截断比例为 $\delta$。按原文选取它们，收缩前的两端分别有
+\[
+ s_p\ge(c_L\delta/q_*-2b)U\ge(3b+1)U,\quad
+ h_p\ge(c_H\delta/q_*-(c_L+M)b)U\ge(3b+2)U .
+\]
+前者扣 $A+z$ 后仍有 $z+U$，后者扣 $z+A+2U$ 后仍有 $z$，而 $U\ge1$。}
+
+\law{A 引理 14.1。}{取 $z=2048E,\ A=C_1\mathcal W_i,\ \sigma=2\mathcal W_i$。因 $U_i\ge\mathcal W_i\ge E$，统一精度 $cU_i$ 只要 $c\ge C_1+4098$ 即满足本步的要求。原文取 $c>C_1+5000$，余量足够。各次替换都比较同一组外部引脚，差可望远镜求和，绝对误差的精度只损失层数的对数。}
+
+\law{A §15。}{最终截断时用原文的 $A=X_*+o(X_*)\le9E$，取 $z=20E$。舍去 $j'<-30E$ 的部分最多损失 $2^{-21E}$，舍去 $j'\ge20E$ 的部分保留所需整除性。}
+
+这些代入依赖切开线路之后的路径数估计。只统计最终被激活的调用数，无法替代这个估计。把两个已有误差直接相乘也不适用，因为整除项的实绝对值没有上界。
+\where{\source{A}{2765}{2857}{A 9.2}\sep\source{A}{4652}{4676}{§13}\sep\source{A}{4990}{5031}{14.1}\sep\source{A}{5327}{5346}{§15}}
+
+\start{12}{二\quad / \quad H §B、§D \quad M §5 \quad P §7 \quad S §4}{把「能够得到」加强为「还缺多少」}
+固定一根线上的对象，或固定端口群、方向扇区和底层的探针。各稿先分别构造了格与长度 $\ell$。以下只在长度差有限的区间内工作，且在原文规定的归一化后取值。需要的公理只有长度在可比的不同元素之间严格增加，以及
+\[
+ \ell(x\join y)+\ell(x\meet y)=\ell(x)+\ell(y).
+\]
+这种严格递增的赋值蕴含模律。若 $a\le c$，将赋值公式用于 $a\join(b\meet c)\le(a\join b)\meet c$ 两边，得到相同长度。一般不成立分配律。
+
+\sect{有向距离与伴随}
+\[
+ d_+(x,y)=\ell(x\join y)-\ell(y)=\ell(x)-\ell(x\meet y).
+\]
+$d_+(x,y)=0$ 当且仅当 $x\le y$。因 $d_+(x,z)\le d_+(x,y\join z)+d_+(y,z)$ 且 $d_+(x,y\join z)\le d_+(x,y)$，有三角不等式。这个量是 Lawvere 意义下的非对称距离。对 $x\mapsto x\join a$ 和 $x\mapsto x\meet a$，沿可比元素对的两个长度增量非负且和为原增量，由单调性 $T(x)\join T(y)\le T(x\join y)$ 可知两者均压缩 $d_+$。
+
+\note{定量伴随}{对两个格之间的映射 $F,R$，要验证的核心等式是
+\[
+             d_+(Fx,y)=d_+(x,Ry).\tag{4}
+\]
+取零就得到序伴随 $Fx\le y\iff x\le Ry$。反向推理需要额外的长度恒等式。例如实线上 $F(x)=2x,\ R(y)=y/2$ 是序伴随，却不满足 (4)。}
+
+\law{推论一\quad 消去中间对象。}{由 $x'\le RFx'$，有 $d_+(Fx,Fx')=d_+(x,RFx')\le d_+(x,x')$，由 $FRy\le y$ 同理可知 $R$ 也压缩有向距离。若 $G$ 是下一步的左伴随，同样满足 (4)，则}
+\[
+ d_+(GFx,z)=\min_y\{d_+(Fx,y)+d_+(Gy,z)\}.\tag{5}
+\]
+下界用三角不等式与 $G$ 的压缩性，上界取 $y=Fx$。这正是最小加法下的合成。
+
+\law{推论二\quad 近似保持区间。}{设 $u\le v$，令 $\delta=\ell(v)-\ell(u)-\ell(Fv)+\ell(Fu)$。对于 $x,y\in[u,v]$，有}
+\[
+ 0\le d_+(x,y)-d_+(Fx,Fy)\le\delta .
+\]
+$F$ 作为左伴随保持并，故中间量等于子区间 $[y,x\join y]$ 的长度损失。沿链将整个区间分段，每段损失非负，总量为 $\delta$。若 $\delta=0$ 就得到保距嵌入。要断言满射，仍需给出原像。
+\where{\source{H}{2219}{2248}{H B.4}\sep\source{H}{8353}{8396}{D.11}\sep\source{M}{2107}{2168}{M 5.1}\sep\source{P}{5564}{5628}{P 7.6}\sep\source{S}{3221}{3302}{S 4.22}}
+
+\start{13}{二\quad / \quad 两种实现}{一次验证，同时处理线性消元与探针转移}
+\sect{线性方程组\quad 直接像与逆像}
+依 M、P 的线坐标，$f_!$ 表直接像，$f^!$ 表逆像，对偶标签上箭头反向。给 $a,b$ 输入 $U,V$，按 P 引理 7.6 从两侧计算 $f(a)=b$ 的解长。
+\[
+ \ell(U)+\ell(V)-\ell(f_!U\join V)
+             =\ell(U\meet f^!V).
+\]
+左边是总长度减去差映射的像长。右边是投影到 $a$ 上的长度，因为 $a=0$ 时只有 $b=0$。移项即得 $d_+(f_!U,V)=d_+(U,f^!V)$。这是 (4) 的第一种实现。
+
+\law{消元。}{设 $R,S$ 是同一输入上的两组线性映射。在输入对象 $U$ 上施加 $Rx=0$，只保留 $Sx$，所得对象记为 $E(U)$。令 $J=(R,S)$ 为上下堆叠，则}
+\[
+ \boxed{\quad \ell(E(U))=\ell(J_!U)-\ell(R_!U).\quad} \tag{6}
+\]
+全体解的长度是 $\ell(U)-\ell(R_!U)$，输出为零的解长是 $\ell(U)-\ell(J_!U)$。相减消去辅助变量。H §B2 的表示体积也采用这个差，那里要求 $R$ 行独立且 $S(\ker R)$ 为整个输出空间，需按行数计算总体积并先相减再归一化。
+
+核上的限制嵌入 $U\meet R^!0$，由匹配公式两者等长，故 $E(U)=S_!(U\meet R^!0)$。这样便不必分别估计 (6) 中两个大数的误差。若 $U=\bigoplus_i U_i$，映射不变，则
+\[
+ d_+(E(U),E(U'))\le d_+(U,U')=\sum_i d_+(U_i,U'_i).
+\]
+这对固定规模的正原始公式（PP）成立，即存在量词、线性方程与投影的有限组合。这里 $U'=\bigoplus U_i'$，直和按块取并，长度相加。同一变量可复用，独立副本分别计数。
+
+\sect{探针\quad 先固定上界再取右伴随}
+对同态 $\alpha:X\to Y$，在同一扇区和底层固定 $Y$ 上的探针上界 $F$，将拉回 $P=\alpha^*$ 限制到从底层到 $F$ 的区间。令 $R_F(B)$ 是 $G\le F$ 且 $PG\le B$ 的最大元。S 命题 4.27 用辅助变量构造了它。对 $U\le F$，最大性给出 $R_U(B)=U\meet R_F(B)$，所以原文的长度式恰为
+\[
+ d_+(PU,B)=\ell(U)-\ell(R_U(B))=d_+(U,R_F(B)).
+\]
+原文还有 $P R_F(B)=B\meet PF$。于是对 $B\in[PF_0,PF]$，$R_F(B)$ 是落在 $[F_0,F]$ 中的原像。代入第 12 页推论二，零损失时得到 S 引理 4.28，损失为 $\delta$ 时仍有定量误差界。
+\note{为什么要另验分配律？}{平面上三条不同的过原点直线满足 $A\meet(B\join C)=A$，而 $(A\meet B)\join(A\meet C)=0$。维数满足第 12 页的公理，分配律却失效。}
+\where{\source{P}{5592}{5656}{P 匹配公式}\sep\source{P}{5675}{5700}{消元}\sep\source{H}{2143}{2205}{H 表示体积}\sep\source{S}{3382}{3473}{S 转移与区间}}
+
+\start{14}{三\quad / \quad S §8}{用一个测试确定整族窗口的增量}
+S 定理 8.2 把一部分探针表示为函数。固定底层 $a$，令 $u=1/r$，在固定扇区使用原文的动量测度 $\mu$，每个 $\{r\ge\delta\}$（$\delta>0$）的测度有限。竖直查询的函数为 $g(u)=\max(a,b-su)$，其中 $s>0$。记由查询做有限次并、交得到的表达式为 $F$，把运算分别换成最大、最小所得的函数为 $f$。这时 $f$ 单调不增且 Lipschitz，最终等于 $a$。
+
+\sect{第一条原则\quad 上界与赋值足以确定等式}
+设在所有表达式上已有 $\ell_a(F)\le\int(f-a)\,\dd\mu$，其中 $\ell_a$ 是相对底层的长度，且单个查询取等号。则所有表达式都取等号。因为一对输入的并与交的两个上界之和恰为输入上界之和，而格上的两个实际长度之和也守恒。对表达式归纳即可。因此
+\[
+     d_+(G,F)=\int(g-f)_+\,\dd\mu .
+\]
+这一步顺带证明，产生同一函数的不同表达式给出同一探针。这里仅在竖直查询生成的子格上使用逐点运算。
+
+\law{上界从哪里来？}{S 命题 8.5 用单查询的插值和单调性，在每一层 $h$ 用一条斜率足够陡、超水平集与 $f$ 相同的直线控制整个表达式。其依据是各超水平集都是从零起的区间，彼此嵌套。厚度 $\delta$ 的这一层代价至多为 $\delta\,\mu\{f>h\}$。按 S 的约定，先在有序空间中消去共同底层的长度，再取有限实数差，避免无穷量相减。求和取极限即得上界。}
+
+\sect{第二条原则\quad 从生成元给出最好的单边估计}
+设 $M$ 是压缩有向距离的操作，$m(F)$ 是变换之后的相对长度。若 $Q$ 遍历已知测试，则
+\[
+        m(F)\ge\sup_Q\{m(Q)-d_+(Q,F)\}. \tag{7}
+\]
+因为长度之差至多为有向距离。右端本身满足同一单边 Lipschitz 条件，并在测试集上等于原数据，故是满足这些条件的最小延拓。
+
+在 S 引理 8.6 中，$M$ 为按赋值 $k\ge0$ 的非零标量拉回再将底层升至 $h\ge a$。记 $b(u)=h+ku$。单查询给出 $m(Q)=\int(g-b)_+\,\dd\mu$。单调性和保持并给出 $m(F)\le\int(f-b)_+\,\dd\mu$，因为变换后的交至多是各像的交。
+
+若 $\{f>b\}$ 非空，设其右端点为 $u_0$。选 $s>\operatorname{Lip}(f)$，令 $g=\max(a,f(u_0)+s(u_0-u))$。在左侧 $g\ge f$，右侧 $g\le f$。于是
+\[
+ (g-b)_+-(g-f)_+=(f-b)_+ .
+\]
+这一个测试就让 (7) 取到所需上界。若该集合为空，变换后的长度上界已为零。于是 $M(F)$ 与上界探针具有相同长度，由可比性得其函数恰为 $\max(h,f-ku)$。一般可测窗口另需 S §8 的反演和完备化步骤。
+\where{\source{S}{6090}{6172}{S 8.2}\sep\source{S}{6224}{6317}{8.5}\sep\source{S}{6321}{6390}{8.6}\sep\source{S}{11011}{11050}{Witt 坐标上的复用}}
+
+\start{15}{三\quad / \quad 次模函数的凸延拓}{分配格上的超水平集积分}
+为替换 H 定理 B.7 中的排序论证，需要一个适用于分配格的凸性引理。这里的集合族不一定对取补集封闭，集合函数也不必单调。直接给出所用版本，明确延拓的定义域。
+
+\note{阶梯函数引理}{设 $\mathcal B$ 是包含空集与全集 $\Omega$、对有限并交封闭的集合族，$l$ 在其上为实值次模函数，即
+\[
+ l(A\cup B)+l(A\cap B)\le l(A)+l(B).
+\]
+对值域在 $[-M,M]$ 内、超水平集属于 $\mathcal B$ 的只取有限多个值的函数 $b$，令
+\[
+ \mathcal L(b)=\int_{-M}^M l(\{b\ge t\})\,\dd t.
+\]
+则 $\mathcal L$ 对这类函数凸。允许把集合按相差零测集识别。}
+
+\sect{在同一个有限格上比较三个函数}
+给定两个阶梯函数。它们的凸组合的每个超水平集，都是原来两组超水平集的若干交集之并。故只用考虑两组集合与两端生成的同一有限分配格。对其中任意极大链
+\[
+ \varnothing=A_0\subsetneq A_1\subsetneq\cdots\subsetneq A_r=\Omega
+\]
+写 $B_j=A_j\setminus A_{j-1}$，$w_j=l(A_j)-l(A_{j-1})$。每个格元素 $E$ 或包含整个 $B_j$，或与之不交。否则 $A_{j-1}\cup(E\cap A_j)$ 严格落在两链元之间。这里不要求 $B_j$ 属于格。
+
+当 $E$ 包含 $B_j$ 时，对 $A_{j-1}$ 和 $E\cap A_j$ 用次模性，得到
+\[
+ w_j\le l(E\cap A_j)-l(E\cap A_{j-1}).
+\]
+其余步骤的右端为零。相加即 $\sum_{B_j\subseteq E}w_j\le l(E)-l(\varnothing)$，对链元取等号。每个待比较的阶梯函数在块 $B_j$ 上恒为某个 $b_j$。逐层积分可知
+\[
+ \mathcal L(b)=\max_{\text{极大链}}\Big[2M l(\varnothing)+\sum_j w_j(b_j+M)\Big].
+\]
+因为超水平集嵌套，它们可同时放入一条极大链。括号内对 $b$ 仿射，故最大值凸。
+
+\sect{怎样通过一致逼近取极限？}
+下页的 $l=l_1-l_2$ 是两个有界递增函数之差。若 $\|b-b'\|_\infty\le\delta$，则 $\{b\ge t+\delta\}\subseteq\{b'\ge t\}\subseteq\{b\ge t-\delta\}$。对每个 $l_i$ 平移积分端点，误差至多为 $2\delta\sup|l_i|$。向下取阶梯近似并保留原下界，凸组合也一致收敛。只要两端和中间函数的超水平集都在定义域内，就能把上述凸性传到极限。
+\where{\source{H}{2508}{2545}{H 中要替换的积分不等式}\sep\href{https://doi.org/10.1007/s10474-025-01529-z}{Lovász，非单调次模函数的 Choquet 延拓}}
+
+\start{16}{三\quad / \quad H §B3}{用凸性替代排序网络}
+H 引理 B.6 把有界对象 $A,C$ 的平移 $A[s],C[s]$ 表成高度函数 $s,\xi+s$。体积 $v$ 的差为高度差的期望，距离为 $L^2$ 距离，$\xi$ 服从相对分布 $X_{AC}$。对 $0<u<1$，
+\[
+ u\xi=\sup_{(1-u)s+ut=0}\min(s,\xi+t).
+\]
+在有界区间内取细网格可一致逼近，闭包中就有高度为 $u\xi$ 的插值 $I_u$。下文的有界高度闭包只需取格表达式的一致极限。由 H 引理 B.5 的连续性，固定第三个有界对象 $Z$ 后，$v(D\join Z)=v(D)+F_{DZ}(0)$ 同样延拓到此闭包。
+
+\sect{第三个对象只进入次模函数}
+在双链子格上置 $l(D)=v(D\join Z)-v(D\join A)$。第一项次模，因为 $(D\meet E)\join Z\le(D\join Z)\meet(E\join Z)$。第二项是赋值，因为与 $A$ 取并在这里就是逐点取正部。两者的差次模。选 $R$ 使 $A[-R]\le Z\le A[R]$。将 $D$ 截到 $[A[-R],A[R]]$ 不改 $l$。下截不改两个并，上截由模律和赋值把两个体积同时减去 $v(D\join A[R])-v(A[R])$。
+
+在条带 $-R\le y\le R$ 内用下图集表示截断高度，集合按零测集等同。两项体积在此有界且递增。对 $f=0,\xi,u\xi$，令 $b_f(\xi,y)=f(\xi)-y$。其超水平集对应高度 $f-t$ 的截断。取充分大的 $M>R+\|\xi\|_\infty$，由第 15 页及 $b_{u\xi}=(1-u)b_0+u b_\xi$，
+\[
+ \mathcal L(b_{u\xi})\le(1-u)\mathcal L(b_0)+u\mathcal L(b_\xi).
+\]
+
+\sect{把积分还原为平方距离}
+对 $D=A,C,I_u$ 及其高度 $f$，用 $t=-s$ 和原文的尾积分 $F_{DZ}(s)=v(D\join Z[-s])-v(D)$ 得
+\[
+ \begin{aligned}
+ \mathcal L(b_f)&=\int_{-M}^{M}\big(F_{DZ}(s)-F_{DA}(s)\big)\,\dd s\\
+ &=M(v(Z)-v(A))+\tfrac12\big(d(D,Z)^2-d(D,A)^2\big).
+ \end{aligned}
+\]
+第二行用 $F_{DZ}(-s)=v(Z)-v(D)+s+F_{ZD}(s)$ 及 $\int_0^\infty(F_{DZ}+F_{ZD})\,\dd s=d(D,Z)^2/2$。因相对分布有界，可统一选取 $M$。消去常数，代入 $d(I_u,A)=u\,d(A,C)$ 即得
+\[
+ \boxed{\ d(Z,I_u)^2\le(1-u)d(Z,A)^2+u\,d(Z,C)^2-u(1-u)d(A,C)^2.\ }
+\]
+这替换了 B.7 中的排序、分位数与有理参数逼近。三者无需同时对角化。端点取等号，完备化仍按原文用中点的 Cauchy 性和二分法处理。
+\where{\source{H}{2366}{2416}{H 尾积分与 B.5}\sep\source{H}{2450}{2489}{B.6}\sep\source{H}{2491}{2561}{B.7 排序与完备化}\sep\goto{15}{凸性引理}}
+
+\start{17}{索引\quad / \quad 依赖与出处}{哪些段落可以替换，哪些仍是输入？}
+下列字母对应 \href{https://github.com/openai/math/tree/\rev/preprints}{openai/math 的预印本目录}。标题链接至 PDF，正文页脚链接至同一提交的 \texttt{build/main.tex}。版本为 \texttt{0364b3e06d1c}，便于对照原编号。
+
+\sect{原始文献与替换范围}
+\law{A}{\pdfref{A}{Arithmetic tensor geometry}\hfill{\smalltext 2026.12.11}\\
+\goto{3}{第 3 页}从 8.1 和 8.3 的投影构造给出固定误差短证。\goto{4}{第 4--7 页}可替换 §8 按各类修正项计数和熵优化的部分。\goto{8}{第 8--10 页}沿用随机投影，另行推导带整除条件的相关性与同时选择。\goto{11}{第 11 页}提取 §§9、13--15 共同的精度估计。}
+
+\law{H}{\pdfref{H}{Adelic comparison for tensors and Hodge filtrations}\hfill{\smalltext 2026.12.11}\\
+\goto{15}{第 15--16 页}保留 B.6 的双链模型，替换 B.7 证明中的排序论证。H 的局部谱泛函、体积的存在与相对分布的构造仍取自原文。}
+
+\law{M}{\pdfref{M}{Monodromy and algebraic relations among periods}\hfill{\smalltext 2026.12.11}\\
+\goto{12}{第 12--13 页}提炼 §5 线性对象的运算规则，只在已经构造好长度的范围内使用。几何单值群与周期关系的结论仍需各自的比较论证。}
+
+\law{P}{\pdfref{P}{The $p$-adic Schanuel conjecture}\hfill{\smalltext 2026.12.11}\\
+\goto{13}{第 13 页}从 7.6 的匹配公式得定量伴随。有限阿贝尔群上的限制、分次与长度公式是这一步的输入。它不代替后面的算术与 Hodge 理论。}
+
+\law{S}{\pdfref{S}{Simultaneous adelic comparison and arithmetic tensor geometry}\hfill{\smalltext 2026.12.14}\\
+\goto{13}{第 13 页}用有上界的右伴随重写 4.27--4.28。\goto{14}{第 14 页}把 8.5--8.6 拆成一次上界估计和一次最小延拓。动量测度、反演与一般窗口仍用原稿。}
+
+\sect{避免循环使用平坦空间定理}
+A 中维数归纳的顺序是先假设已有 $k$ 维平坦空间，在该维使用 7.1、8.2 证明 8.1，再用缺少下一维的假设制造矛盾。本文 W 只需要当前维数，故可以在相同位置使用。若直接应用 A 定理 5.8，则第 2 页的存在性假设对每个正整数 $k$ 成立。本文没有另证 5.8，也没有重建置换路由、线路压缩和最终的控制器。
+
+\note{两种通用语言的背景}{\href{https://dspivak.net/7Sketches.pdf}{Fong 与 Spivak，Seven Sketches in Compositionality，第 2、4 章}，有向距离和最小加法。\href{https://doi.org/10.1007/s10474-025-01529-z}{Lovász 关于次模集函数延拓的论文}，超水平集积分与凸性。第 15 页给出本文需要的有限格论证。}
+\vfill
+{\smalltext\color{muted}阅读路径\qquad\goto{1}{导读}\sep\goto{3}{短证}\sep\goto{6}{带权证明}\sep\goto{9}{混合误差}\sep\goto{11}{精度传播}\sep\goto{12}{模格与伴随}\sep\goto{15}{平方距离凸性}\par}
+
+\end{document}

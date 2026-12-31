@@ -33,6 +33,20 @@
 
 概述按预印本陈述结论，区分直接调用的定理与沿用的证明思路。续读记录列出版本、定理定位和算例，保留[初读讨论](raw/discussion.md)以及原有导论、综述和教学材料。
 
+## 技术简化与固定比例误差下界
+
+[算术张量几何的三种简化方法](lecture/atg-methods.pdf) · [XeLaTeX 源稿](lecture/atg-methods.tex) · [讨论、手算例与审查记录](raw/atg-methods.md)
+
+这份研究稿对照 A、H、M、P、S 五篇预印本，区分原文的输入与自行推导的结论。只读固定比例误差下界可先看第 2–3 页。对于固定共享指标张量的幂，若整除指数趋于无穷且分母指数与整除指数之比趋零，相对 Frobenius 误差允许保持在任一固定的小于 1 的水平。第 3 页直接使用 A 定理 8.1，第 9 页通过有限估计得到同一结论。
+
+| 页码 | 关注的问题 |
+| --- | --- |
+| 1–3 | 怎样选取平均系数与样本量，使两种坐标精度同时满足原定理？ |
+| 4–7 | 如何用两个整数记录多类修正项，并由凸对偶恢复 A 定理 8.1 的系数？ |
+| 8–11 | 相关性估计能否保留整除信息？怎样同时选择谱测度、核对线路替换的精度？ |
+| 12–14 | 如何用带长度的模格统一消元、探针转移和窗口测试？ |
+| 15–17 | 如何用次模函数的凸延拓替换 H 定理 B.7 的排序论证？哪些步骤仍需原文？ |
+
 ## 本科导论与原综述的研读版本
 
 | 记号 | OpenAI Math Release 预印本 | 版本 | 源码入口 |
@@ -56,4 +70,4 @@
 
 [讲义源稿](lecture/guide.tex) · [题册源稿](teaching/problems.tex) · [解答源稿](teaching/solutions.tex)
 
-在各自目录用 XeLaTeX 编译对应源稿两次。中文字体为 Noto Serif CJK SC，ATG 概述还使用 Noto Sans CJK SC、Latin Modern Sans 和 Latin Modern Mono。可将导言区字体名替换为本机已安装的对应字体。
+在各自目录用 XeLaTeX 编译对应源稿两次。中文字体为 Noto Serif CJK SC，ATG 概述和研究稿还使用 Noto Sans CJK SC、Latin Modern Sans 和 Latin Modern Mono。可将导言区字体名替换为本机已安装的对应字体。
