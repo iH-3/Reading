@@ -14,6 +14,8 @@
 
 [平移纤维的最小检测层级与障碍群](synthetic-arithmetic-cohomology/lecture/translated-fibers.pdf) · [问题与核验](synthetic-arithmetic-cohomology/raw/translated-fibers.md) · [TeX](synthetic-arithmetic-cohomology/lecture/translated-fibers.tex)。以增广图码的切割秩计算可解目标的比例和 X–I 最小表示数。
 
+[用喷射切割秩恢复带坐标的局部核](synthetic-arithmetic-cohomology/lecture/jet-cuts.pdf) · [问题与核验](synthetic-arithmetic-cohomology/raw/jet-cuts.md) · [TeX](synthetic-arithmetic-cohomology/lecture/jet-cuts.tex)。把有限码标签换成原点喷射，区分抽象局部代数与原坐标中的核，并求最少方向数。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。

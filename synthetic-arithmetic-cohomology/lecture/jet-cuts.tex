@@ -1,0 +1,196 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={用喷射切割秩恢复带坐标的局部核},pdfsubject={张量几何、合成算术上同调研读与广义空间}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 喷射切割与带坐标的局部核}
+\fancyhead[R]{\small\sffamily\color{accent}正特征椭圆曲线\quad / \quad 有限阿贝尔码}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}喷射切割与带坐标的局部核}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\readsrc}[2]{\href{https://github.com/iH-3/Reading/blob/5dd364153af16402cf23daca7bc62bdd1fceb7b6/#1}{#2}}
+\newcommand{\gs}[2]{\href{https://github.com/iH-3/General-Space/blob/d527841863e32b121dcfb748d4f54295e351d32c/research/records.md\##1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\J}{\mathcal J}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 用喷射切割秩恢复带坐标的局部核\par}
+{\sffamily\color{accent}专题合读 03\quad 2027 年 1 月 1 日\quad 有限域椭圆曲线、图码与局部测试}
+
+\section[在每个有限扩域上秩都相等]{\sffamily\color{ink}在每个有限扩域上秩都相等}
+在 $\FF_5$ 上取椭圆曲线 $E:y^2=x^3+1$，比较两个映射 $[1]$ 和 $[5]$，即恒等与乘五。把输入和输出当成两组标签，展开函数图张量
+\[
+       T_f=\sum_{x\in X}e_x\otimes e_{f(x)},\qquad f:X\longrightarrow Y.
+\]
+展开矩阵中，每个非空输出列的支撑都是一条非空纤维，不同列的支撑不交。因此无论用哪个域作系数域，\textbf{输入与输出之间的切割秩都等于像的大小}。这是\readsrc{tensor-geometry/raw/theory-map.md\#x01}{有限码切割 X01} 在函数图上的直接算法。
+
+\key{一张小表}把 $X=Y$ 分别取作域值点群和以原点为中心的喷射群。后者用
+$\J_N=\ker(E(\FF_5[t]/(t^{N+1}))\to E(\FF_5))$，即常数项在群原点。下表给出切割秩，末行改列局部代数的长度。
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcc}
+\toprule
+观测对象 & $[1]$ & $[5]$\\
+\midrule
+$E(\FF_{5^r})$，任意 $r\ge1$ & $\#E(\FF_{5^r})$ & $\#E(\FF_{5^r})$\\
+$\J_1$ & $5$ & $1$\\
+$\J_{25}$ & $5^{25}$ & $5$\\
+核在原点的长度 & $1$ & $25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{核对}五个横坐标依次给 $2,0,2,0,1$ 个纵坐标，加上无穷远点共六点。Frobenius $\pi$ 的迹为 $5+1-6=0$，由特征方程 $\pi^2+[5]=0$。于是 $[5]$ 是两次 Frobenius 再取负，在每个有限扩域上都是置换。在原点参数 $z=-x/y$ 下却是 $z\mapsto-z^{25}$，故核的局部环是 $\FF_5[[z]]/(z^{25})$。
+
+\focus{只换成喷射标签，能读出局部代数的抽象类型。若还想知道核在原坐标中怎样嵌入，就让输入沿标记方向变化。第 4–5 页给出判据与最少方向数。}
+\where{本文把\readsrc{synthetic-arithmetic-cohomology/lecture/torsion-cuts.tex}{前篇的图码}移到正特征。这里只比较秩，不声称两个函数图在固定标签下相等。}
+
+\topic{喷射阶数与像的大小}
+现在把例子推广到任意有限域 $K=\FF_q$ 上的椭圆曲线 $E$。设特征为 $p$，对 $N\ge0$ 记
+\[
+ A_N=K[t]/(t^{N+1}),\qquad \J_N=\ker(E(A_N)\to E(K)).
+\]
+取一个原点参数，就把 $\J_N$ 作为集合识别为 $tA_N$，共有 $q^N$ 个元素。群加法仍由形式群律给出，不把它看成系数逐项相加。
+
+\key{引理}设 $\phi:E\to E'$ 为非零同源，原点处核的长度为 $d$。则 $d$ 是 $p$ 的幂，且
+\[
+                |\phi(\J_N)|=q^{\lfloor N/d\rfloor}.                 \tag{1}
+\]
+\textbf{证明。}同源可以分解为次数 $d_0=p^e$ 的相对 Frobenius 幂，后接可分同源。后者在原点处的微分非零：它在一般点可分，且平移把微分带到每一点。于是局部表达式为
+\[
+                z\longmapsto g(z^{d_0}),\qquad g(0)=0,\quad g'(0)\ne0 .
+\]
+这里在扭曲曲线上用相应扭曲的参数。由于 $g(T)/T$ 是单位，核的局部方程生成 $(z^{d_0})$，所以 $d=d_0$。又 $g$ 有复合逆，不改像的基数。对 $u=\sum_{i=1}^N u_it^i$，
+\[
+                 u^d=\sum_{i=1}^{\lfloor N/d\rfloor}u_i^d t^{id}.
+\]
+有限域上的 $d$ 次幂是双射，恰好留下 $\lfloor N/d\rfloor$ 个自由系数。\done
+
+\key{乘法映射}记 $D=p^h$，普通曲线取 $h=1$，超奇异曲线取 $h=2$。因为 $[p]$ 的总次数为 $p^2$，其几何核分别有 $p$ 个点或一个点，而平移使每个点的局部长度相同，所以 $[p]$ 的局部长度为 $D$。若 $p\nmid u$，则 $[u]$ 在原点的线性项为单位。复合时首项次数相乘，故
+\[
+                  \ord_z [m](z)=D^{v_p(m)}\qquad(m\ne0).           \tag{2}
+\]
+\focus{例如 $y^2=x^3+x$ 在 $\FF_5$ 上有四个点，迹为 2，是普通曲线。它与第 1 页的超奇异曲线相比，乘五的喷射秩在第 1 至 4 阶都为 1，到第 5 阶才分别为 5 和 1。}
+\where{依据：\href{https://stacks.math.columbia.edu/tag/0CD2}{Stacks，命题 53.13.7}；MIT 18.783 的\href{https://math.mit.edu/classes/18.783/2021/LectureNotes6.pdf}{扭点定理 6.1}、\href{https://math.mit.edu/classes/18.783/2015/LectureNotes14.pdf}{超奇异判据 14.2}和\href{https://math.mit.edu/classes/18.783/2022/LectureSlides8.pdf}{Frobenius 特征方程}。}
+
+\topic{不标记方向，能够恢复什么？}
+取整数矩阵 $B$，有 $a$ 行、$b$ 列，按椭圆曲线加法定义 $E^b\to E^a$。设有理秩为 $s$，非零 Smith 因子为 $d_i$，置 $w_i=v_p(d_i)$。记 $r_N(B)$ 为 $\J_N^b\to\J_N^a$ 的输入输出切割秩，$F_N=\log_q r_N(B)$。
+
+\key{定理 1}令 $I_B\subset S=K[[z_1,\ldots,z_b]]$ 为核在原点的完备理想。则
+\[
+ F_N=\sum_{i=1}^s\left\lfloor\frac N{D^{w_i}}\right\rfloor,\qquad
+ S/I_B\simeq K[[x_1,\ldots,x_b]]/(x_i^{D^{w_i}}:1\le i\le s).
+                                                        \tag{3}
+\]
+\textbf{证明。}整数可逆行列变换在两端分别诱导群自同构，也给出形式坐标变换。由此可以对角化。每个非零对角项独立贡献式 (1) 的像大小，零行只贡献一个输出。核的方程由式 (2) 去掉单位得到，未用的输入坐标自由。\done
+
+\key{稀疏反演}令 $c_j=\#\{i:w_i=j\}$。在 $N=D^j$ 处代入式 (3)，有
+\[
+   F_{D^j}=\sum_{i=0}^j c_iD^{j-i},\qquad
+   c_0=F_1,\quad c_j=F_{D^j}-D F_{D^{j-1}}\quad(j\ge1).           \tag{4}
+\]
+当 $b=s$ 时，原点局部长度为 $D^{\sum_j j c_j}$。当 $s<b$ 时，这是横截自由方向后的长度，不是整个局部环的长度。
+
+\key{最大阶的精确界}若 $w_i\le H$，且已知 $s$，当 $H\ge1$ 时只需到 $D^{H-1}$ 阶，最后一个数由 $c_H=s-\sum_{j<H}c_j$ 补出。更低各阶不能区分乘 $p^{H-1}$ 与乘 $p^H$。若不知道 $s$，最坏须到 $D^H$ 阶，因为零映射与乘 $p^H$ 在此前均为常值。已知 $s$ 且 $H=0$ 时无需观测。
+
+\key{算例}在第 1 页的超奇异曲线上取 $B=\operatorname{diag}(1,5,125)$，则 $D=25$。已知 $s=3,H=3$ 时，读到 $F_1=1$、$F_{25}=26$、$F_{625}=650$。依式 (4)，前三个计数依次为 $1,1,0$，缺少的一项必在 $j=3$。故原点长度为 $25^4$，无须取到 $25^3$ 阶。
+
+\focus{式 (3) 忘了输入坐标。例如 $B=\operatorname{diag}(p,1)$ 与 $C=\operatorname{diag}(1,p)$ 在每一阶的秩相同，但原点理想分别为 $(z_1^D,z_2)$ 与 $(z_1,z_2^D)$。沿第一坐标轴限制后，一阶切割秩分别为 $1$ 和 $q$。}
+\where{这与\gs{d04}{广义空间 D04} 的一般完全交问题不同。这里使用特殊的纯幂结构，并且将要主动改变输入。}
+
+\topic{标记方向后，一个阶数就够}
+固定 $N\ge1$，唯一选取 $k\ge1$ 使 $D^{k-1}\le N<D^k$。令 $R=\Z/p^k\Z$，$M_B=\row_R(B)\subseteq R^b$。对 $v\in R^b$ 任取整数提升，让单个输入 $P\in\J_N$ 沿 $v$ 进入，即 $P\mapsto ([v_1]P,\ldots,[v_b]P)$，再接 $B$。读数为 $r_N(Bv)$。由式 (2)，$[p^k]$ 杀掉 $\J_N$，所以提升无关紧要。
+
+\key{定理 2}固定同一曲线与同一组输入坐标。两矩阵 $B,C$ 的下列资料分别相同，是彼此等价的条件：
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item 这一阶每个标记方向的切割秩；
+\item $R^b$ 中的解模 $\ker(B\bmod p^k)$；
+\item $R^b$ 中的行子模 $M_B$；
+\item 带坐标的截断理想 $I_B+\fr^{N+1}$，其中 $\fr=(z_1,\ldots,z_b)$；
+\item 嵌入 $\J_N^b$ 的核喷射集合 $\{x:Bx=0\}$。
+\end{enumerate}
+\textbf{证明。}方向秩为 1 恰好表示 $Bv\equiv0\bmod p^k$：若某个分量的赋值 $j<k$，则式 (1) 使该分量至少有 $q$ 个输出。这给出 (a)$\Rightarrow$(b)。
+
+解模是行模在标准配对下的正交补。对任意子模 $M\subseteq R^b$ 有 $M^{\perp\perp}=M$，因为经可逆变基及相应对偶变基后，只需检查 $(p^jR)^\perp=p^{k-j}R$。所以 (b) 与 (c) 等价；这里没有把 $R$ 当成域。
+
+由 (c)，$B$ 的每一行都是 $C$ 的行的整数线性组合再加 $p^k$ 的倍数。形式群加法无常数项，故组合对应的方程落在 $I_C$；余项落在 $(z_1^{D^k},\ldots,z_b^{D^k})\subseteq\fr^{N+1}$。互换两者即得 (d)。在 $tA_N$ 上代入便得 (e)。
+
+最后，将方向映射拉回 (e) 的核集合，得到单输入群同态的核。其像大小为 $q^N$ 除以核大小，故 (e)$\Rightarrow$(a)。\done
+\key{如何对原图取读数}在原图的联合输入端作用线性映射 $e_x\mapsto\sum_{P:\,vP=x}e_P$。输出恰为 $\sum_P e_P\otimes e_{(Bv)P}$，即使参数映射并非单射也没有重数抵消。这是先变换输入再取秩，不是对原图多换几种切割。
+\focus{这里甚至能恢复 $I_B+(z_1^{D^k},\ldots,z_b^{D^k})$：上述余项已经落在这个纯幂理想里。不是说一般的单参数喷射能确定所有多变量截断理想。}
+
+\topic{最少需要预先指定多少个方向？}
+每次只许选一个方向，在同一阶 $N$ 读取一个完整切割秩。所有方向必须预先选好，不依赖未知矩阵或较早的读数。令 $b\ge1$，沿用第 4 页的 $k$ 和 $R$。
+
+\key{定理 3}对任意输入列数为 $b$ 的整数矩阵，统一恢复第 4 页资料所需的最小方向数为
+\[
+        \frac{p^{kb}-p^{(k-1)b}}{p^k-p^{k-1}}
+            = p^{(k-1)(b-1)}\frac{p^b-1}{p-1}.                    \tag{5}
+\]
+即使只考虑满秩 $b$ 阶方阵，且所有 $w_i\le k$，也不能更少。
+
+\key{充分性}称至少有一个单位分量的向量为本原向量。从每个本原向量的单位倍轨道中取一个代表 $u$。单位群作用自由，所以代表数恰为式 (5)。令
+$j=\min(k,\min_i v_p((Bu)_i))$，约定 $v_p(0)=\infty$。由式 (3) 的单列情形，
+\[
+                   \log_q r_N(Bu)=\lfloor N/D^j\rfloor .
+\]
+从 $j=0$ 到 $j=k$，右端严格下降到零，所以读数确定 $j$。任一非零向量写成 $p^a\lambda u$，其中 $\lambda$ 为单位。它属于解模当且仅当 $a+j\ge k$。例如 $k=2,b=1$，对本原方向只记“秩是否等于 1”就无法区分 $[1]$ 与 $[p]$。
+
+\key{必要性}若漏掉一类本原方向，把该类的一个单位坐标归一成 1，再把它提升成某坐标恰为 1 的整数列。因此它能补成整数可逆矩阵的第一列。换到这组输入坐标后，考虑
+\[
+            B=\operatorname{diag}(p^k,1,\ldots,1),\qquad
+            C=\operatorname{diag}(p^{k-1},1,\ldots,1).
+\]
+若测试向量的尾坐标不全为零模 $p^k$，尾部最小赋值至多 $k-1$，两矩阵给同一读数。若尾部全零而首坐标不是单位，两边读数都是 1。仅漏测的那一类能区分二者。还原输入坐标，Smith 因子不变，所求下界成立。\done
+
+\focus{当 $b=2,p=5,k=1$，需要六个方向：$(1,a)$（$a=0,\ldots,4$）和 $(0,1)$。若只测坐标轴，行向量 $(1,1)$ 与 $(1,2)$ 会混淆；改测 $(1,4)$，前者为零，后者不为零。}
+\where{式 (5) 是单方向、固定阶、非自适应模型的最优值。它不限制一次同时读取多列或允许任意张量查询的方案。}
+
+\topic{何时能去掉截断？}
+\key{推论}固定 $E$ 和输入坐标。对任意整数矩阵，所有阶的标记方向秩相同，当且仅当 $\Z_p^b$ 中行子模相同，也当且仅当原点的完备核理想相同。
+
+\textbf{证明。}取 $N=D^{k-1}$，定理 2 给出每个 $p^k$ 层级的行模及相应截断理想。取交即可：有限生成 $\Z_p$ 模和 Noether 完备局部环的有限生成模分别在相应的极大理想定义的拓扑下分离。反向由定理 2 直接得到。\done
+
+\key{已知核有限}若 $s=b$ 且 $w_i\le H$，则 $\Z_p$ 行模包含 $p^H\Z_p^b$，从模 $p^H$ 的像取完整原像便可恢复。因此 $H\ge1$ 时，只在第 $D^{H-1}$ 阶按式 (5) 取方向，已经恢复带坐标的完备核理想。第 3 页的单列例子给出最大阶的下界；第 5 页给出这个阶上方向数的下界。$H=0$ 时核的原点部分只有约化原点。
+
+\key{核有自由方向时}仅控制非零 Smith 因子不够。比较
+\[
+                       B=(1,0),\qquad C=(1,p^L).
+\]
+两者唯一的非零 Smith 因子都是 1。任意 $N<D^L$，连带坐标的核喷射集合也相同；但在 $z_1=0$ 上，第二个方程还要求 $[p^L](z_2)=0$，首项次数为 $D^L$。固定一个最高阶，不可能对全部 $L$ 恢复嵌入。
+
+\focus{\textbf{三种数据的差别。}在所有有限扩域上数像的大小，可能连非约化长度都看不到。换成喷射，整张图的切割秩给出抽象局部代数。再选方向，便能恢复核在指定环境中的理想。以上均只讨论原点附近；不能据此恢复原映射、远离原点的分支或导出结构。}
+
+\key{算例复核}配套程序枚举 45 组截断级数像、8575 组赋值多重集和 12050 个小矩阵。对矩阵分别穷举行组合与方向读数恢复的解模，核对二重正交补，并逐方向检测下界反例。有限检查不替代证明。
+
+\where{方法来源：\readsrc{tensor-geometry/raw/theory-map.md\#x01}{X01} 与\readsrc{synthetic-arithmetic-cohomology/lecture/guide.tex\#L211-L239}{问题 D 的椭圆模型}；参照 \gs{a01}{A01 局部测试}、\gs{d04}{D04 嵌入喷射} 与 \gs{j09}{J09 首次变化阶}。定理 1–3 是本文对经典模型的推导，不主张文献优先性，不涉及新预印本的算术张量曲线。}
+\end{document}
