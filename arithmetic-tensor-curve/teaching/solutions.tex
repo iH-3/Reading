@@ -1,0 +1,209 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{clay}{HTML}{9A4827}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true,pdftitle={算术张量曲线 · 逐题详解}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}算术张量曲线\quad{\color{sea}/}\quad 逐题详解}
+\fancyhead[R]{\sffamily\small\color{sea}READING\quad 数论与几何}
+\fancyfoot[L]{\sffamily\footnotesize\color{sea}ATC I\quad 2026.12.30\quad / \quad openai/math \quad a2bbc6f}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt}
+\linespread{1.50}\raggedbottom\emergencystretch=1em
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\ifnum\value{page}>0\relax\newpage\fi
+\pdfbookmark[1]{#1 · #2}{pg#1}{\sffamily\bfseries\Large\color{ink}{\color{sea}#1}\quad #2\par}\vspace{2mm}}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{clay}#1}\enspace}
+\newcommand{\src}[1]{\par\vfill{\color{sea}\hrule height .4pt}\vspace{2mm}{\small\sffamily\color{ink}原文定位\quad #1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}\newcommand{\one}{\mathbf1}
+\newcommand{\cA}{\mathcal A}\newcommand{\cG}{\mathcal G}\newcommand{\cC}{\mathcal C}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}\newcommand{\pdeg}{\operatorname{pole}}
+\newcommand{\HH}{h_{\rm proj}}\newcommand{\hc}{h_{\rm cut}}
+\newcommand{\length}{\operatorname{len}}
+\newcommand{\refI}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex\#L#1}{I #2}}
+\newcommand{\refH}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L#1}{H #2}}
+\newcommand{\refG}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex\#L#1}{G #2}}
+\newcommand{\refV}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex\#L#1}{V #2}}
+\newcommand{\refB}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex\#L#1}{B #2}}
+\newcommand{\refS}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{S #2}}
+\newcommand{\refA}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L#1}{A #2}}
+\begin{document}
+\color{ink}
+\pagehead{01}{饱和怎样记录余核}
+
+\subh{(a)\quad 找出缺失的次数}
+把 \(U=\widetilde X,V=\widetilde Y\) 看作 \(A\) 的子对象。有单射
+\[
+                 A/(U\cap V)\hookrightarrow A/U\oplus A/V.
+\]
+右边无挠，故左边无挠。泛部函子正合使 \(U\cap V\) 的泛部为 \(X\cap Y\)。因此它已是交的最大代表。另一方面 \(U+V\) 的泛部为 \(X+Y\)，最大代表性质给出 \(U+V\subseteq\widetilde{X+Y}\)。
+
+和与交的正合列为
+\[
+ 0\to U\cap V\xrightarrow{t\mapsto(t,-t)}
+ U\oplus V\xrightarrow{(a,b)\mapsto a+b} U+V\to0 .
+\]
+代入次数可加性，令 \(T=\widetilde{X+Y}/(U+V)\)，得
+\[
+ D(X+Y)+D(X\cap Y)-D(X)-D(Y)=d(T).
+\]
+该商泛部为零。非零对象的秩、次数按字典序为正，所以右端非负，等号恰好对应和已经饱和。若二割嵌套，和即较大的代表，确实取等。
+
+\subh{(b)\quad 普通格的类比}
+设 \(a(1,0)=b(1,p)\)。比较第二坐标给 \(b=0\)，从而 \(a=0\)。和由 \((1,0),(0,p)\) 生成，指数为 \(p\)。两直线各自为本原格，和的饱和却是 \(\Z^2\)。在 \(\mathbb F_p^2\) 中两条线的像都为 \(\langle(1,0)\rangle\)，交维数从零升至一。因而“先交再约化”会漏掉一维。这个例子说明加法映射的余核怎样影响约化。
+
+\subh{(c)\quad 回到原文的线性范畴}
+单射的核为零。其表示函子的余核类为 \((0,d(C)-d(B))\)，次数严格为正，在 Serre 商中保留。取 \(B=\one_v[0]\)，\(C=\one_v[s]\)，\(s>0\)，位移包含的余核次数为 \(n_vs\)。取 \(s=0\) 时余核消失。固定的 \(p\,\mathrm{id}\) 有逆 \(p^{-1}\mathrm{id}\)，故格例中的整数挠不能直接移植过来。
+
+\src{\refH{31241}{饱和} · \refH{31686}{余核的类} · \refI{2683}{局部位移}}
+
+\pagehead{02}{两个素数，同一把尺度}
+
+\subh{(a)\quad 零速率并不意味着有限层无误差}
+一个坐标的进位至多产生 \(0,N,-N\) 三种差。取模不会增加可能数，故
+\[
+ 0\le\frac{\log\#\{\text{加法误差}\}}{nM_n}
+       \le\frac{m}{M_n}\frac{\log3}{n}\longrightarrow0 .
+\]
+取 \(N=5\) 再模 2。居中代表中 \(2+2\) 的和应改写为 \(-1\)。在模 2 下前者为零，后者为一。因此不能在有限层直接使用群同态的核。谓词的线性化使用 I §4.3 的零速率误差规则。
+
+\subh{(b)\quad 带宽与余质量}
+若 \(p=2\)，则 \(r\in[1,2)\)，仅 \(j=1\) 且 \(1<r<5/4\) 有效。若 \(p=3\)，则 \(r\in[1,3)\)，仅 \(j=0\) 且 \(2<r<5/2\) 有效。相应评价为 \(\theta\varphi\) 与 \(\theta\)。换元 \(u=p^jr\) 后，
+\[
+ \begin{aligned}
+ \mu&=\int_{2}^{5/2}\frac{du}{u}=\log(5/4),\\
+ \nu&=\int_{2}^{5/2}\frac{du}{u^2}=\frac12-\frac25=\frac1{10}.
+ \end{aligned}
+\]
+这是因为 \(p^{-j}dr/r^2=du/u^2\)。端点为零测集。每处的阶数与时长截断合计 \(mn\cdot nrs\)，乘以 \(dr/(n^2M_nr^2)\) 再取极限，两处都给 \(s\log(5/4)\)。
+
+\subh{(c)\quad 哪个门槛保证等号}
+有 \(\log(5/4)<0.54\)，且 \(\log2<1<\log3\)。故泛部余秩为 \(\log(5/4)\)，2 处给出满射和核相等，3 处只断言包含。若 \(w=\log2\)，局部商自身的积分仍可计算，但 §4.4 给出该泛部谓词的严格宽度条件失效，不能借此推出同一专化结论。
+
+归一化赋值给 \(-\log p/n\to0\)，而 \(-\lfloor ns/\log p\rfloor\log p/n\to-s\)，误差小于 \(\log p/n\)。这说明随尺度变化的内部系数为何能留下固定的非零深度。
+
+\src{\refI{2933}{信息率} · \refI{3050}{局部数字模型} · \refI{3130}{两素数例} · \refH{27520}{变化的赋值}}
+
+\pagehead{03}{距离、截断与截面次数}
+
+\subh{(a)\quad 先算核，再算像}
+在泛部范畴，复合的核为 \(K_w(P_y)\cap K_w(B_x)=K_w(P_y\vee B_x)\)。由秩可加及平移保持质量，
+\[
+ |\im f_{x,y}|=(w-\mu(P))_+-(w-\mu(P_y\vee B_x))_+ .
+\]
+当 \(w\ge\mu(P_y\vee B_x)\) 时能直接去掉两个正部，所得差等于 \(\int(B_x-P_y)_+\,d\kappa\)。当 \(B_x\le P_y\) 几乎处处时两式也都为零。若后者不成立且宽度严格低于并质量，简式严格偏大。例如两个不交的单位区间上各取高度一，\(w=1\)，源已为零，简式却为一。
+
+\subh{(b)\quad 宽度不足时仍要检查靶秩}
+令 \(m=cL\)，重叠长度为 \((L-d)_+\)，并质量为 \(m+c\min(d,L)\)。故 \(w\le m\) 时像秩为零。若 \(w>m\)，令 \(D=\min(L,(w-m)/c)\)，则
+\[
+ |\im f_{x,y}|=
+ \begin{cases}
+ cd,&0\le d\le D,\\
+ cD,& d>D .
+ \end{cases}
+\]
+靶秩为 \(\min(w,m)\)。故 \(w=0\) 时到零靶总满射。当 \(0<w\le m\) 时源为零而靶非零。若 \(w>m\)，满射等价于 \(cD=m\) 且 \(d\ge L\)，即 \(w\ge2m\) 且 \(d\ge L\)。恰好相接的端点不影响结果。
+
+\subh{(c)\quad 时间作用的指数}
+设 \(y=(u,k_0)\)，令 \(z=z'y\)。由 \(d\kappa\) 的右不变性及表示的乘法律，
+\[
+ \rho(k'k_0)^{-1}=\rho(k_0)^{-1}\rho(k')^{-1},\qquad
+ R(z)=e^u R(z').
+\]
+代入积分得到
+\[
+ A_\rho(F_{P_y},t)=e^{(1/2+it)u}\rho(k_0)^{-1}A_\rho(F_P,t).
+\]
+左乘酉矩阵保持 Hilbert–Schmidt 范数。故平方范数乘 \(e^u\)。质量不变而余质量也乘 \(e^u\)。由 \(w>\mu(P)\) 下的公式得结论。非零光滑非负轮廓使首项严格为正，故时间真正改变次数。
+
+\src{\refI{11251}{核的交} · \refI{11644}{秩} · \refI{16492}{变换} · \refI{16549}{代价}}
+
+\pagehead{04}{由测试逼近最大截面}
+
+\subh{(a)\quad 斜率决定哪些部分开始贡献}
+由有理水平目标的容量公式，
+\[
+ H(A,w)=2(w-2)_++(w-\tfrac12)_+
+ =\begin{cases}
+ 0,&0\le w\le1/2,\\
+ w-1/2,&1/2<w\le 2,\\
+ 3w-9/2,&w>2.
+ \end{cases}
+\]
+右导数在 \([0,1/2),[1/2,2),[2,\infty)\) 上分别是 \(0,1,3\)。临界处函数连续，右导数跳跃等于新进入的斜率原子质量。大宽度时斜率为总秩三，常数项为 \(\int\lambda\,d\sigma_A=-9/2\)。在同一带加先置轮廓 \(M\)，由定理 10.1(1)，交的秩是 \(H(A,w-\mu(M))\)。将 \(w\) 换为 \(w-m\) 即可。剩余宽度非正时取零。
+
+\subh{(b)\quad 秩极限和最大性}
+在同一泛部对象内有
+\[
+ \Delta(Y_j,Y_k)\le (|Y_j|-H)+(|Y_k|-H)
+                             +2\epsilon_j+2\epsilon_k .
+\]
+右边趋零，完备性给极限 \(Y\)。若用另一批测试，同一拼接下界对交叉两批成立，交错序列亦 Cauchy，故极限与选择无关。由秩对距离的连续性得 \(|Y|=H\)。
+
+若 \(Y_j=\bigcap_l U_{j,l}\)，把 \(V\) 映入各商的直和，可得
+\[
+ |V:Y_j|\le\sum_l|V:U_{j,l}|.
+\]
+对任一满足一致小量条件的 \(V\)，总质量 \(b_j\to\infty\) 选定后，可把薄度调到使损失比例至多 \(b_j^{-2}\)，再取足够多的重复使 \(b_j/\sqrt{n_j}\to0\)。于是右端至多 \(1/b_j\)。取极限得 \(|V:Y|=0\)，即 \(V\subseteq Y\)。给近极小表追加一项测试再用下界，原文由此验证极限本身合格。
+
+\subh{(c)\quad 对合}
+反演保持乘积 Haar 测度，且 \(R(z^{-1})R(z)=1\)。换元得 \(\mu(\check P)=\nu(P)\)、\(\nu(\check P)=\mu(P)\)，再作一次恢复 \(P\)。故对下半连续轮廓，换带公式 \(S_i(K_j(P))=S_j(K_i(\check P))\) 中必须带上深度换算因子。
+
+\src{\refI{13257}{容量} · \refI{13267}{先置轮廓与转置} · \refI{13340}{拼接与最大性}}
+
+\pagehead{05}{闭条件与三元理想}
+
+\subh{(a)\quad 在所有点为零与环中为零}
+仿射概形的底空间只有一个点，对应素理想 \((\varepsilon)\)。拉回的闭集是 \(V(\varepsilon)\)，覆盖整个仿射。但 \(\varepsilon\ne0\)，它只满足 \(\varepsilon^2=0\)。因此点态的闭条件只能判定拉回元素属于零根理想。更一般地，\(\bigcap_{\mathfrak p\in\Spec R}\mathfrak p=\sqrt{(0)}\)，这解释了图像闭包公式中出现根理想的原因。
+
+\subh{(b)\quad 传递性需要第三个变量}
+取 \(A=B=\{1\}\)，在同一测试的三元组上选相容的行。前两对满足条件意味着每个素点都使两个相邻理想消失。该点对应的素理想包含两者之和，故也包含外侧理想，继而包含其根。于是外侧一对在整个底仿射上满足条件。行下降保证更换代表无碍。
+
+命题 21.14 把单位元条件识别为对角闭包，故含对角。交换两个参数是保持对角的可逆代换，故保持其闭包。至此得到等价关系。闭条件与拉回相容，逐测试的等价类遂构成预层。共同左平移也是保持对角的可逆代换，所以作用下降到 \(Y\)。
+
+\subh{(c)\quad 把两次除法改成一次}
+假设 \(a>0\) 固定，取 \(d_1=1,d_2\to\infty\)。下界 \(\epsilon-a(1+d_2)\) 不能保证商严格。令列映射为 \((D_1,D_2)^{\mathsf T}\)，投影后得方阵 \(D\)。若在每个窗口保核，则
+\[
+           \ker D|_{\rm window}
+           =\ker D_1|_{\rm window}\cap\ker D_2|_{\rm window}.
+\]
+在两普通区域的交外，至少一个分量泛部可逆。用较小深度对应的分量和原文逆判据，除一次至多损失 \(a\min(d_1,d_2)\)。取 \(a<\epsilon\)，在交内延零。若两深度皆无穷，本就位于共同消失区域。
+
+还须检验平移协变、图像代价、秩连续、短窗相容及三种读数的双交换性。原文对新常因子指定 \(D^{-1}P_1D_1\) 或零以处理第一项，另一项由差得到，避免假定投影与原颜色交换。
+
+\src{\refI{26602}{逆深度判据} · \refI{27640}{对角闭包} · \refI{27725}{传递性} · \refI{27808}{新颜色}}
+
+\pagehead{06}{高斯数域的三个素数}
+
+\subh{(a)\quad 两个带识别的提升}
+给右 \(K\)-挠子 \(P\) 的一个 \(K_F\) 约化，逐纤维得到一个右作用轨道 \(pK_F\)，从而给出 \(P/K_F\) 的截面。反过来沿截面拉回 \(P\to P/K_F\) 得子挠子，限制 \(u\) 即可。扩张结构群恢复原对象。任何保留指定识别的自同构必在 \(P\) 上诱导恒等，故提升无额外自同构。
+
+因为 \(F/\Q\) 是二次 Galois 扩张，\(K_F\) 正规且指数二。它在 \(K/K_F\) 上平凡作用，两个轨道各有一个元素，稳定子均为 \(K_F\)。所以
+\[
+          \cC_F\times_{\cC_\Q}\cC_F\simeq\cC_F\amalg\cC_F .
+\]
+
+\subh{(b)\quad 先分惯性轨道，再看时间}
+由 \(\mathcal O_F=\Z[i]\)，模 \(p\) 化为 \(\mathbb F_p[X]/(X^2+1)\)。
+
+\tagg{5 处分裂}两根为 \(2,-2\)，互异。两个上方素位各有 \((e,f)=(1,1)\)，各一条单元素惯性轨道，分别首返于 \(\log5\)。总数 \(1+1=2\)。
+
+\tagg{3 处惰性}平方只有零和一，多项式不可约，剩余域有九个元素。唯一素位有 \((e,f)=(1,2)\)。两条单元素惯性轨道被 Frobenius 交换，首返于 \(2\log3=\log9\)。总数 \(1\cdot2=2\)。
+
+\tagg{2 处分歧}有 \(2=-i(1+i)^2\)，且 \(\Z[i]/(1+i)\simeq\mathbb F_2\)。唯一素位有 \((e,f)=(2,1)\)。一条大小二的惯性轨道，时间 \(\log2\) 已首返。总数 \(2\cdot1=2\)。
+
+\subh{(c)\quad 数的是稳定子指数}
+2 处在时间零就有两片相合，3 处需等待运动。分歧记录在稳定子子群的相对指数中，不能把指数当成整个自同构群的阶。无穷处的两个嵌入由复共轭交换，形成一条大小二的轨道。时间在同构类上静止，因此不存在最小正首返时间。
+
+\src{\refI{27860}{挠子} · \refI{27892}{纤维积} · \refI{27911}{定理 21.16} · \refI{27966}{无穷处}}
+\end{document}

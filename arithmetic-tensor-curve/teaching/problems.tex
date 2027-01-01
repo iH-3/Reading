@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{clay}{HTML}{9A4827}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true,pdftitle={算术张量曲线 · 研读题册}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}算术张量曲线\quad{\color{sea}/}\quad 研读题册}
+\fancyhead[R]{\sffamily\small\color{sea}READING\quad 数论与几何}
+\fancyfoot[L]{\sffamily\footnotesize\color{sea}ATC I\quad 2026.12.30\quad / \quad openai/math \quad a2bbc6f}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt}
+\linespread{1.50}\raggedbottom\emergencystretch=1em
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\ifnum\value{page}>0\relax\newpage\fi
+\pdfbookmark[1]{#1 · #2}{pg#1}{\sffamily\bfseries\Large\color{ink}{\color{sea}#1}\quad #2\par}\vspace{2mm}}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{clay}#1}\enspace}
+\newcommand{\src}[1]{\par\vfill{\color{sea}\hrule height .4pt}\vspace{2mm}{\small\sffamily\color{ink}原文定位\quad #1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}\newcommand{\one}{\mathbf1}
+\newcommand{\cA}{\mathcal A}\newcommand{\cG}{\mathcal G}\newcommand{\cC}{\mathcal C}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}\newcommand{\pdeg}{\operatorname{pole}}
+\newcommand{\HH}{h_{\rm proj}}\newcommand{\hc}{h_{\rm cut}}
+\newcommand{\length}{\operatorname{len}}
+\newcommand{\refI}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex\#L#1}{I #2}}
+\newcommand{\refH}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L#1}{H #2}}
+\newcommand{\refG}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex\#L#1}{G #2}}
+\newcommand{\refV}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex\#L#1}{V #2}}
+\newcommand{\refB}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex\#L#1}{B #2}}
+\newcommand{\refS}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{S #2}}
+\newcommand{\refA}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L#1}{A #2}}
+\begin{document}
+\color{ink}
+\pagehead{01}{从丛的次数到局部方程}
+本册沿讲义的构造次序设六题。带星号的小问可使用页底所引原文定理。题中“秩”指泛部实秩。第 1 题的格例与第 5 题的对偶数例是有限模型。
+
+\subh{题 1\quad 为何不能扔掉秩零对象}
+设 \(A\) 为丛，有理割 \(X,Y\subset A_\eta\) 的最大代表记为 \(\widetilde X,\widetilde Y\)。设 \(D\) 为泛部割在 \(A\) 中的次数。
+
+\tagg{(a)}由饱和定义证明 \(\widetilde X\cap\widetilde Y=\widetilde{X\cap Y}\)。推出 \(D(X+Y)+D(X\cap Y)-D(X)-D(Y)\) 等于某个挠对象的次数。
+
+\tagg{(b)}在普通 \(\Z^2\) 中取 \(U=\Z(1,0)\)，\(V=\Z(1,p)\)。求二者的交、和的指数以及模 \(p\) 后的交。哪一步需要饱和？
+
+\tagg{(c)}在算术范畴取同秩丛间的整单射 \(B\to C\)，且 \(d(C)>d(B)\)。用表示函子的 Euler 类解释余核的去留。能否用 \(p\,\mathrm{id}_B\) 举例？请用位移线给出正确的例子。
+
+\subh{题 2\quad 同一条件如何在两处实现}
+取 \(F=\Q,\rho=t=w=1\)，窗口为 \((2,5/2)\)，时长为 \(s>0\)。
+
+\tagg{(a)}若把模 \(N\) 的居中代表再模 \(p^k\)，说明 \(m\) 个坐标的加法误差为什么有零信息率。这个断言是否蕴含每个有限层都是群同态？
+
+\tagg{(b)}对 \(p=2,3\) 分别找出 \(1\le r<p\) 中活跃的部分与 \(j\)。由 \(a<p^jr<b\) 的换元算出 \(\mu,\nu\) 及窗口长度。
+
+\tagg{(c)}在各处判断原定理给出的核关系。在 \(w=\log2\) 时哪些结论仍能从同一论证得到？再分别求固定 \(p\) 与 \(p^{\lfloor ns/\log p\rfloor}\) 的对数绝对值除以 \(n\) 的极限。
+
+\src{\refH{31686}{阿贝尔包} · \refI{2650}{饱和} · \refI{3050}{数字方程} · \refI{3130}{宽度条件}}
+
+\pagehead{02}{用消失核检验几何直觉}
+
+\subh{题 3\quad 两个位置相距多远才能读出满秩}
+假设标记层满足 I 命题 8.6。记 \(P\vee B\) 为逐点最大值，\(f_{x,y}\) 是 \(K_w(P_y)\) 包含到带后再投到 \(T(w)/K_w(B_x)\) 的复合。
+
+\tagg{(a)}不对宽度另加假设，求像秩。何时可简化为 \(\int(B_x-P_y)_+\,d\kappa\)？给出一个误用简式的反例。
+
+\tagg{(b)}平凡群下取 \(P=B=c\one_{(0,L)}\)，其中 \(c,L>0\)。求像秩关于距离 \(d=|x-y|\) 的分段函数，并对所有 \(w\ge0\) 判定何时泛部满射。
+
+\tagg{(c)}换用非零、非负光滑紧支轮廓 \(P\)，令 \(w>\mu(P)\)。证明右移时间 \(u\) 保持核秩，而代价乘以 \(e^u\)。请直接检查谱变换的矩阵乘法方向。
+
+\subh{题 4\quad 什么才是水平截面的维数}
+在定理 10.1 的假设下，给定有理水平目标 \(A\)，假定其斜率测度为 \(\sigma_A=2\delta_{-2}+\delta_{-1/2}\)。这里只作数值计算，不要求证明该分布的可实现性。
+
+\tagg{(a)}求 \(w\ge0\) 时的截面秩和右导数，说明临界宽度上出现的现象。若另加质量 \(m\) 的先置消失条件，秩如何改变？
+
+\tagg{(b) ★}设薄测试的交 \(Y_j\) 的秩趋于 \(H\)，且拼接给出 \(|Y_j\cap Y_k|\ge H-\epsilon_j-\epsilon_k\)，其中 \(\epsilon_j\to0\)。证明有唯一秩极限。怎样由总有向损失趋零推出另一候选割包含于该极限？
+
+\tagg{(c)}在 \(Z_G\) 上证明 \(\check P(z^{-1})=R(z)P(z)\) 交换质量与余质量且为对合。它在两条带的转置中扮演什么角色？
+
+\tagg{提示 4(b)}先将 \(\Delta\) 写成两个秩的和减去两倍交秩。再把对交的损失与单项损失之和比较。
+
+\src{\refI{11644}{插值} · \refI{13267}{截面} · \refI{13340}{拼接} · \refI{16549}{截面代价}}
+
+\pagehead{03}{两次取商分别解决什么问题}
+
+\subh{题 5\quad 用三元环检验位置的相等}
+在 \(\mathcal P_m(T)\) 上用相容的行代表计算坐标。闭条件取根理想。设 \(J_{D,ij}\) 是紧集 \(D\subset Z\) 的消失理想拉到三元环后的理想。
+
+\tagg{(a)}令 \(T=\Spec k[\varepsilon]/(\varepsilon^2)\)，把一元坐标 \(t\) 送到 \(\varepsilon\)。此测试是否处处满足 \(V(t)\) 的闭条件？能否推得 \(t\) 的拉回等于零？
+
+\tagg{(b)}假设 I 命题 21.14 和包含式
+\[
+          J_{AB,13}\subseteq J_{A,12}+J_{B,23}.
+\]
+证明单位元对应的关系传递，并说明反身性、对称性、逐测试取商和左 \(Z\) 作用分别从何而来。
+
+\tagg{(c) ★}设在一个局部读数上 \(v_\chi(f)\ge\epsilon\min(d_1,d_2)\)。若分别除以两个分离映射，需要付出至多 \(a(d_1+d_2)\) 的极点深度，为何这种估计不足？说明叠成一列后保核投影的作用。指出除深度界外，要把分解写回坐标环还缺什么相容性。
+
+\tagg{提示 5(c)}让 \(d_2/d_1\) 无界。原文的逆深度判据是对每个窗口的核作估计。投影本身未必与给定颜色交换。
+
+\subh{题 6\quad 在二次覆盖上读周期与分歧}
+取 \(F=\Q(i)\)，记有理数域及 \(F\) 对应的商为 \(\cC_{\Q}\) 和 \(\cC_F\)。
+
+\tagg{(a)}给定 \(\cC_\Q\) 的对象 \((P,u)\)，说明为什么带识别的提升由 \(P/K_F\) 的截面给出。计算 \(\cC_F\times_{\cC_\Q}\cC_F\)。
+
+\tagg{(b)}分别在 \(p=5,3,2\) 求每个 \(v\mid p\) 的 \(e_v,f_v\)、惯性轨道数、正首返时间，并校验 \(\sum e_v f_v=2\)。
+
+\tagg{(c)}解释为什么 2 和 3 虽然都只有一个上方素位，时间零的行为却不同。无穷处怎样计数？
+
+\src{\refI{27640}{闭包} · \refI{27725}{理想包含} · \refI{27860}{商与提升} · \refI{27911}{覆盖上的素位}}
+\end{document}

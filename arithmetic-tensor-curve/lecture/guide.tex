@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{clay}{HTML}{9A4827}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true,pdftitle={算术张量曲线 · 从张量价格到商栈}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}算术张量曲线\quad{\color{sea}/}\quad 阅读笔记}
+\fancyhead[R]{\sffamily\small\color{sea}READING\quad 数论与几何}
+\fancyfoot[L]{\sffamily\footnotesize\color{sea}ATC I\quad 2026.12.30\quad / \quad openai/math \quad a2bbc6f}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt}
+\linespread{1.50}\raggedbottom\emergencystretch=1em
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\ifnum\value{page}>0\relax\newpage\fi
+\pdfbookmark[1]{#1 · #2}{pg#1}{\sffamily\bfseries\Large\color{ink}{\color{sea}#1}\quad #2\par}\vspace{2mm}}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{clay}#1}\enspace}
+\newcommand{\src}[1]{\par\vfill{\color{sea}\hrule height .4pt}\vspace{2mm}{\small\sffamily\color{ink}原文定位\quad #1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}\newcommand{\one}{\mathbf1}
+\newcommand{\cA}{\mathcal A}\newcommand{\cG}{\mathcal G}\newcommand{\cC}{\mathcal C}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}\newcommand{\pdeg}{\operatorname{pole}}
+\newcommand{\HH}{h_{\rm proj}}\newcommand{\hc}{h_{\rm cut}}
+\newcommand{\length}{\operatorname{len}}
+\newcommand{\refI}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex\#L#1}{I #2}}
+\newcommand{\refH}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L#1}{H #2}}
+\newcommand{\refG}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex\#L#1}{G #2}}
+\newcommand{\refV}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex\#L#1}{IV #2}}
+\newcommand{\refB}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex\#L#1}{B #2}}
+\newcommand{\refS}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{S #2}}
+\newcommand{\refA}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L#1}{A #2}}
+\begin{document}
+\color{ink}
+\pagehead{01}{在写下曲线以前，先算一个秩}
+
+数域 \(F\) 的有限处 \(v\) 有范数 \(q_v\)。希望把它看成周期为 \(\log q_v\) 的闭轨道，并让数域扩张表现为覆盖。这个愿望可以指导构造，却没有告诉我们两个位置何时相等。即便只考虑有理数，直接在 \(\Spec\Z\) 上把 \(\Spec\Z\) 与自身作纤维积，也得不到两个独立变量。
+
+\subh{贯穿全篇的一个映射}
+先想象有宽度为 \(w\) 的截面对象 \(T(w)\)。用轮廓 \(P_y\) 指定在位置 \(y\) 附近应消失到的阶数，记满足条件的核为 \(K_w(P_y)\)。到另一个位置 \(x\) 去读它的值，得到
+\[
+   K_w(P_y)\ \hookrightarrow\ T(w)\
+               \longrightarrow\ T(w)/K_w(B_x).
+\]
+若第二次要求的消失已由第一次保证，这个映射为零。若两处充分分离，它可能有满秩。这给出了用截面检测位置关系的办法。要把它写成在所有测试对象上都能拉回的方程，还须控制局部逆的极点，处理坐标选择，并证明关系传递。
+
+\subh{阅读路线}
+\tagg{第 2–7 页}从同一张量价格在各处的限制，走到割、高度、区间丛和挠对象。关键是同时保存秩与次数。
+
+\tagg{第 8–13 页}从有限数组和局部数字方程构造截面带、评价、消失核与水平截面。回到上式，算出它的秩。
+
+\tagg{第 14–19 页}粘合标记层，辨认素数轨道。利用联合坐标定义位置的相等，再让数域对应的群作用，逐项读出分歧和剩余次数。
+
+\subh{核验约定}
+文中 I 指《The arithmetic tensor curve》第一卷，G 指全系列导读。A、H、S 分别指同步赋值比较、椭圆曲线及其对称幂、合成算术上同调第一卷。页底可跳至固定版本的源码。带“推导”“算例”的部分是本笔记的演算。深层实现、插值及谱定理按预印本引用，核对其输入和输出，不宣称独立证明整套结果。
+
+\src{\refG{260}{系列范围} · \refI{26446}{§21 曲线的任务} · \refI{27088}{引理 21.9} · \refI{27860}{§21 数域商}}
+
+\pagehead{02}{一个价格为什么能够约束许多素数}
+
+\subh{价格作用在带位置的张量上}
+在欧氏空间中给每条腿指定位置，同处的腿成组。张量积时把同处因子合并。价格 \(H\) 对积相加，在各处分别施加线性限制时不增。正宽度 \(w(S)\) 下，\(\phi=\exp(H/w(S))\) 对全分块直和相加。这里宽度来自归一化高斯宽度。两处距离为 \(d\) 的非零矩阵价格为 \(d\log\rk M\)。后面截面带的宽度 \(w\) 是另一参数。
+
+\tagg{I 定义 2.1}在每个正宽度放置上，整数数组 \(D\) 模 \(2^a\) 的居中剩余 \(R_aD\) 必须通过检验
+\[
+ a\ge2,\quad 0<\|R_aD\|_2<2^{a-1}
+       \ \Longrightarrow\ \phi(R_aD)\le 4a\,\phi(D).
+\]
+范数取整个数组。这个条件选出可容许价格，不能把下述结论直接套给任意满足乘法律的函数。
+
+\subh{同步比较到底同步了什么}
+令 \(n_v=[F_v:\Q_{v|_{\Q}}]/[F:\Q]\)。有限处 \(\ell_v\) 是最大条目绝对值的对数，无穷处用欧氏范数的对数。置 \(\ell_v(0)=-\infty\)，对非零 \(T\) 置 \(\HH(T)=\sum_v n_v\ell_v(T)\)。乘积公式保证标量不变性。
+
+\tagg{I 定理 2.2}延拓一个可容许价格。固定放置、非零数域张量、有限个处组成的集合 \(V\)（允许无穷处）及 \(\delta,a_v>0\)。若存在无界的正整数序列，对其中每个 \(k\) 和每个 \(v\in V\) 都有与张量幂同格式的 \(F\)-数组 \(D_{v,k}\) 满足下列两项估计，则有相应的精度上界。
+\[
+ \begin{aligned}
+ H(D_{v,k})&\le k(H(T)-\delta),\\
+ \ell_v(T^{\otimes k}-D_{v,k})&\le k(\ell_v(T)-a_v),
+ \end{aligned}
+ \qquad\Longrightarrow\qquad
+ \sum_{v\in V}n_va_v\le\HH(T).
+\]
+各处逼近物可以不同，节省的价格比例与精度在取幂前固定。前作 A 的平面比较提供背景，本篇用 I 的指定价格版本。这里控制的是逼近精度的总量，尚无丛和截面。
+
+\src{\refA{215}{同步比较} · \refI{1052}{§2 放置与价格} · \refI{1150}{定义 2.1} · \refI{1173}{定理 2.2}}
+
+\pagehead{03}{从局部价格到带实秩的几何}
+
+\tagg{I 定理 3.1}把放置空间扩充到带三脚树方向的几何中。在各平坦公寓上 \(H_*\) 与原欧氏价格一致。对每个素数 \(p\)，预先选定 \((v,P)\) 的概率律，限制到数域时延拓处按 \(n_v\) 加权。对所有阵列和尺度 \(\lambda>0\) 同时有
+\[
+ g_{v,\lambda}=H_*+\lambda\ell_v-P_\lambda\ge0,\qquad
+ \sum_p\mathbb E_p g_{v,\lambda}\le\lambda\HH(T).
+\]
+这里 \(P_\lambda(T,x)=\lambda P(T,x/\lambda)\)。下文轮廓 \(P\) 与局部价格不再共用上下文。
+
+\tagg{算例}两腿相距一。赋值环上可逆的行列操作双向不增，由非零初等因子 \(c_i\) 得 \(P_\lambda(M)=\log\sum_i |c_i|_v^\lambda\)。对 \(\operatorname{diag}(1,p)\)，在 \(p\) 处差为 \(\log(2/(1+p^{-\lambda}))\)。只有在矩阵整且约化非零时，局部价格的极限才直接给出模该处之秩的对数。
+
+\subh{从行收缩读出一阶和二阶量}
+H 第 4 章用成对行的收缩张量 \(\sum_i x_i\otimes y_i\)，在相应放置上取局部价格，减 \(J\log d\) 后取超极限为 \(q_J\)，再置 \(Q_J=\exp(q_J/J)\)。设 \(o\) 为恒等行。对齐条件是对所有 \(J>0\)，有 \(q_J(x,\bar x)=0\)，且 \(q_J(x,o),q_J(o,\bar x)\) 都有有限上界（允许依赖 \(J\)）。
+
+\tagg{推导}有限非奇异对角情形令 \(z_i=\log|c_i|_v\)，则
+\[
+ \frac1d\sum_i e^{z_i/J}
+ =1+\frac{\log|\det M|_v}{dJ}
+    +\frac{\sum_i z_i^2}{2dJ^2}+O(J^{-3}).
+\]
+二次项给原点二阶矩。取对数后才出现方差。一般对齐行对的交叉量满足 H 式 (4.50) 的二阶展开，指数矩给出 \(Q_J\) 的下界，不能把有限对角等式照搬到任意行。H 先把赋值从对齐张量延至行方程给出的子空间，再将不同因子上“投影”与“令行为零”交换次序所造成的缺陷压到长度零。仍须证明距离没有因此缩短。H §4.16 由二阶项恢复平方距离并验证位移律的卷积。
+
+\src{\refI{1947}{定理 3.1 及矩阵例} · \refH{27502}{行收缩与对齐} · \refH{27604}{式 (4.50) 附近} · \refH{30986}{射线比较}}
+
+\pagehead{04}{割、旗与高度从哪里来}
+
+\subh{先获得能作交、和及投影的对象}
+H 的数组系统带有复制、直和、外积和坐标变换。行方程给出相容的核与投影。把局部射线按相同速度同步，用距离除以时间取极限，再比较局部参考点的 Busemann 函数，才得到可同泛部比较的局部数据。单独给一个数值价格并不能指定所有这些选择。
+
+对同一数组中的两个割 \(X,Y\)，用实秩量度
+\[
+ |X:Y|=|X|-|X\cap Y|,\qquad
+ \Delta(X,Y)=|X+Y|-|X\cap Y|=|X:Y|+|Y:X|.
+\]
+秩满足模律。递减旗 \(F_s,G_t\) 的联合上尾由 \(|F_s\cap G_t|\) 指定（概率单位下总秩为一）。两条指标旗的平方距离即 \(\Delta\)。这是两两比较，不能据此为任意多条旗选一组同时适配的基。
+
+\subh{高度由全部辅助测试约束}
+\tagg{H 式 (4.10)–(4.13)}把原点经平移、对称、有限直和与张量积生成的测试记为 \(T\)，规定它们的上界为零。对候选上界 \((X_i,c_i)\) 的任意有限列（可重复），记 \(X=\bigotimes_iX_i\)。对任意乘积测试和任意有限的赋值集 \(S\)，要求
+\[
+ \sum_i c_i\ \ge\
+ \sum_{v\in S}n_v\left(J_v(X,R_v(T))-\langle X,T\rangle\right).
+\]
+\(R_v\) 为专化，\(J_v\) 读局部参考，括号为泛部配对。把可容许的上界族扩为极大族，再取其中 \(X\) 所有上界的下确界，空集取 \(+\infty\)。记所得高度为 \(\hc\)。
+
+极大性指上界族按包含关系极大。它给出下半连续性、与张量积相容的规则，以及减去有限个局部项后的次模性。由概率单位转到总量单位时必须乘回数组大小。下页均用总量。此高度、张量价格 \(H\) 和条目的射影高度 \(\HH\) 各有不同定义域。
+
+\src{\refH{26228}{秩与旗} · \refH{26406}{测试、极大高度} · \refH{30986}{式 (4.203) 附近} · \refH{31606}{实现定理}}
+
+\pagehead{05}{从局部参考构造区间丛}
+
+\subh{第一步，把局部格放回泛部}
+在数组的有限高度割的秩闭包上，用直和中的图像描述箭头，取子商得到泛部的相应对象。下记泛部范畴为 \(\cG\)，算术范畴为 \(\cA\)（I 用 \(\cC\) 表示泛部）。实现还要用数组上的对称、乘积与窗口专化，单有完备模格并不足够。
+
+在数组 \(P\) 的局部窗口 \(P_v[l,u]\) 内选子对象 \(z_v\)。向右扩窗取像，向左扩窗取逆像，把新增前段全部纳入。参考 \(Z=(z_v)\) 除有限多处外取零位移格。定义
+\[
+ \begin{aligned}
+ J_v(X,z_v)&=l|X|+\length_v(X_v[l,u]\cap z_v),\\
+ D_Z(X)&=-\hc(X)+\sum_v n_vJ_v(X,z_v).
+ \end{aligned}
+\]
+\tagg{推导}左端从 \(l\) 降到 \(l'\) 时，交增加长度 \((l-l')|X|\)，恰好抵消首项变化。右端加长则交不变。故 \(D_Z\) 与窗口选择无关。零位移参考给 \(-\hc\)，第 4 页的次模性使 \(D_Z\) 超模。
+
+\subh{第二步，把带次数的表达式变成丛}
+由符号 \((P,Z)\) 作有限直和及张量积。对表达式 \(E\) 上 \(B\subseteq T\) 且两端次数有限的区间，令
+\[
+ A=[B,T],\quad A_\eta=T/B,\quad
+ |A|=|T|-|B|,\quad d_A(X/B)=D_E(X)-D_E(B).
+\]
+取 \(X=T\) 得 \(d(A)\)。两区间张量积的上端为 \(T_1\otimes T_2\)，下端为 \(B_1\otimes T_2+T_1\otimes B_2\)，这是商张量积投影的核。
+
+\tagg{需引用的步骤}在乘积滤过的下闭集上，每格贡献 \(\Delta d_i\Delta r_j+\Delta r_i\Delta d_j\)。直和上的次数公式本身并未构造任意乘积割上的次数。H 的延拓、完备化及实现定理保证这些规则与原窗口和极大高度相容。
+
+\src{\refH{31606}{定理 5.29} · \refH{31619}{§5.4 有理区间} · \refH{31750}{式 (5.11)} · \refH{32133}{实现论证}}
+
+\pagehead{06}{从泛部箭头到整态射与挠对象}
+
+\subh{第三步，检查图像}
+对 \(f:A_\eta\to B_\eta\)，定义
+\[
+ \pdeg(f)=d(A)-d_{A\oplus B}(\Gamma_f).
+\]
+图像次数可为 \(-\infty\)。对图像和目标轴用超模性，其交为零且和为全空间。因此 \(\pdeg(f)\ge0\)。定义整态射为极点次数为零的箭头。
+
+\tagg{推导}另取 \(g:B_\eta\to C_\eta\)。在三重和中把两图像各补上不用的一轴。它们的和为全空间，交为 \(U=\{(a,fa,gfa)\}\)。沿中轴投影对 \(U\) 无核，按上一段的分裂估计得
+\[
+ d(\Gamma_{gf})\ge d(U)\ge d(\Gamma_f)+d(\Gamma_g)-d(B).
+\]
+故极点次数次可加，整态射可复合。剪切变换给恒等映射，再用对角、余对角得加法。
+
+\subh{第四步，让余核存在}
+\tagg{H 命题 5.32}对区间丛小骨架 \(\mathcal B\)，用有限表示的反变加性函子作阿贝尔包。写 \(h_A=\operatorname{Hom}_{\mathcal B}(-,A)\)。表示 \(h_A\to h_B\to M\to0\) 若来自 \(f:A\to B\)，补上 \(h_{\ker f}\) 即得投射分解。因此
+\[
+ \operatorname{cl}(M)=\operatorname{cl}(B)-\operatorname{cl}(A)
+                 +\operatorname{cl}(\ker f),\qquad
+ \operatorname{cl}=(|\cdot|,d).
+\]
+按类为 \((0,0)\) 的 Serre 子范畴取商。秩零而次数正的对象保留下来，称为挠对象。H 证明商后丛及其次数如前，且能继续实现张量及度量数据。
+
+所得 \(\eta:\cA\to\cG\) 是正合对称幺半函子。两边均为 \(\Q\)-线性。无非零挠子对象的对象为丛。对丛 \(A\)，张量 \(A\otimes-\) 正合，且 \(d(A\otimes B)=|A|d(B)+d(A)|B|\)。零次且所有割次数非正的丛称为中性丛。
+
+\src{\refH{31640}{命题 5.32 的图像判据} · \refH{31686}{函子表示与商} · \refI{2633}{§4.1 算术系统}}
+
+\pagehead{07}{饱和、位移与专化的误差}
+
+\subh{有理割有唯一最大代表}
+取丛 \(A\)。若 \(X\subset A_\eta\) 来自子对象 \(B\subset A\)，称 \(X\) 有理。把 \(A/B\) 的最大挠子对象拉回得 \(\widetilde X\)。任何同泛部代表映入 \(A/\widetilde X\) 的像都是挠的，而该商无挠，故都包含在 \(\widetilde X\) 中。于是 \(d_A(X)=d(\widetilde X)\)。无代表时按约定取 \(-\infty\)。
+
+\tagg{推导}两个饱和代表之交仍饱和，因为商嵌入两个无挠商的直和。由和与交的正合列得到
+\[
+ \begin{aligned}
+ E(X,Y)&=d_A(X+Y)+d_A(X\cap Y)-d_A(X)-d_A(Y)\\
+ &=d\big(\widetilde{X+Y}/(\widetilde X+\widetilde Y)\big)\ge0.
+ \end{aligned}
+\]
+右端的商泛部为零，恰好测量和在饱和时增加的次数。
+
+\subh{局部区间为何能检测误差}
+在有限处 \(v\) 取位移线 \(\one_v[s]\)，泛部不变，次数为 \(n_vs\)，张量对应参数相加。写 \(A_v[s]=A\otimes\one_v[s]\)。当 \(l\le u\)，
+\[
+ A_v[l,u]=A_v[u]/A_v[l],\qquad
+ \length_v(A_v[l,u])=d(A_v[l,u])/n_v=(u-l)|A|.
+\]
+先饱和后取区间得到 \(X_v[l,u]\)。无挠商的平坦性保证嵌入。专化保持包含，交有可能增大。对有限多个两两互素处各取一个区间 \(I_v\)，I §4.1 给出
+\[
+ 0\le\sum_v n_v\big(\length_v(X_v[I_v]\cap Y_v[I_v])
+                   -|I_v|\,|X\cap Y|\big)\le E(X,Y).
+\]
+对中性丛的两个零高度割，四项次数迫使 \(E=0\)，故专化与交相容。一般情形不能跳过这一步。在完整系统中，用有理割稠密性及长度距离的完备性将专化延至所有割。
+
+\src{\refH{31241}{式 (5.2)} · \refI{2650}{饱和与高度} · \refI{2683}{位移与交的估计} · \refI{6250}{除子线}}
+
+\pagehead{08}{有限字母表怎样给出线性方程}
+
+\subh{信息率的单位和数组秩不同}
+取有限 Galois 域 \(F/\Q\)，\(d=[F:\Q]\)，沿原文的阶乘指标及共同尺度 \(M_n\)，令
+\[
+ L_n=(\mathcal O_F/N\mathcal O_F)^m,\qquad
+ \frac{\log N}{n}\to w,\quad \frac m{M_n}\to\rho.
+\]
+在整基上计数得 \(\alpha(L)=\lim \log\#L_n/(nM_n)=\rho dw\)。谓词侧用这个量作总秩。由字母索引的线性数组则归一化为秩一。
+
+\tagg{推导}先取居中代表，再模 \(p^k\)。即使 \(p^k\nmid N\)，每个整数坐标的加法误差也只可能来自 \(0,\pm N\)。故误差集速率至多为 \(dm\log 3/(nM_n)\to0\)。有限层的取代表映射通常不保加法。原文用剪切置换 \((a,b)\mapsto(a,b+u(a))\) 对乘积状态的保持来定义方程，零速率误差由谓词范畴的线性化定理处理。
+
+\subh{高斯提升保留的是方差}
+在满足剪切自相容的有界状态中，指标 \(x\) 介于参考状态 \(c_0,c_1\) 之间，且 \(\ell(x)=\|x\|^2\)。其谓词是解子对象，秩为 \(\alpha(L)-\ell(x)\)。增大指标会缩小解。共同高斯提升把状态 \(x\) 送到居中旗 \(Gx\)，方差为 \(\ell(x)\)，两旗协方差为原状态配对。
+
+\tagg{核对}若 \(\ell(x)>0\)，正分数部分总占一半，不能由这一个割反推出方程余秩。I §7 在高斯尾部选择小块，统一调整秩、距离与高度的单位，并控制专化的相对误差。这里还用到提升后在全部旗中保持极小性的性质。
+
+在 I 命题 7.1 的有限设计上，把提升旗除以共同尺度 \(\Lambda\)，限制于选出的割，归一其秩，再从上方截断分数。原文对指定的旗类恢复两两分布和有限并等运算。一般有界测试只获得比较式。
+
+这说明了为何实秩可以是 \(\log(b/a)\)，以及为什么不能直接把有限字母表的基向量数当作截面维数。下一页的局部方程在这些单位下读出消失条件。
+
+\src{\refH{27034}{定理 4.41} · \refI{2933}{状态与谓词} · \refI{3000}{高斯提升} · \refI{9173}{§7 共同尺度}}
+
+\pagehead{09}{同一个窗口在不同素数处的方程}
+
+\tagg{I §4.4}令 \(0<a<b\)，\(0<\lambda=\log(b/a)\le0.54<\log2\)，厚度 \(t>0\)，时长 \(s>0\)。对 \(1\le r<p\)，至多一个整数 \(j\) 满足 \(a<p^jr<b\)。取 \(x=-\log(p^jr)\)。固定诱导 \(v\) 的嵌入 \(\iota_v\) 和标签 \(\sigma\in\operatorname{Gal}(F/\Q)\)，置
+\[
+ \begin{aligned}
+ A_{\inf}&=W(\mathcal O_{\C_p^\flat}),\qquad U=A_{\inf}\otimes_\Z\mathcal O_F,\\
+ I(r)&=\ker\big[U\longrightarrow\mathcal O_{\C_p},\
+ z\otimes y\longmapsto\theta(\varphi^j z)\,\iota_v\sigma(y)\big].
+ \end{aligned}
+\]
+非活动处置 \(I(r)=U\)。\(\theta\) 在 Teichmüller 元上取相容根列的首项，\(\varphi\) 为可逆 Witt Frobenius。要求数字在下式中消失
+\[
+             \left(U/(\delta_s,I(r)^{\lceil nt\rceil})\right)^m .
+\]
+\(\delta_s\) 是倾斜环中赋值为 \(nrs\) 的元素的 Teichmüller 提升，按有理阶梯逼近。取 \(k=O(n)\) 且 \(\lim k/n>t+sb/\log p\) 即足以模 \(p^k\) 读出。
+
+\subh{把局部长度积回去}
+每一阶每份贡献 \(nrs\)，积分权为 \(dr/(n^2 M_n r^2)\)。累加后得到
+\[
+       \rho st\int_{\rm active}dr/r=\rho st\log(b/a).
+\]
+长窗口上乘以 \(p^e\) 的余核用 \(p^{-j}dr/r^2=e^x|dx|\)，于是出现第二个积分。取 \(F=\Q,\rho=1\)，轮廓 \(P=t\one_{(-\log b,-\log a)}\) 给
+\[
+       \mu(P)=t\log(b/a),\qquad \nu(P)=t(a^{-1}-b^{-1}).
+\]
+\tagg{算例}当 \(w>t\log2\) 有泛部余秩 \(\rho t\lambda\)，专化包含于局部核。若再有 \(w>t\log p\)，得到满射与核相等。取 \(w=t=\rho=1\)，窗口 \((2,5/2)\)。在 2 处读 \(\theta\varphi\)，在 3 处读 \(\theta\)，长度同为 \(s\log(5/4)\)。在 3 处定理只保证包含，是否严格未定。
+
+\src{\refI{3050}{局部方程} · \refI{3100}{积分与赋值} · \refI{3130}{宽度门槛和两素数例} · \refH{27034}{同步实现}}
+
+\pagehead{10}{从一族方程到能迭代限制的截面带}
+
+\subh{为什么还需要同时实现}
+从具体数组出发。取 \(g\) 个纵轴，每轴用 \(nR\) 个椭圆截面或次数 \(na_i-1\) 的二元齐次式的一组基。乘积给出列，乘法群情形按原文补足重数。横带提供每列的整系数，模数 \(b_n\) 满足 \(\log b_n/n\to W\)。对偶后用评价行张成前缀，频带消失阶和纵轴喷射阶给出滤过。
+
+分别得到若干正确的余秩，仍不能把先后两次限制复合。比如宽度 \(W\) 处在两个不同素数分别扣除 \(s\)，两核不同，却要在同一宽度 \(W-s\) 上继续施加条件。I §7 先在共同尺度恢复旗的分布，再对各限制图中的扣减之差作平均，使同一剩余宽度可用同一对象表示。
+
+\tagg{I 命题 7.3}对偶方向用商映射 \(\pi_{X,e}\) 表示条件。设 \(d(e)\) 记扣减量（此处并非丛次数），相容性为
+\[
+ \pi_{X-d(e),e'}\circ\pi_{X,e}=\pi_{X,e+e'} .
+\]
+标量情形 \(d(e)=\sum_v n_ve_v\)。整素数扣减对其上各处取相同厚度。椭圆情形宽度 \(X=(D,w)\)，秩为 \(w\det D\)。墙条件扣去 \(\sum_{v,j} t_{v,j} vv^{\mathsf T}\)，素数条件扣去 \(\sum_p s_p\)。若剩余矩阵不正定或标量宽度非正，取零。
+
+\subh{一次实现还必须保留原价格}
+\tagg{I 定理 4.1}给定可容许价格及其局部数据，可同时容纳指定的可数族有理数域上的椭圆曲线。对相同旁观指标的有理切片 \(S_i,T_i\)，\(T\ne0\)，合适尺寸的泛部箭头满足
+\[
+ B(S_i\otimes1_X)A=T_i\otimes g\quad(\forall i)
+ \quad\Longrightarrow\quad
+ e^{H_*(T)}|\im g|\le e^{H_*(S)}|X|.
+\]
+估计在任意子商和两个方向上有效。若误差按原大数组的秩计，在选出很小一块再放大时便可能失控。这正是 I §§5–7 需要精确不等式的原因。
+
+回到原方向，整素数扣减的反向箭头写作 \(p^s:T(w)\to T(w+s)\)。它改变对象的宽度。由于丛范畴为 \(\Q\)-线性，固定标量 \(p\,\mathrm{id}\) 总可逆，两者必须分开。
+
+\src{\refI{3177}{定理 4.1} · \refI{10147}{命题 7.3} · \refS{14312}{命题 19.6} · \refI{11118}{基数作用}}
+
+\pagehead{11}{标记、轮廓与截面核}
+
+\subh{评价的源与靶}
+按限制族的乘子同时除秩、次数和长度。在归一化单位中，截面带 \(T(w)\) 是秩为 \(w\ge0\) 的中性丛。对带宽允许的短区间 \(I\) 和厚度 \(b>0\)，评价靶 \(S(w,I,b)\) 记录该频带内从零到 \(b\) 的消失阶，秩为 \(b|I|\)。有整态射
+\[
+                 T(w)\longrightarrow S(w,I,b).
+\]
+子盒限制相容。不交频带的联合评价秩为 \(w\) 与各靶总秩的较小者。局部交叉把相差 \(j\log p\) 的两个频带联系起来。若厚度差为 \(\delta>0\)，可经较厚者读出较薄者的窗口时长上界为
+\[
+                (\log p)\delta\min(\inf_I e^x,\inf_{I+j\log p}e^x).
+\]
+
+\subh{把消失条件按标签拆开}
+对紧 Lie 群 \(G\)，用概率 Haar 测度 \(dk\)。记 \(Z_G=\R\times G\)，\(d\kappa=dx\,dk\)，\(R(x,k)=e^x\)。标记给靶配置按 Borel 集 \(D\subseteq G\) 索引的布尔投影，秩为 \(b|I|\int_D dk\)，并要求与限制、局部运动相容，满足小代价分离和稠密生成等条件。
+
+对有界非负、时间支集有界的 Borel 轮廓 \(P\) 定义
+\[
+ \mu(P)=\int P\,d\kappa,\quad \nu(P)=\int RP\,d\kappa,\quad
+ P_y(z)=P(zy^{-1}).
+\]
+阶梯轮廓 \(a\one_{J\times D}\) 先限制至 \((J,a)\)，再投影到 \(D\)，最后把核拉回带。多个条件取交。按 \(L^1\) 逼近得到泛部割 \(K_w(P)\)，因为
+\[
+ \Delta(K_w(P),K_w(Q))\le\|P-Q\|_1,\qquad
+ K_w(P\vee Q)=K_w(P)\cap K_w(Q).
+\]
+\tagg{I 命题 8.6}素数窗口的插值论证给出精确秩 \(|K_w(P)|=(w-\mu(P))_+\)。先在质量超过宽度时，用远处不交频带的联合单射与所需附加条件趋零证明核为零。其余情况把质量补到 \(w+\epsilon\)，以距离界得到 \(|K_w(P)|\le w+\epsilon-\mu(P)\)，再令 \(\epsilon\downarrow0\)。反向用余秩上界。
+
+\src{\refI{11084}{归一化及评价} · \refI{11171}{标记层} · \refI{11242}{轮廓的延拓} · \refI{11644}{命题 8.6}}
+
+\pagehead{12}{水平截面怎样由薄测试构造}
+
+\subh{水平性约束一个族}
+在中性丛 \(C\) 中取可见割的秩连续族 \(A_z\)（完整系统中每个割都可见）。设 \(\tau_n=(-n,1)\)，对素数窗口中 \((\log p-n,h_p(\omega))\) 的一个芽极限记为 \(\theta\)。按 \((\log p)/p\) 缩放局部时长和长度，记专化为 \(\overline A_b\)。I 定义 9.1 要求 \(A_{u\tau_n}\) 对每个定值 \(u\) 可由次数和秩误差均趋零的有理割逼近，且对位置与芽一致有
+\[
+ b^{-1}\Delta\big(\overline{A_z}_b,
+         \overline{A_{z\theta^{-1}\tau_n}}_b\big)\longrightarrow0
+ \quad\text{当 } b/R(z)\to0 .
+\]
+横线作用于序列时先专化再取极限。满足要求的族由 \(A=A_1\) 决定，平移保持秩并按 \(R(z)\) 缩放次数。有理水平割称为码。以水平割为端点、图像可水平提升的区间另成泛部范畴，丛的端点须为码。
+
+\subh{截面是满足一致小误差条件的最大割}
+\tagg{I 定理 10.1}在 \(T(w)\otimes C\) 中取最大割 \(U=S_w(A)\)，要求
+\[
+ \left|\im\left(U\to (T(w)/K_w(B_y))\otimes(C/A_y)\right)\right|
+           =o(\mu(B)).
+\]
+小量对 \(y\) 一致，\(B\) 的高度及支集绕单位元的半径同时趋零。所得割为零高度割，且
+\[
+ |S_w(A)|=\max_{X\subseteq A}\{d_C(X)+w|X|\}
+          =\int(w+\lambda)_+\,d\sigma_A(\lambda).
+\]
+积分式要求 \(A\) 有理，\(\sigma_A\) 是饱和代表的斜率测度。
+
+\tagg{证明路线}把总质量 \(b\) 分为 \(n\) 个薄测试。优化式多出罚项 \(-b|X:A|\)。令 \(b\to\infty\)，令 \(b/\sqrt n\) 与 \(b\epsilon_A(h)\) 趋零。拼接两批近极小测试控制交的秩，故在秩距离下收敛。再加一项检验得到所需小量。其他满足条件的割对整批的总损失趋零，故包含于极限。
+
+\src{\refI{12247}{芽} · \refI{12298}{定义 9.1} · \refI{13162}{推论 9.10} · \refI{13238}{定理 10.1 与引理 10.2}}
+
+\pagehead{13}{用截面检测两个位置}
+
+\subh{两个方向的兼容性}
+在运动相容的共同标记层上，对下半连续轮廓 \(P\)，I 定理 10.1 给出
+\[
+ S_i(K_j(P))=S_j(K_i(\check P)),\qquad
+            \check P(z^{-1})=R(z)P(z).
+\]
+反转交换 \(\mu\) 与 \(\nu\)。这是在两带乘积上构造对角条件的一种方式。以下用更直接的单带映射检测位置。
+
+\subh{回到第 1 页}
+\tagg{推导}设 \(f_{x,y}:K_w(P_y)\to T(w)/K_w(B_x)\) 是包含后取商。它的核为 \(K_w(P_y\vee B_x)\)。由插值公式，对所有 \(w\ge0\) 有
+\[
+ |\im f_{x,y}|=(w-\mu(P))_+-
+                  (w-\mu(P_y\vee B_x))_+ .
+\]
+若 \(w\ge\mu(P_y\vee B_x)\)，右边成为 \(\int(B_x-P_y)_+\,d\kappa\)。当 \(B_x\le P_y\) 时映射为零，支集不交且宽度充足时泛部满射。
+
+\tagg{算例}取平凡标记、等高 \(c>0\) 的两个长度 \(L\) 的平移区间，时间差 \(u\)。并集质量是 \(c(L+\min(|u|,L))\)，故像秩为
+\[
+          \min\{(w-cL)_+,\ c\min(|u|,L)\}.
+\]
+宽度不足时，不同的位置也可能全给零。区间例用于算秩。构造分离映射另取光滑紧支轮廓。
+
+\subh{为什么要固定源和靶}
+取 \(w>2\int(P+B)\,d\kappa\)。用常对象上的同一组投影为平移族选择固定源、靶。源秩较大时限制源而保留像，靶秩较大时投影靶而保留核。原文的选取在泛部、剩余模型及所有窗口同时有效。由此才得到同一正秩常对象的方阵族。单独给每个位置挑基不足以保证这样的相容性。
+
+\src{\refI{13267}{两带转置} · \refI{26446}{评价实验} · \refI{26749}{方阵化} · \refI{26784}{消失与可逆}}
+
+\pagehead{14}{共同标记层与素数轨道}
+
+\subh{先把各层的运动对齐}
+在保留的素数处，正向运动为 \((x,k)\mapsto(x+\log p,kh_p(\omega))\)。按第 9 页的负对数约定，时间增加 \(\log p\) 对应 \(j\mapsto j-1\)。嵌入标签用逆元坐标表示，在未分歧 Galois 层正向右乘算术 Frobenius。有限 Galois 标记先在未分歧素数上给出。椭圆标记在非复乘时为 \(\mathrm{SU}(2)\)，复乘时为其对角圆的正规化子。
+
+\tagg{算例}同一个二次标记用两次，联合运动在对角 \(C_2\) 中。符号特征的乘积在对角上恒为一，在 \(C_2^2\) 上却不恒为一。故共同细化不能径取直积。原文把相对标签 \(p_{ij}\) 的余循环分裂为 \(u_i u_j^{-1}\)，只差共同右乘常元，再实现联合运动并规范纯时间。I 定理 17.5 得
+\[
+      Z=\R\times K,\qquad
+      \gamma:K\twoheadrightarrow\Gamma_{\Q}
+                =\operatorname{Gal}(\overline\Q/\Q).
+\]
+\(K\) 紧且可度量，有可数共尾的紧 Lie 商塔。这里的 \(K\) 保留了有限 Galois 标签之外的标记。
+
+\subh{从局部评价辨认点}
+点取为函数 \(\chi(M)=|F(M)|\)，其中 \(F\) 是加性、右正合、保持丛秩的对称张量函子，靶为张量秩范畴。按函数值识别点。丛本身不能区分这些点，挠对象可以。局部评价 \(\omega\) 的时长 \(t\) 长度 \(L_M(\omega,t)\) 给出
+\[
+       \chi_\omega(M)=\partial_t^+ L_M(\omega,0)
+           =\sup_{t>0} L_M(\omega,t)/t.
+\]
+I §§19–20 证明相容的标记轨道 \(X_p\simeq Z/D_p\)。稳定子时间投影为 \((\log p)\Z\)，\(\gamma(D_p\cap K)=I_{\mathfrak p}\) 是选定延拓的惯性群。首返 \((\log p,h_p)\) 模惯性给算术 Frobenius，包括向分歧层的投影。
+
+\src{\refI{11735}{定理 8.8} · \refI{19795}{定理 16.2} · \refI{22949}{定理 17.5} · \refI{25067}{初始斜率} · \refI{26343}{定理 20.5}}
+
+\pagehead{15}{从消失深度构造交换坐标环}
+
+\subh{局部逆要有多大的极点}
+在标记点 \(\chi\) 的每个环境评价上，若有理箭头的饱和图像在所有窗口仍给出映射 \(f_d\)，称之为严格。对严格映射，\(v_\chi(f)=\sup\{d:f_d=0\}\)，负下界用移动目标格解释。令 \(c_z=L_\chi R(z)\)，其中 \(L_\chi\) 为该处的窗口尺度。对紧柱状窗口 \(W\subset Z\)，置
+\[
+ \delta_W(x,y;\chi)=
+ \begin{cases}
+ \infty & xy^{-1}\in W,\\
+ \min(c_x,c_y) & xy^{-1}\notin W,\ x\chi\in W y\chi,\\
+ 0 & x\chi\notin W y\chi .
+ \end{cases}
+\]
+\tagg{I 引理 21.9}给 \(V\Subset W\) 及任意 \(a>0\)，第 13 页的截面映射经固定源靶后给出严格自同态族 \(h\)。取 \(P\) 在 \(V\) 附近恒正、支集在 \(W\) 内，再取单位元附近更矮、更窄的 \(B\)。适当共同缩放后，对某个 \(b>0\) 有
+\[
+ \begin{aligned}
+ xy^{-1}\in V&\ \Rightarrow\ h=0,\qquad v_\chi(h)\ge b\delta_V
+                        \ \text{（深度界处处成立）},\\
+ xy^{-1}\notin W&\ \Rightarrow\ h\text{ 泛部可逆},\qquad
+                    v_\chi(h^{-1})\ge-a\delta_W .
+ \end{aligned}
+\]
+\subh{如何让多个方阵成为交换坐标}
+候选族 \(f(\mathbf z)\) 的图像属于各层水平割并的秩闭包。要求严格、秩一致连续、共同右平移协变，以及 \(-d(\Gamma_f)\le C_f\sum_i R(z_i)\)。若更换一个位置而保持 \(z_i\chi\)，短窗口上差的像长度除以时长须一致趋零，尺度为 \(L_\chi\min(R(z_i),R(z'_i))\)。
+
+每种颜色在泛部、剩余和带尺度的序列读数上指定一组算子。辅助因子取独立副本，要求指定算子彼此交换。坐标必须与所有可同指定算子交换的算子交换。于是每个坐标先与指定组交换，继而与任意另一坐标交换。逆在存在的读数上也保持该交换条件，极点界另验。
+
+\src{\refI{26549}{严格性} · \refI{27066}{局部分支} · \refI{27088}{分离引理} · \refI{27260}{三种读数} · \refI{27318}{颜色}}
+
+\pagehead{16}{从联合坐标到位置预层}
+
+\subh{为什么要把元数写在环的下标上}
+每种颜色取足够多的行副本。用有限行集的张量积承载上页的算子族，增加行时张量恒等。其并为交换环 \(A_m\)，允许一个坐标同时依赖 \(m\) 个位置。没有假定 \(A_m=A_1^{\otimes m}\)。后面在 \(A_3\) 中比较不同位置对，正要用到这种联合依赖。
+
+对非空仿射概形 \(T\) 先取 \(\operatorname{Hom}(T,\Spec A_m)\)。把保色行单射诱导的限制记作箭头，再形式地逆转这些箭头，得群胚 \(\mathcal P_m(T)\)。代换
+\[
+ (z_1,\ldots,z_m)\longmapsto
+             (a_1z_{i_1},\ldots,a_lz_{i_l}),\qquad a_j\in Z
+\]
+允许重复、忘掉、左移。拉回坐标需选行，所以代换在群胚上只要求在相干同构意义下函子化。I 的换行引理保证复合不依赖中间选择。
+
+\subh{一个测试究竟包含哪些数据}
+取非空仿射 \(T\)、左 \(Z\)-集 \(N\)，并对每个 \(m\ge1\) 给出
+\[
+                  e_m:N^m\longrightarrow\mathcal P_m(T),
+\]
+其中源视为离散群胚。附加与全部代换相容的同构，满足恒等与复合律。测试态射从带撇号的数据到原数据，由 \(b:T'\to T\)、等变映射 \(s:N\to N'\) 和相干同构
+\[
+ e'_m(s n_1,\ldots,s n_m)\simeq b^* e_m(n_1,\ldots,n_m)
+\]
+组成。这解释了 \(s\) 的方向。取平凡 Grothendieck 拓扑，位置预层 \(Y_0\) 在该测试上就是 \(N\)，拉回为 \(s\)。
+
+\tagg{自由测试}固定 \(\mathcal P_m(T)\) 的一个对象，取 \(m\) 个生成元上的自由 \(Z\)-集。任意元组即一项代换，故一次联合评价已规定全部评价。这个测试把任意闭条件拉回到 \(\Spec A_m\)，使下一步能用理想处理相等。
+
+\src{\refI{27165}{联合坐标} · \refI{27354}{行副本与群胚} · \refI{27426}{测试及态射} · \refI{27479}{闭条件}}
+
+\pagehead{17}{为什么对角的闭包给出等价关系}
+
+一个闭条件为每个测试元组指定底仿射中的闭子集，且与拉回相容。用上一页的自由测试，它对应根理想 \(I\subseteq A_m\)，对任意保色单射 \(\sigma\) 满足 \(I=\sqrt{A_m\,\sigma(I)}\)。这条下降条件消去对行代表的依赖。
+
+\subh{从平移图像到闭条件}
+对紧集 \(D\subset Z\)，\(J_D\subset A_2\) 收集能找到紧柱状邻域 \(D\Subset W\) 和 \(\epsilon>0\) 满足下式的坐标
+\[
+ f(x,y)=0\quad(xy^{-1}\in W),\qquad
+ v_\chi(f(x,y))\ge\epsilon\,\delta_W(x,y;\chi)\quad(\forall\chi).
+\]
+取一行新的分离映射 \(h\)，在外部作 \(f/h\)，内部延为零。利用 \(a<\epsilon\) 的逆深度界，原文证明换行及加参数后仍由该理想生成。I 命题 21.14 认出 \(\sqrt{J_D}\) 给出所有 \((uy,y),u\in D\) 的图像并的闭包。
+
+\subh{闭包并不自动传递}
+\tagg{I 命题 21.15}对紧集 \(A,B\subset Z\)，在三元环中有
+\[
+                J_{AB,13}\ \subseteq\ J_{A,12}+J_{B,23}.
+\]
+取左边的 \(f\)，缩小相邻两窗口使乘积落入其消失区。沿局部分支复合只能保证两深度的较小者。把相邻两对的分离映射 \(D_1,D_2\) 叠为一列，再用固定投影作方阵 \(D=P_1D_1+P_2D_2\)，保留列的核。故其核包含于每一项的核，逆的极点可由较小深度控制。以 \(b=f\otimes D^{-1}\) 在内部延零，便有
+\[
+ f\otimes1=b(1\otimes P_1D_1)+b(1\otimes P_2D_2).
+\]
+原文另给新因子指定颜色，使第一项通过双交换检验，第二项用减法。取 \(A=B=\{1\}\) 得传递性。反身、对称来自对角与交换代换。要求闭条件在整个底仿射逐点成立，得到逐测试的商 \(Y=Y_0/{\sim}\)，标记轨道与稳定子保留。
+
+\src{\refI{27524}{理想与换行} · \refI{27640}{命题 21.14} · \refI{27725}{命题 21.15} · \refI{27835}{第一重商}}
+
+\pagehead{18}{第二重商保留哪些算术信息}
+
+\subh{保留箭头的商}
+固定 \(F\subset\overline\Q\)，令 \(\Gamma_F=\operatorname{Gal}(\overline\Q/F)\)，取 \(K_F=\gamma^{-1}(\Gamma_F)\)。在上述测试的预层拓扑斯中，以 \(K_F\) 为常群对象，定义
+\[
+                    \boxed{\ \cC_F=[K_F\backslash Y]\ } .
+\]
+在预层 \(B\) 上，一个对象是右 \(K_F\)-挠子 \(P\to B\) 及满足 \(u(pk)=k^{-1}u(p)\) 的映射 \(u:P\to Y\)。挠子对预层满态射局部平凡。在可表测试上，提升恒等元即可选到截面，遂得到位置 \(y\)，箭头 \(y\to y'\) 是满足 \(ky=y'\) 的 \(k\in K_F\)。故自同构群为 \(K_F\cap\operatorname{Stab}_Z(y)\)。中心时间 \((t,1)\) 复合在 \(u\) 上。不能把正首返元计作时间零自同构。
+
+\subh{数域扩张、分歧和周期}
+对有限扩张 \(E/F\)，给定与原对象的识别后，提升等价于选择 \(P/K_E\to B\) 的截面。拉回至 \(P\) 得常纤维 \(K_F/K_E\simeq\Gamma_F/\Gamma_E\)，故覆盖次数为 \([E:F]\)。若 \(L\supset F\)，按 \(K_L\) 在该纤维上的轨道分解，
+\[
+ \cC_L\times_{\cC_F}\cC_E\simeq
+ \coprod_{k\in K_L\backslash K_F/K_E}\cC_{L\gamma(k)(E)} .
+\]
+取有理素数 \(p\) 的标记提升 \(y\)。各个覆盖片 \(kK_F\in K/K_F\) 对应 \(k^{-1}y\) 的同构类，重复由 \(D_p^0=D_p\cap K\) 的作用识别。在 \(v\mid p\) 上有 \(f_v\) 个惯性轨道，每个大小 \(e_v\)。时间 \(\log p\) 循环置换这 \(f_v\) 个轨道，正首返为
+\[
+                   f_v\log p=\log q_v.
+\]
+具体地，若 \(h=(\log p,h_p)\in D_p\)，则
+\[
+ (\log p,1)k^{-1}y=(h_pk)^{-1}y,\qquad
+ [D_p^0:D_p^0\cap kK_F k^{-1}]=e_v.
+\]
+这也检验了正向 Frobenius 的符号。时间零稳定子在同一提升处的相对指数给分歧指数。无穷处同构类在时间下静止，实、复处分支大小为一、二。上述周期结论限于标记部分。
+
+\src{\refI{27860}{挠子与常群} · \refI{27892}{双陪集} · \refI{27911}{定理 21.16} · \refI{27938}{轨道与惯性}}
+
+\pagehead{19}{哪些信息还要从标记算术中读取}
+
+\subh{同秩的消失核可以有不同次数}
+在标记层上，\(w>\mu(P)\) 时，I 定理 12.2 给出消失核代价的谱公式。记 \(F_P=e^{x/2}P\)，对不可约酉表示 \(\rho\) 写
+\[
+ \begin{aligned}
+ A_\rho(F_P,t)&=\int_{Z_G}F_P(x,k)e^{itx}\rho(k)^{-1}\,d\kappa,\\
+ h_w(P)&=(w-\mu(P))\nu(P)
+  +\tfrac12\sum_{\rho\in\widehat G}\int_\R
+             \|A_\rho(F_P,t)\|_{\rm HS}^2\,dN_\rho(t).
+ \end{aligned}
+\]
+\(N_\rho\) 是原文的原子测度。级数可能发散。有限时轮廓正则，核有饱和代表。这时有 \(h_w(P)=-d(K_w(P))\)。谱测度的识别与整数性有额外证明。标量代价的论证也调用前作的零点结果，从插值秩无法直接推出这个公式。
+
+\tagg{推导}右移 \(y=(u,k_0)\) 不变质量，却使余质量乘 \(e^u\)。在变换中换元 \(z=z'y\)，得到左乘 \(\rho(k_0)^{-1}\) 及因子 \(e^{(1/2+it)u}\)。故谱项同乘 \(e^u\)，代价亦然。一个非零光滑轮廓的不同时间平移就给出同秩异次的例子。
+
+\subh{四个容易混淆的对象}
+\tagg{消失核} \(K_w(P)\) 是带中的泛部割。\quad
+\tagg{水平截面} \(S_w(A)\) 是带与系数对象的张量积中通过薄测试的最大割。
+
+\tagg{常系数全局截面} I 命题 21.20 在其系数条件下给出 \(H^0(\cC_F,\mathcal V)=V^{K_F}\)。\quad
+\tagg{调和上同调} 对 IV 定理 1.1 所需的同时标记和有限维连续酉系数，取时间作用为 \(e^{sx}\) 的特征空间。后卷给出
+\[
+ \operatorname{ord}_s\Lambda(V,\cdot)
+ =\dim H_F^1(V^\vee)_s-\dim H_F^0(V^\vee)_s-\dim H_F^2(V^\vee)_s .
+\]
+
+\tagg{结论范围}I §21 所称曲线包括商、运动和产生坐标的标记算术。原文没有断言商为代数栈、商单独恢复截面次数，或起初的算术丛已等同于该商上的全部局部自由层。
+
+\src{\refI{11926}{标量输入} · \refI{16549}{定理 12.2} · \refI{28166}{命题 21.20} · \refV{154}{定理 1.1} · \refI{26474}{范围声明}}
+\end{document}
