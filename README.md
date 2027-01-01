@@ -17,6 +17,8 @@
 
 [用喷射切割秩恢复带坐标的局部核](synthetic-arithmetic-cohomology/lecture/jet-cuts.pdf) · [问题与核验](synthetic-arithmetic-cohomology/raw/jet-cuts.md) · [TeX](synthetic-arithmetic-cohomology/lecture/jet-cuts.tex)。把有限码标签换成原点喷射，区分抽象局部代数与原坐标中的核，并求最少方向数。
 
+[首返周期能看出分歧吗？](arithmetic-tensor-curve/lecture/return-periods.pdf) · [问题与核验](arithmetic-tensor-curve/raw/return-periods.md) · [TeX](arithmetic-tensor-curve/lecture/return-periods.tex)。结合广义空间的相容见证判据，比较两个七次域在所有有限换底后的合并周期，并给出补读一次分支的最少测试数。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。

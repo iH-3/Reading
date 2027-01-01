@@ -21,6 +21,12 @@
 | 17–18 | 如何证明相等关系传递，如何在商栈上读出周期与分歧 | 5、6 |
 | 19 | 截面次数、常系数全局截面和后卷上同调有哪些区别 | 3(c) |
 
+## 专题合读 · 接在第 6 题之后
+
+[首返周期能看出分歧吗？](lecture/return-periods.pdf) · [TeX](lecture/return-periods.tex) · [问题与核验](raw/return-periods.md) · [复算脚本](raw/check_return_periods.py)
+
+同一素数 2741 上方，两个七次域都有三条短轨道和一条长轨道，但只有一边的长轨道发生分歧。第 2–3 页说明为什么任意有限换底后的合并周期仍然相同；第 4–6 页改数相容见证，给出一次分支计数与局部最优测试界。
+
 ## 文献代号与核验范围
 
 | 代号 | 本次查阅的原文位置 |
@@ -37,4 +43,4 @@
 
 [张量几何](../tensor-geometry/) 介绍价格和同步比较。[合成算术上同调](../synthetic-arithmetic-cohomology/) 讨论如何利用截面和限制建立上同调。本篇补上从共同算术系统到位置预层及商栈的构造。
 
-三份 TeX 可独立用 XeLaTeX 编译两遍，字体为 Noto Serif CJK SC 和 Noto Sans CJK SC。页底链接定位到同一提交的原文源码。
+主讲义、题册与详解三份 TeX 可独立用 XeLaTeX 编译两遍，字体为 Noto Serif CJK SC 和 Noto Sans CJK SC。页底链接定位到同一提交的原文源码。

@@ -1,0 +1,222 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={首返周期能看出分歧吗？},pdfsubject={算术张量曲线与广义空间专题合读 04}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 首返周期与分歧}
+\fancyhead[R]{\small\sffamily\color{accent}算术张量曲线\quad / \quad 见证与恢复}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}首返周期与分歧}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Reading/blob/ce7498e7a6082c6a555a0c97dbdc391e81215750/arithmetic-tensor-curve/#1}{#2}}
+\newcommand{\csrc}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex\#L#1}{#2}}
+\newcommand{\gs}[2]{\href{https://github.com/iH-3/General-Space/blob/f1d160976edd6a852fdfb73f3d5e7435fdf5f470/raw/58-witness-recovery/witness-recovery.tex\#L#1}{#2}}
+\newcommand{\dk}{\href{https://arxiv.org/pdf/1707.02493\#page=23}{Dummit 与 Kisilevsky，表 6、注 4.4}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 首返周期能看出分歧吗？\par}
+{\sffamily\color{accent}专题合读 04\quad 2027 年 1 月 1 日\quad 算术张量曲线与广义空间 C05}
+
+\section[同样的四个周期]{\sffamily\color{ink}同样的四个周期，哪一处发生了分歧？}
+在 $p=2741$ 上方，两个七次域各有四个素位。若每个素位记录一次最小正首返时间，得到同一张表：
+\[
+                  \log p,\quad\log p,\quad\log p,\quad 2\log p.
+\]
+可是，最后一条长轨道在一边未分歧，在另一边却分歧。写 $e$ 为分歧指数，$f$ 为剩余次数，按周期把这四处排好：
+
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $f=1$ 的三个 $e$ & $f=2$ 的一个 $e$ & $\sum ef$\\
+\midrule
+七次域 $K_1$ & $1,\ 2,\ 2$ & $1$ & $1+2+2+2=7$\\
+七次域 $K_2$ & $1,\ 1,\ 1$ & $2$ & $1+1+1+4=7$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=latex]
+\node[anchor=east,text=muted] at (-.60,0) {$K_1$};
+\node[anchor=east,text=muted] at (6.2,0) {$K_2$};
+\foreach \x in {0,3.2,6.8,10} {
+  \draw[accent,fill=wash,line width=.7pt] (\x,0) circle (.45);
+}
+\foreach \x in {0,3.2} \fill[ink] (\x,0) circle (.092);
+\foreach \x in {6.8,10} {
+  \fill[ink] (\x-.15,0) circle (.085);
+  \fill[ink] (\x+.15,0) circle (.085);
+}
+\foreach \x in {0,6.8} {
+  \draw[->,accent,line width=.8pt] (\x+.45,.09) to[bend left=29] node[above,text=ink] {$\log p$} (\x+2.75,.09);
+  \draw[->,accent,line width=.8pt] (\x+2.75,-.09) to[bend left=29] node[below,text=ink] {$\log p$} (\x+.45,-.09);
+}
+\end{tikzpicture}\par
+{\footnotesize\color{muted}只看长轨道。每个圆是一处位置，黑点是其中的覆盖片。左右都走两步才返回。}
+\end{center}
+\focus{\textbf{更强的不可辨认性}\quad 这两例在每个有理素数处都有相同的周期多重集。甚至先换到任意有限数域，再在每个有限处合并统计拉回各分支的周期，仍然相同。若改问有几张覆盖片同时满足所有局部相容条件，答案立即分开：$1$ 和 $3$。}
+
+\key{接在题 6 之后}在 $\Q(\mathrm i)$ 的例子里，惰性让返回时间变长，分歧让几张覆盖片在时间零就重合。现在反过来问：若所有正周期都已知，重合的张数能不能补回来？上表表明，仅靠正周期不行。
+
+\key{从 C05 借来的问题}把“分别有见证”换成“同一个见证能否同时成立”。在有限覆盖上，一个见证就是选定一张片。逐个群元素数不动点，与按整个子群数共同不动点，是两种不同的测试。第 4 节比较两者，第 5 节算出需要补做几次测试。
+
+\where{起点：\src{lecture/guide.tex\#L499-L518}{Reading 讲义第 18 页}、\src{teaching/solutions.tex\#L197-L208}{题 6 详解}、\gs{79-L91}{广义空间原稿 58 定理 1}。\par 数域取自\dk；本篇另给可复算的关联证书和检测界。}
+
+\topic{为什么把所有底域都试一遍仍不够}
+令 $M/\Q$ 为容纳两个数域的有限 Galois 扩张，$G=\mathrm{Gal}(M/\Q)$。对其中的数域 $K$，取片集 $X=\mathrm{Hom}_{\Q}(K,M)$。固定 $p$ 的一个延拓，记分解群为 $D$，惯性群为 $I\triangleleft D$，$\phi$ 为算术 Frobenius 的一个提升。
+
+\key{原文的输入}依\csrc{27911-L27968}{第一卷定理 21.16 及证明}，$D$ 的每个轨道 $O$ 对应一个素位。若 $x\in O$，则
+\[
+       e=|Ix|,\qquad f=|O|/e,\qquad \text{最小正首返时间}= f\log p .
+\]
+时间零先把同一个 $I$-轨道的片认成同一位置。$\phi$ 在位置集 $I\backslash X$ 上循环置换。$e$ 是相对稳定子指数，不是整个自同构群的阶。
+
+\key{命题 1}若两有限 $G$-集对每个 $g\in G$ 都有相同的单元素不动点数 $\chi_X(g)=|X^g|$，则它们给出相同的上述周期多重集，分歧素数也包括在内。
+
+\key{证明}对每个 $n\ge1$，在取惯性轨道后有
+\[
+        F_n=\big|(I\backslash X)^{\phi^n}\big|
+            =\frac1{|I|}\sum_{i\in I}\chi_X(i\phi^n). \tag{1}
+\]
+若一个惯性轨道被 $\phi^n$ 保持，则其中每个 $x$ 有 $|I_x|$ 个 $i$ 使 $i\phi^n x=x$，全轨道贡献 $|I|$ 对。别的轨道不贡献。若 $r_f$ 是长度 $f$ 的循环数，则
+\[
+       F_n=\sum_{f\mid n} f r_f,\qquad
+       r_f=\frac1f\sum_{d\mid f}\mu(f/d) F_d,
+\]
+其中 $\mu$ 为 Möbius 函数。故 (1) 决定所有 $r_f$。\done
+
+\key{换底后}对任意有限数域 $L/\Q$，在共同闭包中把作用限制到 $\mathrm{Gal}(ML/L)$，经限制映到 $G$。单元素不动点数仍相等。对 $L$ 的每个有限处 $w$ 重做 (1)，把 $\log p$ 换成 $\log Nw$。这就是 $K\otimes_\Q L$ 的全部域因子在 $w$ 上方合并的周期表。由 Burnside 平均，连域因子总数也相等。
+
+\focus{这里保留底上的素位和周期的重数，不保留每条记录来自哪个域因子，也不按覆盖片数 $e$ 加权。若给每条周期同时附上 $e$，第一页已经能区分。}
+
+\topic{不用预设 Galois 群，直接核验两张七片表}
+取 $K_1,K_2$ 分别由下列整系数多项式的一个根生成：
+\[
+\begin{aligned}
+ F(t)&=t^7-t^6+2t^5-3t^4-4t^3+2t^2+3t+1,\\
+ G(t)&=t^7-t^6-4t^5+t^4+4t^3-3t+1.
+\end{aligned}
+\]
+本页 $G(t)$ 表多项式。两式模 $2$ 都是 $r=t^7+t^6+t^4+t+1$。因 $r\mid t^{128}-t$ 且 $\gcd(r,t^2-t)=1$，所有不可约因子次数均为 $7$，故两式在 $\Q$ 上不可约。
+
+\key{一份三次关联证书}设 $H(x,y)=y^3+c_2(x)y^2+c_1(x)y+c_0(x)$。三行依次给出 $c_0,c_1,c_2$ 按 $1,x,\ldots,x^6$ 排列的系数：
+\[
+ \begin{pmatrix}
+  1&-2&-3&3&-1&1&0\\
+ -3&-2&9&3&-4&1&-2\\
+  1&5&-3&-9&6&-3&2
+ \end{pmatrix}.
+\]
+直接长除得 $H(x,y)\mid G(y)$ 于 $(\Z[x]/F(x))[y]$。对 $F$ 的根 $\alpha$ 和 $G$ 的根 $\beta$，当 $H(\alpha,\beta)=0$ 时画一条边。这条关系由有理系数定义，故相容于共同 Galois 作用。
+
+在共同分裂域取一个 $2$ 上方的素位。每侧七根分别互异地约化到 $r$ 的七根，给两侧都按 $z,z^2,\ldots,z^{64}$ 编号 $0$ 到 $6$，其中 $r(z)=0$。代入得 $H(z,z^{2^j})=0$ 恰在 $j=0,1,5$。每行在特征零已有三个不同邻点，故约化未增删边。第 $i$ 行的邻点为
+\[
+                  i+\{0,1,5\}\pmod 7.
+\]
+六个有向非零差各出现一次。关联矩阵 $B$ 满足 $BB^{\mathsf t}=2I_7+\mathbf1\mathbf1^{\mathsf t}$，故在 $\Q$ 上可逆。它交织两个置换表示，取迹即得命题 1 的假设。这证明了所有素数及任意有限换底的结论，无须逐个试素数。
+
+\key{为何表中确为素理想分解}在 $2741$ 处，随附脚本对两式均先用 Dedekind 指标判据，排除该素数整除幂基的指数，再从模素数分解读取 $(e,f)$。两个线性重因子上的校验余数是 $1096,207$；另一式的二次重因子上为 $239t-797$，均非零。具体因子及核验步骤见末页链接。
+
+\topic{补看一次共同不动点，就能分开两例}
+取 $M$ 为两式的共同分裂域。第 3 节的可逆交织矩阵说明，两种作用的核相同。它们的核之交平凡，所以每种作用均忠实。
+
+\key{只从第一页表读出局部群}在 $p=2741$，第一组 $D$-轨道大小是 $1,2,2,2$，故 $D$ 嵌入 $C_2^3$。惯性非平凡，且 $p$ 不整除该群的阶，故惯性是循环的，必为 $C_2$。$D/I$ 循环且有长度二的剩余循环，于是
+\[
+                      D\simeq C_2\times C_2,\qquad |I|=2.
+\]
+这里用到局部域的标准事实：野惯性是 $p$-群，有限驯惯性是循环群。
+
+\key{先看所有单元素}第 3 节的七个三元组构成 Fano 平面：把编号 $0$ 至 $6$ 依次赋为 $1,2,4,5,7,3,6$ 的三位二进制向量，每组三点之和都是零。其保关联置换中，每个非平凡二阶元固定三个点，且固定三条线。确实，在 $\F_2^3$ 的七个非零向量上，第三点是前两点之和，故保线置换线性；二阶元 $g$ 满足 $(g-1)^2=0$，其非零秩只能是 $1$。对偶作用同理。随附脚本也直接枚举了全部 $168$ 个保关联置换。
+
+\key{再问是否同一张片}令 $a=|X^D|$，对三个二阶子群 $J$ 写 $c_J=|X^J|$。若 $m_J$ 是稳定子恰为 $J$ 的轨道数，$m_1$ 是自由轨道数，则
+\[
+       m_J=(c_J-a)/2,\qquad
+       m_1=\big(|X|-\textstyle\sum_J c_J+2a\big)/4 . \tag{2}
+\]
+因为 $D$ 交换，$J$ 固定整条轨道或一张也不固定。表中两者的 $c_J$ 全部等于 $3$，但 $a$ 由 $(e,f)=(1,1)$ 的个数给出：
+\begin{center}\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $a$ & 三个 $m_J$ & $m_1$ & 总轨道数\\
+\midrule
+$K_1$ & 1 & $1,1,1$ & 0 & 4\\
+$K_2$ & 3 & $0,0,0$ & 1 & 4\\
+\bottomrule
+\end{tabular}\end{center}
+
+\focus{给定单元素不动点数后，补一个 $a$ 就能恢复整个局部 $D$-集。若只给周期和总片数，补一个 $a$ 也能恢复本例的 $(e,f)$ 配对，理由见下一页。}
+
+\topic{一般的素数阶惯性：最少补几次测试}
+设有限局部片集为 $X$，惯性阶为素数 $\ell$，$D/I$ 阶为 $h$。已知总片数 $n$ 与周期表，即每个 $f\mid h$ 的循环数 $r_f$。把其中 $e=1$ 的个数记作 $u_f$，其余 $r_f-u_f$ 个的 $e$ 均为 $\ell$。
+
+\key{允许的测试}将局部底域作 $m$ 次非分歧扩张，只数次数为一的域因子 $A_m$。它数的是同时被惯性和 $\phi^m$ 固定的片，而非被 $\phi^m$ 保持的惯性轨道。于是
+\[
+ A_m=|X^{\langle I,\phi^m\rangle}|=\sum_{f\mid\gcd(m,h)} f u_f,\qquad
+ A_h=\frac{\ell\sum_{f\mid h} f r_f-n}{\ell-1}. \tag{3}
+\]
+右式由 $n=\sum_f f\big(u_f+\ell(r_f-u_f)\big)$ 得到，并不需要实做第 $h$ 次测试。
+
+\key{命题 2}记 $\tau(h)$ 为正因子数。读取所有真因子 $m\mid h,\ m<h$ 对应的 $A_m$，便能恢复全部 $(e,f)$。固定 $\ell,h$，让群及有限片集在上述条件内变化，则$\tau(h)-1$ 是最坏情况下的精确次数；即便可依先前答案选下一次测试，也不能统一减少。
+
+\key{上界}由 $fu_f=\sum_{d\mid f}\mu(f/d)A_d$ 直接反演。第一页有 $\ell=h=2$，$n=7$，$r_1=3,r_2=1$，故 $A_2=3$。补读 $A_1=a$ 即得
+\[
+        u_1=a,\qquad u_2=(3-a)/2 .
+\]
+$a=1$ 时唯一的长轨道未分歧；$a=3$ 时它分歧。
+
+\key{下界}取 $D=I\times C_h$。每个 $f\mid h$ 的两种轨道都能实现：分别取稳定子 $I\times C_{h/f}$ 和 $1\times C_{h/f}$。先令每种轨道各有 $h$ 个。沿这一输入的回答路径，若测试少于 $\tau(h)-1$ 次，就漏掉某个真因子 $d$ 作为 $\gcd(m,h)$ 的值。保持每个 $r_f$ 不变，令
+\[
+      \Delta u_f=
+       \begin{cases}(h/f)\mu(f/d),&d\mid f,\\0,&d\nmid f.\end{cases}
+\]
+各改变量绝对值至多 $h$，数量仍合法。由 (3)，只在 $\gcd(m,h)=d$ 时 $A_m$ 增加 $h$，其余不变。特别 $A_h$ 和 $n$ 不变，故所有已问问题的答案都相同，但配对不同。\done
+
+\topic{拉回后应该数什么}
+\key{从 C05 到标记覆盖}原稿 58 把选择问题写成一个要求：忘掉见证后，选回来的结果不能随原先的见证而变。在非空有限 $J$-集 $X$ 上，对 $X\to *$ 做同一检查，条件为
+\[
+              e:X\to X\quad J\text{-等变},\qquad
+              e\,\mathrm{pr}_1=e\,\mathrm{pr}_2\quad\text{于 }X\times X .
+\]
+第二个等式使 $e$ 为常值，第一个条件要求所选的值是共同不动点。因此相容选择数恰是 $|X^J|$。这是对有限集的直接论证，不把 C05 的概形定理当成数域定理。
+
+\key{怎样实际读取}在给定的共同 Galois 层 $M/\Q$ 内，拉回到 $L=M^J$。依\csrc{27892-L27913}{第一卷的双陪集换底公式}，各分支由 $J$-轨道给出，次数为轨道大小。故
+\[
+ \#\{\text{拉回后的一次分支}\}=|X^J|
+       =\#\mathrm{Hom}_{\Q}(K,L).
+\]
+取 $J=D$ 时，两例的分支总数都是四，一次分支数却是 $1$ 与 $3$。这里的 $M^D$ 是数域；上一页 $m=1$ 则是在原局部域上计数。两种操作读出同一个 $a$。
+
+\key{更短的全局分辨法}只为分开这对数域，还可直接取 $L=K_1$。恒等嵌入给第一例至少一个一次分支，第二例没有：同次嵌入必为同构，与 $2741$ 处分解不同矛盾。次数小于七的底域不能容纳任一七次域，故对“一次分支数”这一读数，七是最小全局换底次数。
+
+\key{能恢复到哪一步}若在固定有限群 $G$ 中给出每个子群共轭类的 $|X^J|$，则可恢复 $X$ 的 $G$-集同构类。将 $X$ 写成 $G/H$ 的不交并，按 $|H|$ 递减求重数。$(G/H)^J$ 非空须 $J$ 包含于 $H$ 的某个共轭，等阶时只剩同一共轭类，对角项为 $|N_G(J):J|$。故可逐行解出。
+
+\focus{第 5 节的最优性只针对给定类型的局部计数和抽象有限片集，不断言每种输入均由同一次数的整体数域实现。本文也未声称从周期重构未标记的曲线、商栈或上同调。}
+
+\where{核验入口：\dk；\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/dedekind-index-thm.pdf}{Conrad，Dedekind 指标定理 1.4}；\href{https://github.com/iH-3/Reading/blob/main/arithmetic-tensor-curve/raw/return-periods.md}{完整核验记录}、\href{https://github.com/iH-3/Reading/blob/main/arithmetic-tensor-curve/raw/check_return_periods.py}{复算脚本}。}
+\end{document}
