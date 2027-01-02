@@ -1,0 +1,263 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={二元测试何时首次失效？},pdfsubject={算术张量曲线与广义空间专题合读 06}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 子群测试的片数界}
+\fancyhead[R]{\small\sffamily\color{accent}算术张量曲线\quad / \quad 截面与恢复}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}子群测试的片数界}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.28}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\St}{\operatorname{Stab}}
+\newcommand{\five}[2]{\href{https://github.com/iH-3/Reading/blob/b8cb8f4c0ed9ef96586a4cf8c8752a36ee38f5a8/arithmetic-tensor-curve/lecture/sheet-moments.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}二元测试何时首次失效？\par}
+{\sffamily\color{accent}专题合读 06\quad 2027 年 1 月 2 日\quad 算术张量曲线与广义空间}
+\section[三十片，能不能再少一片？]{\sffamily\color{ink}三十片，能不能再少一片？}
+\five{185-L215}{上篇末页}给出两组各三十张的覆盖片。任取两个群元素，两组中同时被它们固定的片数都相同，却没有保持作用的双射。能否在二十九片上做到？
+\focus{\textbf{不能。} 对所有有限可解群，二十九片以内的作用都由二元测试确定。对剩余特征为三的局部分解群，还能把二十九提高到七十九。两个上限都不能再加一。}
+
+给定有限群 $G$ 和 $n$ 元 $G$-集 $X$。一次 $r$ 元测试指定 $r$ 个群元素，返回它们的共同不动点数。允许重复和单位元，零元组只读片数。写
+\[
+ m_X(J)=|X^J|,\quad d(J)=\text{生成 $J$ 所需的最少元素数},\quad
+ P_r(z)=\prod_{i=1}^r(1+z^i).
+\]
+全体测试就是 $d(J)\le r$ 的全部标记 $m_X(J)$。两组使用同一个带标记的群。对给定群类，问\textbf{首次失效片数}：满足全部读数相同、作用不同构的两组片集，最小的共同片数 $n$ 是多少？
+
+\begin{center}\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+允许的群 & 一般公式 & $r=2$ & $r=3$\\
+\midrule
+全部有限可解群 & $2P_r(2)$ & $30$ & $270$\\
+有限 $p$-群（例取 $p=3$） & $pP_r(p)$ & $120$ & $3360$\\
+局部分解群（例取剩余特征 $p=3$） & $2P_r(p)$ & $80$ & $2240$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{定理。} 前两行适用 $r\ge0$，末行适用 $r\ge2$。末行允许底域遍历 $\Q_p$ 的有限扩张，片集可来自有限 étale 代数的若干域因子。三行在临界值以上都可同时添入相同数量的不动点。
+
+\where{据\five{161-L184}{合读 05 定理 2}，$r\ge1$ 时全体测试也等价于逐子群记录一个数 $\sigma_r(H)=\sum_{O\in H\backslash X}|O|^{1-r}$。这里的 $r$ 不是张量次数。完整三线性形式另有恢复法。片数界是沿该有限模型的推导，不是原预印本的断言。}
+
+\topic{一次标记差异，至少牵动多少张片？}
+若 $X,Y$ 作为 $G$-集不同构，则有某个子群的标记不同。事实上，将片集分解成 $G/K$，按子群共轭类从大到小排列，标记矩阵为三角阵，对角元是非零的 $|N_G(K):K|$。选一个\textbf{阶最小}的差异子群 $H$，把两组作用限制到 $H$。令
+\[
+    m=m_X(H)-m_Y(H)\ne0.
+\]
+于是 $H\ne1$，$d(H)>r$，且所有真子群的标记一致。对 $K\le H$，令 $s_X(K)$ 为稳定子\textbf{恰是} $K$ 的片数，按实际子群计，不按共轭类合并。
+
+\key{稳定子反演}
+写 $\mu_H(K)=\mu(K,H)$，即满足 $\sum_{L\ge K}\mu_H(L)=[K=H]$ 的子群格 Möbius 函数。由 $m_X(K)=\sum_{L\ge K}s_X(L)$ 立刻得到
+\[
+  s_X(K)-s_Y(K)=m\,\mu_H(K),\qquad
+  2n\ \ge\ |m|\,W(H),\qquad W(H)=\sum_{K\le H}|\mu_H(K)|. \tag{1}
+\]
+等号当且仅当两边没有共同的 $H$-轨道类型：有共同类型就有同一稳定子，反之亦然。若 $H$ 有素数阶商 $H/N=C_\ell$，该商在 $X^N$ 上的非单点轨道都长 $\ell$，故 $m_X(H)\equiv m_X(N)\pmod\ell$。对 $Y$ 同理，得 $\ell\mid m$。
+
+\key{计算绝对值之和}
+以下 $H$ 可解。取极小非平凡正规子群 $A$，它是初等阿贝尔群：可解性使导群为真子群，极小性使导群平凡，再取某个素数的挠子群即可。记 $a=|A|$，$c$ 为补子群 $C$（$H=AC$ 且 $A\cap C=1$）的个数。则
+\[
+  \mu_H(K)=\mu_{H/A}(KA/A)
+  \begin{cases}
+  1,& K\supseteq A,\\
+  -\#\{C:K\le C,\ C\text{ 补 } A\},& K\not\supseteq A.
+  \end{cases} \tag{2}
+\]
+对所有 $L\ge K$ 求和验证右边。含 $A$ 的部分给出 $[KA=H]$；每个包含 $K$ 的补群通过 $C\simeq H/A$ 贡献 $-[K=C]$。若 $KA=H$，则 $K\cap A$ 在 $K$ 和 $A$ 下正规，故 $K$ 或是 $H$，或是一个补群。总和正是 $[K=H]$。\done
+
+\key{反过来怎样恢复}
+按子群从小到大，若 $H$ 的标记没有测到而全部真子群的标记已知，可令 $m_X(H)=t$，依次由下式向下递推：
+\[
+   s_X(K)=m_X(K)-\sum_{K<L\le H}s_X(L).
+\]
+逐一试 $0\le t\le n$。每个 $s_X(K)$ 必须非负、在共轭类上相同且是 $|N_H(K):K|$ 的倍数。这些条件也充分：每类以所得商为 $H/K$ 的重数即可。低于本篇相应片数界时至多一个 $t$ 通过，否则在 $H$ 上就有反例。三类群对取子群都封闭，局部情形只须改用相应的固定域。
+
+\where{反演的经典背景：\href{https://doi.org/10.1215/ijm/1256047365}{Gluck，1981，§3 的命题}。这里数稳定子恰为 $K$ 的点，以免漏算共轭子群。}
+
+\topic{同一批补群，控制两个不同的计数}
+式 (2) 中，同一个 $K$ 从不同补群收到的项同号。取绝对值再对 $K$ 求和，每个补群都贡献一份商群的绝对值之和。因此
+\[
+                         W(H)=(1+c)W(H/A).                  \tag{3}
+\]
+另一方面，记 $g_i(H)$ 为生成 $H$ 的有序 $i$ 元组数，约定 $g_i(1)=1$。给商群的每个生成组任取提升，有 $a^i$ 个选择。提升若未生成 $H$，按上页论证必生成某个补群。每个补群恰有一组这样的提升，故
+\[
+                         g_i(H)=(a^i-c)g_i(H/A).             \tag{4}
+\]
+当商群也不能由 $i$ 元生成时，等式两侧均为零。取 $i=0$ 也成立。
+
+\key{沿主列相乘}
+不断商去极小非平凡正规子群，直到平凡群。各步在当时的群中记被商去的子群的阶和补群数为 $a_j,c_j$。于是
+\[
+           W(H)=\prod_j(1+c_j),\qquad
+           g_i(H)=\prod_j(a_j^i-c_j).
+\]
+每个 $0\le i\le r$ 都有 $g_i(H)=0$，故必有一步 $c_j=a_j^i$。同一步不能对应两个不同的 $i$，因为 $a_j\ge2$。因此
+\[
+                     W(H)\ge \prod_{i=0}^r(1+2^i)=2P_r(2).
+\]
+非平凡有限可解群总有素数阶商，所以 $|m|\ge2$。由 (1) 得 $n\ge2P_r(2)$。若 $G$ 为 $p$-群，则各 $a_j\ge p$ 且 $p\mid m$，同理得 $n\ge pP_r(p)$。
+
+\focus{\textbf{二元测试的临界计算}\quad 不能由两元生成，迫使三个不同步骤分别贡献至少 $2,3,5$。再用 $|m|\ge2$，得到 $n\ge 2\cdot3\cdot5=30$。这不要求 $G$ 是二群。}
+
+\key{只知道片数，怎样选阶数}
+在可解群情形，从 $r=0$ 起扫描 $2,6,30,270,\dots$，取首个严格超过 $n$ 的数所对应的 $r$。这就是只依赖 $n$ 的最小保证阶数。若已知群本身，则还可与 $\max_{J\le G}d(J)$ 取较小值；固定群的最优值可能更低。
+
+\where{式 (4) 是经典的生成组提升计数，见 \href{https://doi.org/10.1365/s13291-026-00315-2}{B. Eick，定理 9}。两个乘积的用途不同：后者的零因子迫使前者出现大因子。下一页说明如何保留剩余特征的信息。}
+
+\topic{剩余特征为何会提高下界？}
+设有正规 $p$-子群 $P\triangleleft G$，且 $G/P$ 有循环正规子群，商也循环。局部分解群满足此条件：取野惯性群为 $P$，驯惯性与剩余域扩张提供两层循环群。于是 $G$ 可解。每个 $H/(H\cap P)$ 都能用两元生成，因为子群继承这两层结构。
+
+在第 3 页选经过 $H\cap P$ 的主列。若 $r\ge2$，商群 $H/(H\cap P)$ 的 $g_r$ 非零，故某一步 $c=a^r$ 必出现在消去 $H\cap P$ 的过程中，其 $a$ 是 $p$ 的正次幂。仅用这一步还不够：如何把前面的 $1+2^i$ 也换成 $1+p^i$？
+
+\key{补群数的递降}
+该步的群写为 $A\rtimes B$，$|A|=a$，$A$ 是不可约 $\F_p B$-模。每个补群唯一地写成函数 $u:B\to A$ 的图，其中
+\[
+ u(xy)=u(x)+x u(y).
+\]
+记所有这些函数组成的加法群为 $\Der(B,A)$，大小 $b=c$。沿后续主列，取 $B$ 的下一极小非平凡正规子群 $N$。只要 $b>a$，就有以下结论。
+
+\textbf{一、$N$ 必在 $A$ 上作用平凡。} 若非如此，$A^N=0$。这时 $N$ 不可能是 $p$-群，否则按轨道计数，$p\mid |A^N|$。故 $|N|$ 在 $\F_p$ 中可逆。令 $v=|N|^{-1}\sum_{x\in N}u(x)$，得到 $u(x)=v-xv$ 对 $x\in N$ 成立。减去这个在全群定义的函数后，剩余函数在 $N$ 上为零。比较 $u(nx)$ 与 $u(x(x^{-1}nx))$ 可知其值落在 $A^N$，故为零。于是至多有 $a$ 个选择，矛盾。
+
+\textbf{二、若 $b$ 下降，该步补群数就是新值。} 限制到 $N$ 得 $B$-等变同态 $N\to A$，限制映射的核为 $\Der(B/N,A)$，记大小为 $b'$。若 $b'<b$，某个限制非零，由极小性和不可约性必为同构。$N$ 的任一非零元的共轭生成 $N$，故同态由该元的像确定，故 $b/b'\le a$。该函数 $u$ 的零集是 $N$ 的补群：每个陪集恰有一处为零。于是 $B=N\rtimes (B/N)$（取此分裂）。用 $N\simeq A$，补群与 $\Der(B/N,A)$ 中的函数一一对应，恰有 $b'$ 个。
+
+无论 $b$ 是否下降，都可把 $B$ 换成 $B/N$、$b$ 换成 $b'$：$A$ 的作用已通过这个商，仍不可约。一直走到平凡群时只剩零函数，故必能降至 $b\le a$。
+
+\focus{从 $a^r$ 降至不超过 $a$，每次至多除以 $a$，故至少下降 $r-1$ 次。连同起步得到不同步骤的补群数至少为 $a^r,a^{r-1},\ldots,a$。另有最后一步 $c=1$。故 $W(H)\ge2P_r(a)$，由 (1) 得 $n\ge2P_r(p)$。}
+
+\where{局部群结构见 \href{https://stacks.math.columbia.edu/tag/09E3}{Stacks Project，Tag 09E3，分解群及惯性群的正合列}。}
+
+\topic{三十片的两边分别是什么？}
+取 $V=\F_p^{r+1}$，对每个余维 $j$ 的子空间 $U$，给轨道 $V/U$ 指定有符号重数
+\[
+           b_U=\frac{p\mu_V(U)}{p^j},\qquad
+           \mu_V(U)=(-1)^j p^{j(j-1)/2}.
+\]
+把正重数的轨道放进 $X$，负重数取绝对值放进 $Y$。因为 $1+j(j-1)/2-j=(j-1)(j-2)/2\ge0$，这给出两组真实的片集。
+
+\key{核对公式}
+记 $\genfrac{[}{]}{0pt}{}{d}{j}_p$ 为 $d$ 维空间中余维 $j$ 的子空间数，也即 $j$ 维子空间数。按 $j$ 维子空间是否包含于固定超平面分类，得到递推
+\[
+ \genfrac{[}{]}{0pt}{}{d}{j}_p=\genfrac{[}{]}{0pt}{}{d-1}{j}_p+p^{d-j}\genfrac{[}{]}{0pt}{}{d-1}{j-1}_p.
+\]
+第二项先固定与超平面的交，再取商空间中不在超平面上的直线。于是按 $d$ 归纳得
+\[
+  \sum_{j=0}^d \genfrac{[}{]}{0pt}{}{d}{j}_p p^{j(j-1)/2}t^j
+      =\prod_{i=0}^{d-1}(1+p^i t).                            \tag{5}
+\]
+在各商空间取 $t=-1$ 就得到 $\mu$ 的递推。对任意 $J\le V$，标记之差为 $\sum_{U\ge J} b_U [V:U]=p[J=V]$。真子群上的标记全相同，而 $d(V)=r+1$。取 $t=1$，两边合计 $2pP_r(p)$ 张，故各有 $pP_r(p)$ 张。
+
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}crrrll@{}}
+\toprule
+$j$ & 子空间数 & 单轨道片数 & $b_U$ & $X$ 的片数 & $Y$ 的片数\\
+\midrule
+0 & 1 & 1 & $2$  & $2$ & 0\\
+1 & 7 & 2 & $-1$ & 0 & $14$\\
+2 & 7 & 4 & $1$  & $28$ & 0\\
+3 & 1 & 8 & $-2$ & 0 & $16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里 $p=2,r=2$。标记之差只在整个群上非零，反演唯一确定各重数之差。三十片时必须 $|m|=2$ 且不能有共同轨道，故交换两边之外，这是 $C_2^3$ 上唯一的临界对。
+
+\focus{\textbf{固定群时的一个充分条件}\quad 只要有满射 $G\to V$，两组作用沿满射拉回后仍不同构，而每个 $r$ 元组在 $V$ 中仍最多生成一个真子群。因此每个有此商的有限 $p$-群都达到第二行界。}
+
+\topic{奇剩余特征：为什么乘二而不乘素数本身？}
+令 $p$ 为奇素数，$V=\F_p^r$。给 $V$ 增加一个取负号的对称 $\tau$，得到 $G=V\rtimes\langle\tau\rangle$，其中 $\tau^2=1$。对每个 $U\le V$，令 $D_U=U\rtimes\langle\tau\rangle$。比较下式的正负两边：
+\[
+             \sum_{U\le V}\mu_V(U)\bigl(2[G/D_U]-[G/U]\bigr).       \tag{6}
+\]
+括号内两项各含 $2[V:U]$ 张片，故两边片数相同。由 (5) 在 $t=p$ 的取值，分别是
+\[
+               2\sum_U |\mu_V(U)|[V:U]=2P_r(p).
+\]
+
+\key{逐个子群检验}
+若 $J\le V$，两项在 $V$ 上都是两份 $V/U$，故相消。若 $J\not\le V$，令 $L=J\cap V$，取 $v\tau\in J$，则 $J=\langle L,v\tau\rangle$。它在 $G/U$ 上没有不动点；在 $G/D_U\simeq V/U$ 上，先要 $L\le U$，再解
+\[
+                x=v-x\pmod{U}.
+\]
+因二可逆，恰有一个解。因此 (6) 的标记是 $2\sum_{U\ge L}\mu_V(U)=2[J=G]$。任取 $r$ 个元素，若至少一个在 $V$ 以外，将其余的非平移元素分别乘以该元素，就只剩一个取负号的仿射变换和至多 $r-1$ 个平移。这些平移的线性张成空间在取负下不变，生成不了 $G$。故所有 $r$ 元测试都相同。
+
+\focus{\textbf{以 $p=3,r=2$ 为例}\quad 群只有十八个元素。对 $V$ 本身、四条直线和零空间，两边分别各用 $2,24,54$ 张片，共八十张。若误把局部分解群当成三群，会得到一百二十张，从而错判八十至一百一十九片之间的情况。}
+
+\key{多测一次能看到多大差别}
+十八阶例中，三元组在 $G/V$ 中有七种非零像。固定一种像，选定其中一个反射，它有九种取法；其余两项化成平移后必须线性无关，有 $8\cdot6$ 种取法。因此全部三元组的平均读数之差为
+\[
+  \sigma_3^X(G)-\sigma_3^Y(G)=\frac{2\cdot 7\cdot9\cdot8\cdot 6}{18^3}
+                             =\frac{28}{27}.
+\]
+\key{为什么不能把公式推到一元测试}
+剩余特征为奇数时，局部群仍可为 $C_2^2$：对 $\Q_p$ 添加一致化元和剩余类非平方的单位的平方根即可。故一元测试已在六片失效，而不是 $2(1+p)$。仅知片数时首次失效是两片。剩余特征二的这两例见下一页。
+
+\topic{这些群确实出现在局部域上}
+设 $K$ 是 $\Q_p$ 的有限扩张。给定有限 Galois 扩张 $M/K$，若其群为 $G$，就可将轨道 $G/U$ 换成固定域 $M^U$，不交并换成直积。每一张片对应一个到 $M$ 中的 $K$-嵌入。因此只需实现前两页使用的群。
+
+\key{一个初等判据}
+若域 $L$ 含全部 $p$ 次单位根，特征为零，$b_1,\dots,b_s$ 在 $L^\times/L^{\times p}$ 中线性无关，则同时添入这些数的 $p$ 次根，Galois 群为 $C_p^s$。事实上，记 $\alpha_i^p=b_i$，则 $g\mapsto(g(\alpha_i)/\alpha_i)_i$ 将群嵌入 $\mu_p^s$。若像是真子群，就有非零线性关系，某个指数不全为零模 $p$ 的根式乘积将被全群固定，取 $p$ 次方即矛盾。
+
+以下 $L$ 均为剩余特征 $p$ 的局部域，$\pi$ 为一致化元。若 $y^p\equiv1\bmod\pi$，则 $y\equiv1\bmod\pi$，因而 $y^p\equiv1\bmod\pi^2$。故形如 $1+\pi a_i$ 的单位，只要 $\bar a_i$ 在剩余域中对 $\F_p$ 线性无关，它们的 $p$ 次幂类就独立。
+
+\key{剩余特征二}
+取 $K=L$ 为 $\Q_2$ 的 $\max(1,r)$ 次非分歧扩张。选 $r$ 个这样的单位，再加上 $\pi$（由赋值保证独立），即可实现 $C_2^{r+1}$。当 $r=2$ 时甚至不必换底：$-1,2,5$ 在 $\Q_2$ 中的平方类独立，先看赋值再看奇数平方模八即可。
+
+\key{剩余特征为奇数，$r\ge2$}
+取 $K$ 为 $\Q_p(\zeta_p)$ 的 $r$ 次非分歧扩张，$L/K$ 为非分歧二次扩张，$\tau$ 为非平凡自同构。取 $\pi\in K$ 为一致化元。因 $\Phi_p(1+T)$ 是 Eisenstein 多项式，$K$ 的剩余域有 $p^r$ 个元素。剩余域上 $1-\tau$ 的像对 $\F_p$ 为 $r$ 维，因为核恰是 $K$ 的剩余域。选 $a_i$ 使 $\bar a_i-\tau\bar a_i$ 构成像的一组基，令
+\[
+ b_i=\frac{1+\pi a_i}{1+\pi\tau a_i}
+       \equiv1+\pi(a_i-\tau a_i)\pmod{\pi^2}.
+\]
+令 $M=L(\sqrt[p]{b_1},\dots,\sqrt[p]{b_r})$。上面的判据给出 $\operatorname{Gal}(M/L)=C_p^r$。因 $\tau b_i=b_i^{-1}$，$M/K$ 正规；$\tau$ 的提升在根上取倒数再乘单位根，且固定 $\mu_p$，故平方为一，共轭作用为取负。所求半直积实现了。\done
+
+\key{八十片也不必换底}
+令 $L=\Q_3(\zeta_3)$。在 $\Q_3$ 上，$3,4$ 的立方类独立：先看赋值，再看单位的立方模九只能为 $\pm1$。在 $L$ 上仍独立，否则取范数会使对应乘积的平方成为立方。于是添入 $3,4$ 的立方根得到九次扩张。这次二次自同构固定被开方的数，却把 $\zeta_3$ 送至逆元。可选取固定这两个根的提升（用九阶群调整），所以同样按取负作用。
+
+\where{一般结论允许改变底域，未要求两个代数各是一个域，也未断言可由一对全局数域同时实现。单根的背景见 \href{https://stacks.math.columbia.edu/tag/09I6}{Stacks Project，Tag 09I6}。}
+
+\topic{等号还迫使什么？}
+\focus{\textbf{临界情形的结构}\quad 取第 2 页的最小差异子群 $H$。可解群一行在等号时，限制到 $H$ 的两组作用必来自一个 $C_2^{r+1}$ 商。有限 $p$-群一行同理来自 $C_p^{r+1}$。在局部一行，若 $p$ 为奇数且 $r\ge2$，则来自
+$\F_p^r\rtimes C_{2^k}$，其中 $k\ge1$，$2^k\mid p-1$，循环群忠实地按标量作用。}
+
+\key{寻找商群}
+设 $r\ge1$。达到可解群或 $p$-群下界时，第 3 页满足 $c=a^r$ 的步骤分别有 $a=2$ 或 $a=p$；在局部等号中，对第 4 页选出的步骤有 $a=p$。统一将此素数记为 $q$。该步的群为 $\F_q\rtimes B$，作用由特征 $\chi:B\to\F_q^\times$ 给出，且 $|\Der(B,\F_q)|=q^r$。若 $\chi=1$，取 $r$ 个线性无关的加法同态，就得到 $H$ 的商 $C_q^{r+1}$。奇剩余特征的局部等号要求 $|m|=2$，不能有 $C_p$ 商。零元测试时直接取素数阶商即可。
+
+若 $\chi\ne1$，设 $N=\ker\chi$。限制到 $N$ 的核是循环群 $B/N$ 上的导子。按第 4 页的平均法，它们全是 $x\mapsto v-\chi(x)v$，恰有 $q$ 个。取 $r-1$ 个导子 $u_i$，使其在 $N$ 上的限制构成限制像的基。映射
+\[
+ (z,b)\longmapsto (z,u_1(b),\ldots,u_{r-1}(b);\chi(b))
+\]
+是到 $\F_q^r\rtimes\im\chi$ 的满同态：限制到 $N$ 的独立性保证全部平移都出现。对 $p$-群，$\chi$ 必平凡；对剩余特征为奇数的局部等号，$q=p$，且 $|\im\chi|$ 的每个素因子都整除 $m$，故为二的幂。
+
+\key{为什么作用也经过这个商}
+记所得商为 $H/R$。在初等阿贝尔情形，由 (5) 得 $W(H/R)=2P_r(q)$。对非平凡标量情形，依次商去一条坐标直线。剩 $j$ 维平移时，这条线的补群数是 $q^{j-1}q=q^j$：导子在其余平移上可任取线性泛函，在循环群上有 $q$ 种取法，具体地，对平移 $x$ 与标量 $s$，取 $u(x,s)=\lambda(x)+v-sv$，代入即验。循环二幂群的子群成链，$W=2$。所以仍有 $W(H/R)=2P_r(q)=W(H)$。
+
+含 $R$ 的子群已占尽 (1) 的绝对值之和。其余稳定子对应的点数差全为零，等号又禁止共同轨道，故无一出现。于是 $R$ 在两组片上都作用平凡。\done
+\where{这里刻画的是限制到 $H$ 后的必要结构，不把商群自动提升到整个 $G$。}
+\end{document}

@@ -21,6 +21,8 @@
 
 [七张覆盖片要读到几次矩？](arithmetic-tensor-curve/lecture/sheet-moments.pdf) · [问题与核验](arithmetic-tensor-curve/raw/sheet-moments.md) · [TeX](arithmetic-tensor-curve/lecture/sheet-moments.tex)。借广义空间的余代数恢复方法，比较实数和有理数上的最低矩次数，并用子群的最少生成元数判定张量收缩保留了哪些信息。
 
+[二元测试何时首次失效？](arithmetic-tensor-curve/lecture/sheet-thresholds.pdf) · [问题与核验](arithmetic-tensor-curve/raw/sheet-thresholds.md) · [TeX](arithmetic-tensor-curve/lecture/sheet-thresholds.tex)。从三十片例子出发，求可解群和局部分解群中共同不动点测试失效的最小片数。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。
