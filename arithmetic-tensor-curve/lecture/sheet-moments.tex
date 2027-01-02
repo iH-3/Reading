@@ -1,0 +1,216 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={七张覆盖片要读到几次矩？},pdfsubject={算术张量曲线与广义空间专题合读 05}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 有限片集与矩}
+\fancyhead[R]{\small\sffamily\color{accent}算术张量曲线\quad / \quad 截面与恢复}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有限片集与矩}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\four}[2]{\href{https://github.com/iH-3/Reading/blob/dc1c965b51a1d7e412a550bd3e5ab09bc787c5c1/arithmetic-tensor-curve/lecture/return-periods.tex\#L#1}{#2}}
+\newcommand{\coal}[2]{\href{https://github.com/iH-3/General-Space/blob/9ff3eca326056a1e06f6060dc0aa4bd4f4dc7b96/raw/77-module-reconstruction/module-reconstruction.tex\#L#1}{#2}}
+\newcommand{\fpa}[2]{\href{https://github.com/iH-3/General-Space/blob/41be2f10372c2fa8b40efaeaefab6d7e0126371a/raw/79-finite-probes/finite-probes.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}七张覆盖片要读到几次矩？\par}
+{\sffamily\color{accent}专题合读 05\quad 2027 年 1 月 2 日\quad 算术张量曲线与广义空间 F57、F64}
+\section[比周期多记一个什么数？]{\sffamily\color{ink}比周期多记一个什么数？}
+上篇的两个七次域在 $p=2741$ 上方，都有三条周期 $\log p$ 的轨道和一条周期 $2\log p$ 的轨道。若只给出所有周期，连任意有限换底后按底素位合并的周期也一并给出，仍不能判定长轨道是否分歧。
+
+具体地，两个域分别由下列多项式的一个根生成：
+\[
+ \begin{aligned}
+ F_1(t)&=t^7-t^6+2t^5-3t^4-4t^3+2t^2+3t+1,\\
+ F_2(t)&=t^7-t^6-4t^5+t^4+4t^3-3t+1.
+ \end{aligned}
+\]
+在共同分裂域里，每个根算一张片。每条分解群轨道对应一个素位，轨道大小是分歧指数 $e$ 与剩余次数 $f$ 的乘积，周期为 $f\log p$。
+
+现在换一种观测。把同一底素位上方的七张片看作有限分解群 $D$ 作用的集合 $X$。给出实向量空间 $V=\R^X$、有标记的群作用、常向量 $\one$ 及前两次矩，但不指出哪几个向量代表单张片。这里的矩不除以片数：
+\[
+  \tau(f)=\sum_{x\in X}f(x),\quad
+  B(f,g)=\sum_x f(x)g(x),\quad
+  T(f,g,h)=\sum_x f(x)g(x)h(x).
+\]
+\focus{\textbf{结论}\quad 即使记下内积 $B$，这两例仍然相同。加入三线性张量 $T$ 后，任何有限群的片集都能恢复。对这两例，甚至只须再读一个数：将 $T$ 限制到 $D$-不变子空间，计算其平方范数。}
+
+\begin{center}\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $D$ 的轨道大小 & 平方范数 & 长轨道分歧指数\\
+\midrule
+第一组 & $1,2,2,2$ & $5/2$ & $1$\\
+第二组 & $1,1,1,4$ & $13/4$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+这里的“相同”指存在保指定数据的等变线性同构，不能任意重命名群元素。第 2 页说明为何要指定系数域。第 3–4 页从张量读回乘法，再压缩成表中数字。第 5–6 页判定类似的数字在什么条件下足以恢复全部作用。
+
+\where{七次域与分歧数据：\href{https://arxiv.org/pdf/1707.02493\#page=23}{Dummit 与 Kisilevsky，表 6、注 4.4}。有关换底与周期，见\four{90-L115}{合读 04 命题 1}；\four{117-L173}{两式的关联证书与局部群}。本篇从已核验的有限片集出发，不把周期等同于矩。}
+
+\topic{实数上的等距，有理数上的障碍}
+\key{先写下等距}
+上篇在两组根之间给出了保群作用的关联矩阵 $M$。行列均从 $0$ 编到 $6$，第 $i$ 行在 $i+\{0,1,5\}\bmod 7$ 处为一，其余为零。两个不同的行恰有一个共同邻点，列也如此，因为三个偏移量的六个有向差恰好遍历模七的非零元。以 $J$ 记全一矩阵，
+\[
+  MM^{\mathsf t}=M^{\mathsf t}M=2I+J,\qquad
+  M\one=M^{\mathsf t}\one=3\cdot\one.
+\]
+在常向量方向取恒等，在其正交补上用 $M/\sqrt2$，即取
+\[
+      U=\frac{J}{7}+\frac{1}{\sqrt2}\left(M-\frac{3J}{7}\right).
+\]
+于是 $U^{\mathsf t}U=I$，$U\one=\one$，也保持 $\tau(f)=B(f,\one)$。由于 $M$ 由保关联的作用给出且 $J$ 自动交织，$U$ 与群作用相容。故限制到任意子群、再对该子群平均也仍然相容。仅加上这些线性操作不能识别单张片。
+
+\key{有理数上已经不同}
+甚至只用分解群 $D=C_2\times C_2$ 就能看出。第一组是一个固定点及三条大小二的轨道，三条的稳定子是三个不同的二阶子群。第二组是三个固定点及一个自由轨道。这正是\four{149-L173}{上篇式 (2)}给出的局部作用。
+
+取任一非平凡符号特征 $\chi:D\to\{\pm1\}$。第一组的 $\chi$ 特征空间仅在稳定子为 $\ker\chi$ 的那条二点轨道上有贡献，由 $(1,-1)$ 张成。第二组只在自由轨道有贡献，由 $(\chi(g))_{g\in D}$ 张成。两条有理直线的基向量平方长度分别为 $2,4$。等距要求一个平方为 $1/2$ 的有理数，不可能。
+
+\focus{\textbf{因此对这对例子，实数上最低需要三次，有理数上最低只需二次。} 有理数的一次数据确实相同：$M/3$ 可逆，保持单位与求和。两组没有 $D$-集同构，因为共同不动点分别为一个和三个。}
+
+\where{此处的“最低”限于逐级加入上述指定矩。若预先给出非负锥、整格、单点基或片上的逐点乘法，问题已经改变。}
+
+\topic{从三次矩恢复每一张片}
+\key{定理 1}
+设 $X$ 是有限 $G$-集，系数为任意域 $k$。保留 $k^X$ 上的群作用、$B$ 与三线性形式 $T$，即能恢复 $X$ 到等变同构，且保全部这些数据的线性同构必由片集的等变双射给出。
+
+\key{证明}
+$B$ 在单点基下的矩阵是单位阵，故不论特征为何，下面等式都唯一指定向量 $f*g$：
+\[
+                   B(f*g,h)=T(f,g,h)\qquad(\forall h).
+\]
+具体算法是取任意基，把 $T(f,g,-)$ 的坐标列左乘 $B$ 的 Gram 矩阵的逆。在原坐标中所得就是逐点乘积。因此保 $B,T$ 的同构也保乘法。幂等元对应各个子集的指示函数，其中非零且不能分解成两个非零正交幂等元之和的，恰是单点指示函数。群在这些本原幂等元上的作用就是原来的片集作用。零空间对应空集。\done
+
+\key{在一列上看见差别}
+对第二组的一张片取其指示函数 $\delta$。第 2 页的 $U\delta$ 有三项等于 $(1+4/\sqrt2)/7$，四项等于 $(1-3/\sqrt2)/7$。它的平方和仍为一，但
+\[
+      \sum_i(U\delta)_i^3
+       \le \bigl(\max_i (U\delta)_i\bigr)\sum_j(U\delta)_j^2 < 1
+       =T(\delta,\delta,\delta).
+\]
+这检验了给定的 $U$；排除所有别的等距则需要定理 1 与两组共同不动点数不同。
+
+\focus{\textbf{与广义空间的联系}\quad \coal{106-L139}{原稿 77} 在自由模上用 $\Delta[x]=[x]\otimes[x]$ 认出群状元。对偶以后就是这里的逐点乘法。$B$ 把向量与线性泛函对应，故 $T$ 正好补回这个乘法。}
+
+\fpa{87-L123}{原稿 79} 给出另一条取回函数代数的路线：有限群上用一个带平移的测试代数 $k^G$，从截面的配对得到全部函数及其乘法。即使片集无限，原子仍能恢复各点；此时一般不能再把所有函数的乘积求和来定义 $B,T$。
+
+\where{定理 1 使用三线性形式的所有取值。在实数上可用极化从 $f\mapsto T(f,f,f)$ 恢复它。在特征三，$(\sum_x f(x))^3=\sum_x f(x)^3$，对角值可能只重复一次矩的信息。}
+
+\topic{只取一个数：不变子空间上的平方范数}
+以下回到实数。对 $H\le G$ 记 $W_H=V^H$。群平均给出投影，因而从原有数据就能找出 $W_H$。在其中任选标准正交基 $(v_i)$，令
+\[
+             \sigma_2(H)=\sum_{i,j,k}T(v_i,v_j,v_k)^2 .
+\]
+这是限制后三线性张量的平方范数，正交换基不改变它。注意 $W_H$ 的维数只计轨道数，一般不计共同不动点数。
+
+\key{为什么是倒数}
+计算时可以暂用未知的轨道。给每个 $H$-轨道 $O$ 配上 $v_O=\one_O/\sqrt{|O|}$。这些向量构成 $W_H$ 的标准正交基。不同轨道互不相交，故只有对角项 $T(v_O,v_O,v_O)=|O|^{-1/2}$ 不为零。因此
+\[
+          \sigma_2(H)=\sum_{O\in H\backslash X}\frac1{|O|}
+            =\frac1{|H|^2}\sum_{g,h\in H}|X^{\langle g,h\rangle}|. \tag{1}
+\]
+右式的计数也很直接：给定 $x$，可取的有序对数为 $|H_x|^2$；把同轨道的 $x$ 合并便得中式。
+
+\key{代回七次域}
+取 $H=D$。十六对中，一对生成平凡群，九对生成二阶群，六对生成 $D$。每个二阶子群恰固定三张片。记 $a=|X^D|$，则
+\[
+           16\sigma_2(D)=7+9\cdot3+6a,\qquad
+           a=(16\sigma_2(D)-34)/6.
+\]
+代入 $5/2$ 和 $13/4$，分别得到 $a=1$ 和 $3$。
+
+\focus{给定上篇的周期表，且已知惯性群的阶为二，三条短轨道共含 $a+2(3-a)=6-a$ 张片。长轨道含 $7-(6-a)=1+a$ 张，剩余次数为二，故其分歧指数为 $(1+a)/2$。这就从一个实数读回了表中的差别。}
+
+\where{这里的 $a$ 数的是整个分解群共同固定的片，等价于 $e=f=1$ 的位置数。只问惯性固定了几张片，两个例子中答案都为三。}
+
+\topic{保留多少次收缩足以恢复整个作用？}
+在 $W_H$ 中用第 3 页恢复的乘法 $\mu_H$，以 $\mu_H^*$ 记由内积定义的伴随。令 $L_H=\mu_H\mu_H^*$。由 $v_O v_{O'}=0$（$O\ne O'$）和 $v_O^2=|O|^{-1/2}v_O$ 可知
+\[
+   \mu_H^*v_O=|O|^{-1/2}v_O\otimes v_O,\qquad L_Hv_O=|O|^{-1}v_O.
+\]
+于是对整数 $r\ge1$，
+\[
+ \sigma_r(H)=\tr(L_H^{r-1})=\sum_O|O|^{1-r}
+   =\frac1{|H|^r}\sum_{(g_1,\ldots,g_r)\in H^r}
+                         |X^{\langle g_1,\ldots,g_r\rangle}|. \tag{2}
+\]
+末式按片求和：固定 $x$ 后，有 $|H_x|^r$ 个有序组固定它。$\sigma_1$ 是轨道数，$\sigma_2$ 正是上一页的平方范数。下标 $r$ 指群元素个数，不是张量次数。
+
+\focus{\textbf{定理 2}\quad 固定 $r$，只保留各子群带标记的数 $\sigma_r(H)$。这些数等价于知道所有可由至多 $r$ 个元素生成的子群 $J$ 的标记 $m(J)=|X^J|$。因而它们对所有有限 $G$-集足以恢复作用，当且仅当每个子群均可由至多 $r$ 个元素生成。}
+
+\key{反演}
+令 $a_r(J)$ 为生成 $J$ 的有序 $r$ 元组数。按实际生成的子群分组，
+\[
+              |H|^r\sigma_r(H)=\sum_{J\le H}a_r(J)m(J).
+\]
+从小到大递推：若 $a_r(H)>0$ 就解出 $m(H)$，否则这一行没有新增未知量。反向显然。掌握所有标记时，把 $X$ 分解为 $G/K$ 的不交并。按子群共轭类排序，$(G/K)^H$ 非空要求 $H$ 包含于某个 $K$ 的共轭，等阶时只能同类。对角元 $|N_G(H):H|$ 非零，故可求每类轨道的重数。
+
+\key{必要性}
+若漏掉某个共轭类，上述方阵在有理数上可逆。取该类的单位列向量，反解出有理轨道重数并清分母。将轨道重数的正负部分分开，得两个仅在这一类上标记有别的真实片集。因平凡群的标记始终可读，它们的总片数相同，式 (2) 也全相同。\done
+
+\where{这里保留的是每个子群的一个数，已舍掉完整 $T$。若仍保留整个三线性形式，定理 1 已足够，根本不需要对所有子群逐一求值。}
+
+\topic{驯分歧的二元判据与三元反例}
+\key{驯分歧}
+若有限分解群 $D$ 有循环正规惯性群 $I$ 且 $D/I$ 循环，则每个 $H\le D$ 都由至多两元生成：取 $H\cap I$ 的生成元，再提升 $H/(H\cap I)$ 的一个生成元。因而在这种局部模型下，每个子群各记一个 $\sigma_2$ 就足以恢复整个 $D$-集。若 $D$ 非循环，只记各子群的 $\sigma_1$ 一般不够。
+
+\key{一个精确的三元例子}
+取 $G=(\Z/2)^3$，把它看作三维二元向量空间。以 $L$ 遍历七条一维子空间，$P$ 遍历七个二维子空间。比较
+\[
+ X=2(G/G)\ \sqcup\ \bigsqcup_L G/L,\qquad
+ Y=2(G/\{0\})\ \sqcup\ \bigsqcup_P G/P .
+\]
+系数二表示两份不交的拷贝。由于 $G$ 交换，$H$ 在 $G/K$ 上或者固定全部点（$H\le K$），或者没有不动点。
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\dim H$ & 0 & 1 & 2 & 3\\
+\midrule
+$|X^H|$ & 30 & 6 & 2 & 2\\
+$|Y^H|$ & 30 & 6 & 2 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+所以全部一元、二元数据相同。三元组中恰有 $7\cdot6\cdot4=168$ 组生成 $G$，故
+\[
+          \sigma_3^X(G)-\sigma_3^Y(G)=\frac{2\cdot168}{8^3}=\frac{21}{32}.
+\]
+这个例子也能在局部域上实现为两套有限可分代数。取 $\Q_2(\sqrt{-1},\sqrt2,\sqrt5)$；三个平方类独立（先看赋值，再看奇数平方模八），故 Galois 群为 $G$。把每个 $G/K$ 换成对应的固定域，不交并换为直积即可。这里未断言由两个三十次全局数域实现。
+
+\focus{\textbf{恢复的边界}\quad 群作用和标记的局部子群给定后，以上方法恢复片与作用，进而可计算分歧指数和剩余次数。它不从抽象片集选出惯性群或 Frobenius，更不从三次矩恢复算术张量曲线的商栈。}
+
+\where{标记表背景：\href{https://docs.gap-system.org/doc/ref/chap70_mj.html}{GAP 手册第 70 章}。式 (1)、式 (2) 和两组数值可用随稿脚本逐项核对。}
+\end{document}

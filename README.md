@@ -19,6 +19,8 @@
 
 [首返周期能看出分歧吗？](arithmetic-tensor-curve/lecture/return-periods.pdf) · [问题与核验](arithmetic-tensor-curve/raw/return-periods.md) · [TeX](arithmetic-tensor-curve/lecture/return-periods.tex)。结合广义空间的相容见证判据，比较两个七次域在所有有限换底后的合并周期，并给出补读一次分支的最少测试数。
 
+[七张覆盖片要读到几次矩？](arithmetic-tensor-curve/lecture/sheet-moments.pdf) · [问题与核验](arithmetic-tensor-curve/raw/sheet-moments.md) · [TeX](arithmetic-tensor-curve/lecture/sheet-moments.tex)。借广义空间的余代数恢复方法，比较实数和有理数上的最低矩次数，并用子群的最少生成元数判定张量收缩保留了哪些信息。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。
