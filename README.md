@@ -23,6 +23,8 @@
 
 [二元测试何时首次失效？](arithmetic-tensor-curve/lecture/sheet-thresholds.pdf) · [问题与核验](arithmetic-tensor-curve/raw/sheet-thresholds.md) · [TeX](arithmetic-tensor-curve/lecture/sheet-thresholds.tex)。从三十片例子出发，求可解群和局部分解群中共同不动点测试失效的最小片数。
 
+[逐域计数相同，换底能看出什么？](arithmetic-tensor-curve/lecture/stabilizer-ranks.pdf) · [问题与核验](arithmetic-tensor-curve/raw/stabilizer-ranks.md) · [TeX](arithmetic-tensor-curve/lecture/stabilizer-ranks.tex)。比较逐域计数、换底秩和群胚神经，求识别常值有限阿贝尔稳定子所需的测试次数。
+
 ## 维护约定
 
 - 每一类文献使用独立的主题目录。主题首页列出原文版本、阅读顺序和材料索引。

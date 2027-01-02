@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={逐域计数相同，换底能看出什么？},pdfsubject={算术张量曲线与广义空间专题合读 07}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}交叉研读\quad{\color{accent} / }\quad 换底与稳定子}
+\fancyhead[R]{\small\sffamily\color{accent}算术张量曲线\quad / \quad 截面与恢复}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}换底与稳定子}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.28}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\guide}{\href{https://github.com/iH-3/Reading/blob/ce7498e7a6082c6a555a0c97dbdc391e81215750/arithmetic-tensor-curve/lecture/guide.tex\#L492-L500}{研读稿第 18 页}}
+\newcommand{\paper}{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex\#L27860-L27914}{第一卷第 21 节}}
+\newcommand{\gs}{\href{https://github.com/iH-3/General-Space/blob/9ff3eca326056a1e06f6060dc0aa4bd4f4dc7b96/raw/77-module-reconstruction/module-reconstruction.tex\#L106-L139}{广义空间原稿 77，定理 1、2}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}逐域计数相同，换底能看出什么？\par}
+{\sffamily\color{accent}专题合读 07\quad 2027 年 1 月 2 日\quad 算术张量曲线与广义空间}
+\section[四个类，在二次扩张后剩几个？]{\sffamily\color{ink}四个类，在二次扩张后剩几个？}
+取正方形的八阶对称群 $G$。记四分之一转为 $r$，一个反射为 $s$。让 $G$ 分别左乘下面两个二点集：
+\[
+  Y_1=G/H_1,\quad H_1=\langle r\rangle\simeq C_4;\qquad
+  Y_2=G/H_2,\quad H_2=\langle r^2,s\rangle\simeq C_2\times C_2.
+\]
+在有限域上把群和集合都看成常值对象。两个作用群胚的神经在第 $n$ 层都有 $2\cdot8^n$ 个点：选起点和 $n$ 个相继作用的群元素。到任何有限扩域，计数都不变。
+
+取商栈之后呢？两边在每个有限扩域上都恰有四个同构类，每类都有四个自同构。按自同构群阶的倒数加权，两边的和都是一。但沿一次二次扩张，把这四个类送到新域上，像的大小立刻不同。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\foreach \x/\lab in {0/{C_4},7.1/{C_2\times C_2}}{
+ \node[ink] at (\x+2.4,1.45) {$\lab$};
+ \foreach \i in {0,1,2,3}{
+  \fill[ink] (\x+1.6*\i,1) circle(2.5pt);
+  \draw[muted] (\x+1.6*\i,-.45) circle(2.6pt);
+ }}
+\foreach \i/\j in {0/0,1/2,2/0,3/2}{
+ \draw[->,accent,thick] (1.6*\i,.91)--(1.6*\j,-.34);
+ \draw[->,accent,thick] (7.1+1.6*\i,.91)--(7.1,-.34);
+}
+\foreach \x in {0,3.2,7.1}{\fill[accent] (\x,-.45) circle(2.5pt);}
+\node[ink] at (2.4,-.98) {像有两类};
+\node[ink] at (9.5,-.98) {像只有一类};
+\end{tikzpicture}
+\end{center}
+\focus{\textbf{读图}\quad 两排各有四个类，下排空心点表示不在像中的类。左图的规则是 $0,1,2,3\mapsto0,2,0,2$。右图的四个类全部变成平凡类。变化的是原有对象在新域上怎样合并，不是新域上一共多少类。}
+
+换一个方向想：若每次只知道换底后像有多大，能否反推出稳定子？对阶数已知的常值有限阿贝尔群，答案是肯定的。若群阶为 $p^a$，事先列好所有扩张次数，需要 $\lfloor a/2\rfloor$ 次；若可以根据读数决定下一步，只需平方根量级。
+
+\where{本篇只研究有限模型。第 2 页明确它和原文所用拓扑的区别；第 3–5 页问只保留像的大小还可恢复什么；末页给出两个失效例子。}
+
+\topic{同一个轨道，为什么有四个挠子类？}
+\key{先分清两种底范畴}
+\paper 在测试预层拓扑斯里取商，见\guide 的说明，挠子对预层满态射局部平凡。在可表测试上，满态射逐对象满，提升恒等元即可取得截面。此处改在有限域的 étale 拓扑里做实验，域上的挠子未必有有理点。这一步改变了问题，不能将首图当成原曲线上的计算。
+
+\key{换成稳定子的分类栈}
+对 $Y=G/H$，商栈 $[G\backslash Y]$ 的对象是右 $G$-挠子 $P$ 和满足 $u(pg)=g^{-1}u(p)$ 的映射 $u:P\to Y$。取 $u^{-1}(H)$ 得右 $H$-挠子。反之，给定右 $H$-挠子 $Q$，令
+\[
+ P=Q\times^H G,\qquad (qh,g)\sim(q,hg),\qquad u([q,g])=g^{-1}H.
+\]
+从第一种描述出发，回去时 $[q,g]\mapsto qg$；从第二种出发，回去时 $q\mapsto[q,1]$。局部平凡化后两者显然是同构，且与换底相容。因此
+\[
+                           [G\backslash(G/H)]\simeq BH.
+\]
+几何点处的自同构群就是 $H$。两个商栈因此不等价。只把 $G$ 在有理点上的轨道拿来计数，两边都只有一个；栈还计入了不能选出有理基点的挠子。
+
+\key{逐个数挠子}
+令 $k_e=\F_{q^e}$，固定算术 Frobenius $F_e:x\mapsto x^{q^e}$。在右挠子的几何点中选 $t$。若 $F_e(t)=th$，则 $F_e(tg)=thg$。改选 $tg$ 会把 $h$ 换成 $g^{-1}hg$。每个 $h$ 都行，因为有限域的绝对 Galois 群是以 $F_e$ 为拓扑生成元的 $\widehat{\Z}$，而 $h$ 的阶有限，给出连续作用；有限 étale 下降把它实现为挠子。自同构群为中心化子 $C_H(h)$。
+
+所以同构类对应共轭类。若 $H$ 交换，恰有 $|H|$ 类，每类有 $|H|$ 个自同构。沿 $k_e\subset k_{ed}$，有 $F_{ed}=F_e^d$，故换底就是 $[h]\mapsto[h^d]$。这证明了第 1 页的全部数字。\done
+
+\where{挠子指局部有截面且群作用自由、传递的对象。参见 Stacks Project 的\stacks{04UI}{商栈}、\stacks{0CQJ}{分类栈}和\stacks{03QR}{域上有限 étale 对象}。常值群概形即使阶被底特征整除，仍是若干个点的不交并。}
+
+\topic{知道阶数，预先选几次换底才够？}
+以下 $H$ 为未知常值有限阿贝尔群，阶 $N$ 已知。对每个域上的同构类取形式基，沿换底把每个基向量送到对应像的基向量。只报告这张线性映射的秩 $r_d$。系数域任选，因为不同的像基向量总是线性无关。由群同态的核像关系，
+\[
+                         r_d=|dH|,\qquad N/r_d=|H[d]|.         \tag{1}
+\]
+这里改用加法记号。一次测试可选任意正整数 $d$，只计次数，不计域的大小。
+\focus{\textbf{定理 1}\quad 记 $a_p=v_p(N)$。要保证恢复 $H$ 的抽象同构类型，若所有扩张次数须事先确定，最少需要
+$\displaystyle M=\max_{p\mid N}\lfloor a_p/2\rfloor$
+次秩读数。$N=1$ 时取零次。}
+
+\key{读到一半就够了}
+固定 $p$，简记 $a=a_p$，将 $p$ 部分写成 $\bigoplus_i C_{p^{\lambda_i}}$，其中 $\lambda_i$ 是总和为 $a$ 的正整数分拆。若 $v_p(d)=j$，由 (1) 读出
+\[
+ b_j=v_p(N/r_d)=\sum_i\min(j,\lambda_i),\quad
+ c_j=b_j-b_{j-1}=\#\{i:\lambda_i\ge j\}\quad(j\ge1).
+\]
+已知 $b_0=0$。若 $a\le1$，群型已定。否则读至 $m=\lfloor a/2\rfloor$。每个 $j<m$ 的重数为 $c_j-c_{j+1}$；还有 $c_m$ 项至少为 $m$。其中至多一项能超过 $m$，因为 $2(m+1)>a$。把余量 $a-b_m$ 全加给这一项即可。不同素数的第 $j$ 问可以合并成一次 $d_j=\prod_{p:\,a_p\ge2j}p^j$ 的测试。
+
+\key{每一层都不能漏}
+固定 $1\le j\le m$，比较 $(j+1,j-1)$ 与 $(j,j)$，去掉零项，再各补 $a-2j$ 个一。对 $i<j$ 两对的截短和都是 $2i$，对 $i>j$ 都是 $2j$，唯独 $i=j$ 相差一。其他素数部分可取成相同。因而必须有一次测试满足 $v_p(d)=j$。一个 $d$ 对同一素数只能命中一层，故至少要 $M$ 次。\done
+
+\key{三个秩读数的算例}
+已知 $N=2^6\,3^4$。若 $r_6=144$、$r_{36}=4$、$r_8=162$，在 $N/r_d$ 中读出二部分的 $b_1,b_2,b_3$ 为 $2,4,5$，故有两项至少为二，只有一项至少为三，剩余的一格给这一项，得到 $(4,2)$。三部分的 $b_1,b_2$ 为 $2,4$，得到 $(2,2)$。所以
+\[
+                      H\simeq C_{16}\oplus C_4\oplus C_9\oplus C_9.
+\]
+
+\where{这里没有保留挠子之间的群律、代表元或名字。定理只恢复群型，不给出与原群的指定同构。}
+
+\topic{如果可以看完答案再提问呢？}
+设 $T(a)$ 为阶 $p^a$ 时，自适应确定性策略在最坏情形下所需的最少次数。一次可任意选 $j$ 并获知 $b_j$。由于问题只涉及分拆，$T$ 与素数无关。
+
+\key{第一处节省}
+$a=6$ 时，固定问法需要三问。先问 $b_1$，即循环因子个数。若为 $1,5,6$，答案唯一。其余情况如下，括号内是分拆，末列依次对应各候选。
+\begin{center}\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$b_1$ & 候选 & 再问 & 结果\\
+\midrule
+2 & $(5,1), (4,2), (3,3)$ & $b_3$ & $4,5,6$\\
+3 & $(4,1,1), (3,2,1), (2,2,2)$ & $b_2$ & $4,5,6$\\
+4 & $(3,1,1,1), (2,2,1,1)$ & $b_2$ & $5,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+故两问足够。一问不能自适应，第 3 页已排除。为什么不会更早节省？$a\le5$ 时固定次数至多二；若能减到一或零，也就是固定问法。
+
+\focus{\textbf{定理 2}\quad 对 $a\ge1$，令 $k$ 为满足 $(k+1)(k+2)/2\le a$ 的最大非负整数。则
+\[
+ k\le T(a)\le\min\{\lfloor a/2\rfloor,\,\lceil 2\sqrt a\rceil\}.
+\]
+所以自适应次数为 $\Theta(\sqrt a)$。一般阶 $N$ 的最优次数恰为 $\max_{p\mid N} T(a_p)$，平凡群取零。}
+
+\key{为什么仍至少要问平方根量级}
+只选一份分拆，再针对每个漏问构造另一份。取分拆 $(1,2,\dots,k+1)$，补入若干个一至总和为 $a$。对每个 $j=1,\dots,k$，把 $j-1,j+1$ 换成两个 $j$；$j=1$ 时把一个二拆成两个一。按上页的计算，改动只改变 $b_j$。若在真实分拆上没有问第 $j$ 层，改动后每步读数都一样，所走的提问分支也一样，必有一边答错。
+
+\where{第 3 页允许每个漏问对应不同的一对反例。这里的反例必须与同一条答题记录相容，这就是两种下界的差别。}
+
+\topic{自适应上界：先读短项，再按平均值拆分}
+\key{第一步：何时停止逐层读？}
+令 $L=\lceil2\sqrt a\rceil$。依次读 $b_1,b_2,\dots$，在首个满足 $j+2c_j\le L+2$ 的位置停下。这样的 $j\le L$ 一定存在，否则
+\[
+       a=\sum_{i\ge1}c_i>
+         \frac12\sum_{i=1}^L(L+2-i)=\frac{L(L+3)}4>a.
+\]
+到这里，所有小于 $j$ 的项已经确定。剩下 $n=c_j$ 项，总和是 $a-b_j+jn$。若 $n=0$，算法已经结束。
+
+\key{第二步：已知项数和总和，如何只用两问切开一组？}
+设当前组有 $n$ 项，总和为 $s$。若 $n=1$，唯一的项就是 $s$。否则令 $t=\lfloor s/n\rfloor$，读组内的两个截短和
+\[
+          B_t=\sum_{\text{组内}}\min(t,\lambda_i),\qquad B_{t+1}.
+\]
+它们可直接从全局 $b_t,b_{t+1}$ 里减出来：更小的各组减去其总和，更大的各组减去其项数乘测试层数。原因是每一步都按整数阈值切开，组外较小者严格小于本组最小值，较大者至少为本组最大值加一。
+\[
+ \begin{array}{c|cc}
+           &\text{项数}&\text{总和}\\ \hline
+  \lambda_i>t & h=B_{t+1}-B_t & s-B_t+th\\
+  \lambda_i\le t & n-h & B_t-th
+ \end{array}
+\]
+若 $h=0$，所有项均不超过向下取整的平均数，只能全部等于 $t$。否则 $0<h<n$，递归处理两个非空组。由归纳，$n\ge1$ 时从处理该组开始最多问 $2(n-1)$ 次：直接结束时也满足此界，分裂时两支预算相加后恰好还留两问。于是 $c_j>0$ 时总数至多 $j+2c_j-2\le L$。若预选方案更省，直接改用第 3 页的方案。
+
+\focus{\textbf{不同素数可以同步提问。} 每轮令各个未完成的素数分支独立选下一层 $j_p$，合并成 $d=\prod p^{j_p}$。读出 $r_d$ 再分开赋值即可。反向固定其他素数部分，只让最难的一支变化，任何总策略都不能更快。定理 2 得证。\done}
+
+\where{该定理没有给出最优首项常数。随稿脚本另对小指数穷举决策树；例如 $a=16$，预选八次，按答案选只需五次，四次不够。}
+
+\topic{保留箭头和只保留秩，差在哪儿？}
+\key{保留余代数映射}
+采用\gs 的有限集合情形。给群胚神经每一层 $X_n$ 的自由向量空间配上
+\[
+        \Delta[x]=[x]\otimes[x],\qquad\varepsilon[x]=1.
+\]
+比较 $\Delta v=v\otimes v$ 的交叉项并要求 $\varepsilon v=1$，解恰是单个基向量。于是只要保留第 $0,1,2$ 层的余代数及面、退化映射，就能找回对象、箭头、源、靶和恒等箭头。每对可复合的箭头唯一决定一个二单形，其第三条边给出合成。
+
+这就恢复了给定的常值有限群胚及其栈化。反过来，商栈一般并不指定一份唯一的群胚展示。若只保留每一层的维数，第 1 页已给出反例。若只保留扩域下同构类映射的秩，第 3 页的结论还需要两个假设。
+
+\key{删去交换性}
+比较正方形群 $D_8$ 和四元数群 $Q_8$。两群都有两个中心元素和三个大小二的共轭类。奇次幂在类上为双射；次数恰被二整除一次时，像为两个中心元素；四的倍数次幂只有单位元。故所有秩都相同。但平方后成为平凡类的类数分别是四和二。前者有两类反射，后者每个非中心元素都为四阶。可见秩不能代替标记纤维。
+
+\key{删去常值性}
+在几何群 $A=\Z/5$ 上，分别让 Frobenius 按 $u=2,3$ 相乘。两者不是同一个有限 étale 群概形，因为 $A$ 的自同构群交换，不能把两个作用共轭起来。两分类栈也不等价：交换群挠子的自同构群概形就是原群，局部平凡化之间的共轭不改变它。
+
+在 $k_e$ 上选挠子的几何基点，Frobenius 的作用写成 $x\mapsto u^e x+b$。基点平移 $c$，就把 $b$ 改成 $b+(u^e-1)c$。因此类集是 $A/(u^e-1)A$，换底是乘 $1+u^e+\cdots+u^{e(d-1)}$。任意平移量都给出有限集上的置换，故都可下降。两者在 $4\nmid e$ 时都只有平凡类，在 $4\mid e$ 时都是 $A$ 且换底为乘 $d$。
+
+\focus{第二例连标准域包含诱导的类集映射都相同。这里没有保留全部域自同构的作用，更没有据此推断算术张量曲线的实际稳定子。}
+\end{document}
